@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6 N3 &mdash; Heat Transfer and Specific Heat</title>
+<style>
+  
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+</style>
+</head>
+<body>
+<div class="note-wrap">
+<div class="eyebrow"><span><strong>FLCC Physics</strong></span><span>Module 6 &middot; Thermodynamics</span><span>Note 3</span></div>
+<h1>Heat Transfer and Specific Heat</h1>
+<div class="synopsis"><span class="label">Synopsis</span>Note&nbsp;1 said energy flows from hot to cold.&nbsp; This note puts two numbers on that: <b>how much</b> energy it takes to change a thing&rsquo;s temperature, and <b>how fast</b> energy crosses a material to get there.</div>
+<div class="hook"><span class="label">Before you start &mdash; predict</span><p>A <b>0.500 kg</b> aluminium pan holds <b>0.250 L</b> of water &mdash; so the pan weighs twice what the water does.&nbsp; Both are heated from 20&nbsp;&deg;C to 80&nbsp;&deg;C.&nbsp; <b>Which takes more heat, the pan or the water?</b>&nbsp; Write down which, and roughly by what factor.&nbsp; The question is his, and it is on this page further down.</p></div>
+<h2>Heat transfer</h2>
+<div class="fig"><svg viewBox="0 0 700 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cold drink and an ice cube, before and after they are left together"><defs><marker id="n3k" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#1d2b23"/></marker><marker id="n3r" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#b3261e"/></marker></defs><rect x="60" y="196" width="270" height="16" fill="#cbb08a" stroke="#1d2b23" stroke-width="1.2"/><rect x="110" y="92" width="46" height="104" rx="7" fill="#c0392b" stroke="#1d2b23" stroke-width="1.4"/><rect x="114" y="97" width="38" height="7" rx="3" fill="#e4e8e5" stroke="#1d2b23" stroke-width="0.8"/><text x="133" y="160" text-anchor="middle" font-size="15" font-style="italic" fill="#ffffff"><tspan>T</tspan><tspan dy="4" font-size="11">1</tspan></text><rect x="222" y="140" width="62" height="56" rx="5" fill="#dcecf5" stroke="#6b93a8" stroke-width="1.4"/><text x="253" y="174" text-anchor="middle" font-size="15" font-style="italic" fill="#1d2b23"><tspan>T</tspan><tspan dy="4" font-size="11">2</tspan></text><text x="196" y="78" font-size="15" font-style="italic"><tspan>T</tspan><tspan dy="4" font-size="11">1</tspan><tspan dy="-4"> &gt; </tspan><tspan>T</tspan><tspan dy="4" font-size="11">2</tspan></text><text x="195" y="238" text-anchor="middle" font-size="15" font-style="italic">(a)</text><rect x="378" y="196" width="270" height="16" fill="#cbb08a" stroke="#1d2b23" stroke-width="1.2"/><rect x="428" y="92" width="46" height="104" rx="7" fill="#c0392b" stroke="#1d2b23" stroke-width="1.4"/><rect x="432" y="97" width="38" height="7" rx="3" fill="#e4e8e5" stroke="#1d2b23" stroke-width="0.8"/><text x="451" y="160" text-anchor="middle" font-size="15" font-style="italic" fill="#ffffff"><tspan>T</tspan><tspan dy="-5" font-size="12">&#8242;</tspan></text><rect x="540" y="140" width="62" height="56" rx="5" fill="#dcecf5" stroke="#6b93a8" stroke-width="1.4"/><text x="571" y="174" text-anchor="middle" font-size="15" font-style="italic" fill="#1d2b23"><tspan>T</tspan><tspan dy="-5" font-size="12">&#8242;</tspan></text><line x1="486" y1="158" x2="534" y2="158" stroke="#b3261e" stroke-width="2.2" marker-end="url(#n3r)"/><text x="513" y="252" text-anchor="middle" font-size="13" fill="#b3261e">energy moves until both read the same</text><text x="513" y="238" text-anchor="middle" font-size="15" font-style="italic">(b)</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b>&nbsp; (a) The drink is warmer than the ice, so they are not in thermal equilibrium.&nbsp; (b) Left in contact, energy moves from the drink to the ice until both are at the same temperature <i>T</i>&#8242;.</div>
+<p>That is Note&nbsp;1 again: energy goes from hot to cold and stops when the temperatures match.&nbsp; What Note&nbsp;1 did not say is <i>how much</i> energy, or <i>how fast</i>.&nbsp; Both are this note.</p>
+<div class="ahead"><span class="label">Sidenote &mdash; where 4186 comes from</span><p><span class="disp">1 kcal = 4186 J</span>The kilocalorie is the <b>heat</b> unit; the joule is the <b>mechanical energy</b> unit.&nbsp; One number converts between them, and that number is the evidence that heat <i>is</i> energy rather than a substance of its own.&nbsp; You will meet 4186 again in a moment as the specific heat of water &mdash; that is not a coincidence, it is how the calorie was defined.</p></div>
+<h2>How much: <i>Q</i> = <i>mc</i>&#916;<i>T</i></h2>
+<div class="punch"><span class="label">The one to know</span><span class="big"><i>Q</i> = <i>mc</i>&#916;<i>T</i></span></div>
+<p>The heat needed goes up with the mass and with the temperature change &mdash; both obvious.&nbsp; Everything that is <i>not</i> obvious sits in <b><i>c</i>, the specific heat: a material property</b>.&nbsp; It is what makes water and aluminium behave completely differently for the same mass and the same &#916;<i>T</i>.</p>
+<table class="doc">
+<tr><th>substance</th><th><i>c</i> &nbsp;(J/(kg&middot;&deg;C))</th></tr>
+<tr><td>Water (liquid)</td><td>4186</td></tr>
+<tr><td>Ice</td><td>2090</td></tr>
+<tr><td>Steam</td><td>1520</td></tr>
+<tr><td>Aluminium</td><td>900</td></tr>
+<tr><td>Glass</td><td>840</td></tr>
+<tr><td>Iron or steel</td><td>452</td></tr>
+<tr><td>Copper</td><td>387</td></tr>
+<tr><td>Lead</td><td>128</td></tr>
+</table>
+<p>And the sharper statement of what <i>c</i> actually is:</p>
+<span class="disp"><i>c</i> = (1/<i>m</i>)&thinsp;d<i>Q</i>/d<i>T</i></span>
+<p>Read it as: take how much heat it costs to nudge the temperature up a little, d<i>Q</i>/d<i>T</i>, then divide the mass out so what is left belongs to the <i>substance</i> rather than to your particular lump of it.&nbsp; That division is the whole reason the table above can exist.&nbsp; Keep <i>c</i> apart from the <b>heat capacity</b> <i>C</i> = <i>mc</i>, which does belong to the object: a bathtub and a cup of water share a <i>c</i> and have wildly different <i>C</i>.</p>
+<h2>A worked example</h2>
+<p>A 0.500-kg aluminium pan on a stove and 0.250 L of water in it are heated from 20.0&nbsp;&deg;C to 80.0&nbsp;&deg;C.&nbsp; (a) How much heat is required?&nbsp; What percentage of the heat is used to raise the temperature of (b) the pan and (c) the water?</p><div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show the solution">Show the solution</button><div class="rbody" id="r1" hidden><p>0.250 L of water is 0.250 kg, and both start and finish together, so &#916;<i>T</i> = 60.0&nbsp;&deg;C for each.&nbsp; Do them separately and add.</p><span class="disp"><i>Q</i><sub>pan</sub> = (0.500 kg)(900 J/(kg&middot;&deg;C))(60.0&nbsp;&deg;C) = <b>27.0 kJ</b></span><span class="disp"><i>Q</i><sub>water</sub> = (0.250 kg)(4186 J/(kg&middot;&deg;C))(60.0&nbsp;&deg;C) = <b>62.8 kJ</b></span><p><b>(a)</b> Total <b>89.8 kJ</b>.&nbsp; <b>(b)</b> The pan takes 27.0/89.8 = <b>30.1&nbsp;%</b>.&nbsp; <b>(c)</b> The water takes <b>69.9&nbsp;%</b>.</p><p class="small">Half the mass, and more than twice the heat. The specific heat did all the work.</p></div></div>
+<div class="callback"><span class="label">Back to your prediction</span><p>The <b>water</b>, and by more than twice &mdash; 62.8 kJ against 27.0 kJ, about <b>70&nbsp;% of the heat for 33&nbsp;% of the mass</b>.&nbsp; Mass was never going to settle it on its own.&nbsp; Water&rsquo;s specific heat is 4186 against aluminium&rsquo;s 900, a factor of 4.65, and that beats the factor of 2 in the masses comfortably.&nbsp; This is the single most useful fact about water in this module: it takes a <i>lot</i> of energy to warm up, and gives a lot back when it cools.</p></div>
+<h2>How fast: conduction</h2>
+<p>Now the other half.&nbsp; Energy has to <i>cross</i> something to get from hot to cold, and the material it crosses sets the rate:</p>
+<span class="disp">d<i>Q</i>/d<i>t</i> = <i>kA</i>&#916;<i>T</i>&thinsp;/&thinsp;<i>L</i></span>
+<p>Bigger area and a bigger temperature difference push more through; more thickness holds it back.&nbsp; <i>k</i> is the <b>thermal conductivity</b>, another material property &mdash; large for metals, small for the things we build walls out of on purpose.</p>
+<h3>One slab</h3>
+<p>A slab of area 5.3&nbsp;m&#178; and thickness 0.075&nbsp;m has 25&nbsp;&deg;C on one face and 5&nbsp;&deg;C on the other.&nbsp; Its thermal conductivity is 0.030 J/(s&middot;m&middot;&deg;C).&nbsp; At what rate does heat cross it?</p><div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r2" data-label="Show the solution">Show the solution</button><div class="rbody" id="r2" hidden><span class="disp">d<i>Q</i>/d<i>t</i> = <i>kA</i>(<i>T</i><sub>hot</sub> &minus; <i>T</i><sub>cold</sub>)&thinsp;/&thinsp;<i>L</i></span><span class="disp">= (0.030)(5.3)(25 &minus; 5)&thinsp;/&thinsp;0.075 = <b>42.4 J/s</b></span><p class="small">Straight substitution. Note the units falling out: [J/(s&middot;m&middot;&deg;C)][m&#178;][&deg;C]&thinsp;/&thinsp;[m] = J/s &mdash; a watt.</p></div></div>
+<h2>A wall of three layers &mdash; and a circuit you already know</h2>
+<p>Stack three materials and the rate through each is <b>the same</b>, because at steady state nothing is piling up anywhere: whatever enters a layer leaves it.&nbsp; Write that down three ways and the interface temperatures fall out.</p>
+<div class="fig"><svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A wall of three layers with the inside warm and the outside cold"><defs><marker id="n3k" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#1d2b23"/></marker><marker id="n3r" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#b3261e"/></marker></defs><rect x="210.0" y="70.0" width="76.0" height="150.0" fill="#f1efe8" stroke="#1d2b23" stroke-width="1.5"/><text x="248.0" y="60.0" text-anchor="middle" font-size="15" font-weight="bold">1</text><text x="248.0" y="240.0" text-anchor="middle" font-size="12" fill="#5c6b62">plasterboard</text><text x="248.0" y="257.0" text-anchor="middle" font-size="12" fill="#1f4e8c"><tspan font-style="italic">k</tspan> = 0.18</text><rect x="286.0" y="70.0" width="76.0" height="150.0" fill="#f1efe8" stroke="#1d2b23" stroke-width="1.5"/><text x="324.0" y="60.0" text-anchor="middle" font-size="15" font-weight="bold">2</text><text x="324.0" y="240.0" text-anchor="middle" font-size="12" fill="#5c6b62">brick</text><text x="324.0" y="257.0" text-anchor="middle" font-size="12" fill="#1f4e8c"><tspan font-style="italic">k</tspan> = 0.60</text><rect x="362.0" y="70.0" width="76.0" height="150.0" fill="#f1efe8" stroke="#1d2b23" stroke-width="1.5"/><text x="400.0" y="60.0" text-anchor="middle" font-size="15" font-weight="bold">3</text><text x="400.0" y="240.0" text-anchor="middle" font-size="12" fill="#5c6b62">wood</text><text x="400.0" y="257.0" text-anchor="middle" font-size="12" fill="#1f4e8c"><tspan font-style="italic">k</tspan> = 0.10</text><text x="200.0" y="133.0" text-anchor="end" font-size="15" fill="#b3261e"><tspan font-style="italic">T</tspan><tspan dy="4" font-size="11">in</tspan><tspan dy="-4"> = 27 &deg;C</tspan></text><text x="448.0" y="133.0" font-size="15" fill="#1f4e8c"><tspan font-style="italic">T</tspan><tspan dy="4" font-size="11">out</tspan><tspan dy="-4"> = 0 &deg;C</tspan></text><text x="286.0" y="30.0" text-anchor="middle" font-size="14" fill="#1e6b3c"><tspan font-style="italic">T</tspan><tspan dy="4" font-size="10">12</tspan></text><line x1="286.0" y1="36.0" x2="286.0" y2="66.0" stroke="#1e6b3c" stroke-width="1" stroke-dasharray="3 3"/><text x="362.0" y="30.0" text-anchor="middle" font-size="14" fill="#1e6b3c"><tspan font-style="italic">T</tspan><tspan dy="4" font-size="10">23</tspan></text><line x1="362.0" y1="36.0" x2="362.0" y2="66.0" stroke="#1e6b3c" stroke-width="1" stroke-dasharray="3 3"/><line x1="146" y1="181.0" x2="202" y2="181.0" stroke="#b3261e" stroke-width="2.2" marker-end="url(#n3r)"/><line x1="442.0" y1="181.0" x2="494.0" y2="181.0" stroke="#b3261e" stroke-width="2.2" marker-end="url(#n3r)"/><text x="350" y="298" text-anchor="middle" font-size="13" fill="#5c6b62" font-style="italic">each layer 0.019 m thick &middot; area 1 m&#178; &middot; <tspan font-style="normal">k</tspan> in J/(s&middot;m&middot;&deg;C)</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b>&nbsp; The composite wall, with the two interface temperatures marked.</div>
+<p>Here is the way to hold on to it, and it is worth the detour.&nbsp; <b>This is like an electric current through series resistors.</b></p>
+<div class="fig"><svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three resistors in series carrying the same current"><defs><marker id="n3k" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#1d2b23"/></marker><marker id="n3r" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#b3261e"/></marker></defs><line x1="80" y1="86.0" x2="140.0" y2="86.0" stroke="#1d2b23" stroke-width="1.8"/><path d="M 140.0 86.0 l 9 -13 l 16 26 l 16 -26 l 16 26 l 16 -26 l 9 13" fill="none" stroke="#1d2b23" stroke-width="1.8"/><text x="181.0" y="60.0" text-anchor="middle" font-size="15" font-style="italic">R<tspan dy="4" font-size="11">1</tspan></text><line x1="222.0" y1="86.0" x2="300.0" y2="86.0" stroke="#1d2b23" stroke-width="1.8"/><path d="M 300.0 86.0 l 9 -13 l 16 26 l 16 -26 l 16 26 l 16 -26 l 9 13" fill="none" stroke="#1d2b23" stroke-width="1.8"/><text x="341.0" y="60.0" text-anchor="middle" font-size="15" font-style="italic">R<tspan dy="4" font-size="11">2</tspan></text><line x1="382.0" y1="86.0" x2="460.0" y2="86.0" stroke="#1d2b23" stroke-width="1.8"/><path d="M 460.0 86.0 l 9 -13 l 16 26 l 16 -26 l 16 26 l 16 -26 l 9 13" fill="none" stroke="#1d2b23" stroke-width="1.8"/><text x="501.0" y="60.0" text-anchor="middle" font-size="15" font-style="italic">R<tspan dy="4" font-size="11">3</tspan></text><line x1="542.0" y1="86.0" x2="620.0" y2="86.0" stroke="#1d2b23" stroke-width="1.8"/><line x1="92.0" y1="86.0" x2="118.0" y2="86.0" stroke="#b3261e" stroke-width="2" marker-end="url(#n3r)"/><text x="105.0" y="110.0" text-anchor="middle" font-size="14" font-style="italic" fill="#b3261e">I</text><line x1="252.0" y1="86.0" x2="278.0" y2="86.0" stroke="#b3261e" stroke-width="2" marker-end="url(#n3r)"/><text x="265.0" y="110.0" text-anchor="middle" font-size="14" font-style="italic" fill="#b3261e">I</text><line x1="412.0" y1="86.0" x2="438.0" y2="86.0" stroke="#b3261e" stroke-width="2" marker-end="url(#n3r)"/><text x="425.0" y="110.0" text-anchor="middle" font-size="14" font-style="italic" fill="#b3261e">I</text><line x1="572.0" y1="86.0" x2="598.0" y2="86.0" stroke="#b3261e" stroke-width="2" marker-end="url(#n3r)"/><text x="585.0" y="110.0" text-anchor="middle" font-size="14" font-style="italic" fill="#b3261e">I</text><text x="196" y="150" text-anchor="end" font-size="14" font-style="italic">I</text><text x="214" y="150" font-size="13" fill="#5c6b62">is like</text><text x="276" y="150" font-size="14">d<tspan font-style="italic">Q</tspan>/d<tspan font-style="italic">t</tspan></text><text x="196" y="175" text-anchor="end" font-size="14" font-style="italic">&#916;V</text><text x="214" y="175" font-size="13" fill="#5c6b62">is like</text><text x="276" y="175" font-size="14">&#916;<tspan font-style="italic">T</tspan></text><text x="196" y="200" text-anchor="end" font-size="14" font-style="italic">R</text><text x="214" y="200" font-size="13" fill="#5c6b62">is like</text><text x="276" y="200" font-size="14"><tspan font-style="italic">L</tspan>/(<tspan font-style="italic">kA</tspan>)</text></svg></div>
+<div class="fig-note"><b>Figure 3.</b>&nbsp; The same situation in a circuit.&nbsp; The current is equal through every resistor for exactly the reason the heat rate is equal through every layer.</div>
+<p>From <i>V</i> = <i>IR</i> we have <i>I</i> = (1/<i>R</i>)<i>V</i>, and from the conduction law d<i>Q</i>/d<i>t</i> = (<i>kA</i>/<i>L</i>)&#916;<i>T</i> &mdash; the same shape.&nbsp; So <b><i>R</i> is like <i>L</i>/(<i>kA</i>)</b>.&nbsp; And since resistors in series add, <i>R</i><sub>T</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub> + <i>R</i><sub>3</sub>, so do these: <i>L</i><sub>1</sub>/(<i>k</i><sub>1</sub><i>A</i>) + <i>L</i><sub>2</sub>/(<i>k</i><sub>2</sub><i>A</i>) + <i>L</i><sub>3</sub>/(<i>k</i><sub>3</sub><i>A</i>), and so on.&nbsp; That is why a thin layer of a poor conductor can dominate a whole wall &mdash; it is the big resistor in the chain.</p>
+<h3>The wall, worked</h3>
+<p>The wall above is 27&nbsp;&deg;C inside and 0&nbsp;&deg;C outside, with three 0.019 m layers over 1 m&#178;: plasterboard (<i>k</i> = 0.18), brick (0.60) and wood (0.10).&nbsp; Find the two interface temperatures, and the rate heat crosses the wall.</p><div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r3" data-label="Show the solution">Show the solution</button><div class="rbody" id="r3" hidden><p>Steady state is the whole key: the rate is the <b>same through every layer</b>, so write that down three ways and solve.</p><span class="disp"><i>k</i><sub>1</sub><i>A</i>(<i>T</i><sub>in</sub> &minus; <i>T</i><sub>12</sub>)/<i>L</i><sub>1</sub> = <i>k</i><sub>2</sub><i>A</i>(<i>T</i><sub>12</sub> &minus; <i>T</i><sub>23</sub>)/<i>L</i><sub>2</sub> = <i>k</i><sub>3</sub><i>A</i>(<i>T</i><sub>23</sub> &minus; <i>T</i><sub>out</sub>)/<i>L</i><sub>3</sub></span><p>The lengths and the area are the same everywhere, so they cancel.&nbsp; From the second and third pieces, 0.6<i>T</i><sub>12</sub> &minus; 0.6<i>T</i><sub>23</sub> = 0.1<i>T</i><sub>23</sub>, so <b><i>T</i><sub>23</sub> = 0.857&thinsp;<i>T</i><sub>12</sub></b>.&nbsp; Put that into the first and second:</p><span class="disp">4.86 &minus; 0.18<i>T</i><sub>12</sub> = 0.6<i>T</i><sub>12</sub> &minus; 0.6(0.857&thinsp;<i>T</i><sub>12</sub>) = 0.0857&thinsp;<i>T</i><sub>12</sub></span><span class="disp">4.86 = 0.266&thinsp;<i>T</i><sub>12</sub> &nbsp;&rarr;&nbsp; <b><i>T</i><sub>12</sub> = 18.3&nbsp;&deg;C</b>, &nbsp;<b><i>T</i><sub>23</sub> = 15.7&nbsp;&deg;C</b></span><p><b>Then check it</b>, layer by layer &mdash; they must agree:</p><span class="disp">(0.18)(1)(27 &minus; 18.3)/0.019 = <b>82.4 J/s</b></span><span class="disp">(0.60)(1)(18.3 &minus; 15.7)/0.019 = <b>82.1 J/s</b> &#10003;</span><span class="disp">(0.10)(1)(15.7 &minus; 0)/0.019 = <b>82.4 J/s</b> &#10003;</span><p class="small">The 82.1 is rounding, not a mistake &mdash; the interface temperatures were kept to three figures. Agreement across all three layers is the check that the answer is right.</p></div></div>
+<div class="pe lp"><span class="label">Performance expectations</span>
+<ol>
+<li><b>Use</b> <i>Q</i> = <i>mc</i>&#916;<i>T</i>, and say what each symbol is.</li>
+<li><b>Tell apart</b> specific heat <i>c</i> and heat capacity <i>C</i> = <i>mc</i>.</li>
+<li><b>Split</b> a heating problem across two materials and report each as a percentage.</li>
+<li><b>Convert</b> between kilocalories and joules, and say what 4186 means.</li>
+<li><b>Use</b> d<i>Q</i>/d<i>t</i> = <i>kA</i>&#916;<i>T</i>/<i>L</i> for a single slab.</li>
+<li><b>Solve</b> a layered wall by setting the rate equal through every layer, and <b>check</b> the answer by recomputing the rate in each.</li>
+</ol></div>
+<h2>Check yourself</h2>
+<div class="ticket" id="ticket">
+<div id="card-q1"><p class="qtext">1.&nbsp; How much heat raises <b>0.300 kg</b> of water from 20.0&nbsp;&deg;C to 45.0&nbsp;&deg;C?&nbsp; Answer in kilojoules.</p>
+<div class="qnum"><input type="number" id="q1input" step="any" inputmode="decimal" aria-label="answer for question 1"><span class="unit">kJ</span></div>
+<div class="qfb"></div></div>
+<div id="card-q2"><p class="qtext">2.&nbsp; Which of these belongs to the <i>substance</i>, and so can be looked up in a table?</p>
+<label><input type="radio" name="q2" value="a"> The heat capacity, <i>C</i> &mdash; it tells you the heat per degree for that object.</label>
+<label><input type="radio" name="q2" value="b"> The specific heat, <i>c</i> &mdash; the heat capacity per unit mass.</label>
+<label><input type="radio" name="q2" value="c"> Neither; both depend on how big the object is.</label>
+<label><input type="radio" name="q2" value="d"> Both; neither depends on the size of the object.</label>
+<div class="qfb"></div></div>
+<div id="card-q3"><p class="qtext">3.&nbsp; Heat crosses a slab of area <b>2.0 m&#178;</b> and thickness <b>0.050 m</b> with a <b>15&nbsp;&deg;C</b> difference across it.&nbsp; Its conductivity is 0.040 J/(s&middot;m&middot;&deg;C).&nbsp; Find the rate.</p>
+<div class="qnum"><input type="number" id="q3input" step="any" inputmode="decimal" aria-label="answer for question 3"><span class="unit">J/s</span></div>
+<div class="qfb"></div></div>
+<div id="card-q4"><p class="qtext">4.&nbsp; Heat is flowing steadily through a wall made of three different layers.&nbsp; What is the same in every layer?</p>
+<label><input type="radio" name="q4" value="a"> The temperature drop across it.</label>
+<label><input type="radio" name="q4" value="b"> The thermal conductivity.</label>
+<label><input type="radio" name="q4" value="c"> The rate at which heat crosses it, d<i>Q</i>/d<i>t</i>.</label>
+<label><input type="radio" name="q4" value="d"> Nothing is the same; each layer behaves independently.</label>
+<div class="qfb"></div></div>
+<div style="margin-top:.6rem"><button class="btn primary" id="ticketCheck">Check</button><button class="btn" id="ticketReset">Clear</button></div><div class="score" id="ticketScore" role="status"></div></div>
+<h2>Looking ahead</h2>
+<p>Everything here was <i>one</i> object warming up, or heat crossing <i>one</i> wall.&nbsp; <b>Note&nbsp;4</b> asks what happens when the temperature stops rising even though heat is still going in &mdash; a phase change &mdash; and <b>Note&nbsp;5</b> puts two objects in a cup together and makes them settle it between themselves.</p>
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+Recording to come.&nbsp; Print the guided notes (link just below) and fill them in as it goes.
+</div>
+<h2>Your notes</h2>
+<div class="downloads">
+<a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/M6_N3_Heat_Transfer_And_Specific_Heat_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Print and fill in</span><span class="name">Guided notes (PDF)</span><span class="hint">the version we write on together</span></a>
+<div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes</span></div>
+</div>
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<script>
+/* Check-yourself ticket, M6 Note 3.  Four items; independent feedback; no score is stored. */
+(function(){
+  var KEY={"q2": "b", "q4": "c"}, NUM={"q1": [31.4, 0.6], "q3": [24.0, 1.0]}, WHY={"q1": "<i>Q</i> = <i>mc</i>&#916;<i>T</i> = (0.300)(4186)(25.0) = 31&thinsp;395 J = <b>31.4 kJ</b>.", "q2": "<i>c</i> is per kilogram, so it is a property of the material and goes in a table. <i>C</i> = <i>mc</i> belongs to the particular object &mdash; a bathtub and a cup of water have the same <i>c</i> and wildly different <i>C</i>.", "q3": "d<i>Q</i>/d<i>t</i> = <i>kA</i>&#916;<i>T</i>/<i>L</i> = (0.040)(2.0)(15)/0.050 = <b>24 J/s</b>.", "q4": "Steady state means nothing is piling up anywhere, so whatever enters a layer must leave it. That is the same statement as the current being equal through series resistors &mdash; and it is what lets you solve for the interface temperatures."};
+  function fb(c,ok,m){var d=c.querySelector('.qfb');d.className='qfb '+(ok?'good':'bad');d.innerHTML=(ok?'\u2713 ':'\u2717 ')+m;}
+  function num(id){var e=document.getElementById(id);return e&&e.value.trim()!==''?parseFloat(e.value):null;}
+  var btn=document.getElementById('ticketCheck'); if(!btn) return;
+  var total=Object.keys(WHY).length;
+  btn.addEventListener('click',function(){
+    var n=0;
+    Object.keys(NUM).forEach(function(q){
+      var v=num(q+'input'), ok=v!==null&&isFinite(v)&&Math.abs(v-NUM[q][0])<=NUM[q][1];
+      fb(document.getElementById('card-'+q),ok,WHY[q]); if(ok)n++;});
+    Object.keys(KEY).forEach(function(q){
+      var s=document.querySelector('input[name="'+q+'"]:checked');
+      var ok=!!s&&s.value===KEY[q]; fb(document.getElementById('card-'+q),ok,WHY[q]); if(ok)n++;});
+    document.getElementById('ticketScore').textContent=n+' of '+total+'.';
+  });
+  document.getElementById('ticketReset').addEventListener('click',function(){
+    Object.keys(NUM).forEach(function(q){var e=document.getElementById(q+'input'); if(e)e.value='';});
+    Object.keys(KEY).forEach(function(q){Array.prototype.forEach.call(
+      document.querySelectorAll('input[name="'+q+'"]'),function(r){r.checked=false;});});
+    Array.prototype.forEach.call(document.querySelectorAll('.qfb'),function(d){d.className='qfb';d.innerHTML='';});
+    document.getElementById('ticketScore').textContent='';
+  });
+})();
+</script>
+
+<footer>Copyright &copy; 2026 by Dr. Byungmoon Cho &middot; FLCC Physics &middot; PHY 152</footer>
+</div>
+
+<!-- ==========================================================================
+FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+Module 6 Note 3, "Heat Transfer and Specific Heat"
+F1. Q = m c (delta T): the heat to change an object's temperature goes as the
+    mass, the temperature change, and the material's specific heat c.
+F2. c is the SPECIFIC HEAT - a property of the SUBSTANCE, so it can be tabulated.
+    Water 4186, ice 2090, steam 1520, aluminium 900, glass 840, iron 452,
+    copper 387, lead 128, all in J/(kg degC).
+F3. c = (1/m) dQ/dT - the deeper statement: heat per degree, with the mass
+    divided out so what remains belongs to the substance.
+F4. HEAT CAPACITY C = m c belongs to the OBJECT, not the substance.  A bathtub
+    and a cup of water share c and have very different C.
+F5. 1 kcal = 4186 J.  The kcal is the heat unit, the joule the mechanical energy
+    unit; the single conversion is the evidence heat IS energy.  The same 4186
+    is water's specific heat, because that is how the calorie was defined.
+F6. Water's large c dominates mixtures: 0.500 kg of aluminium with 0.250 kg of
+    water takes 27.0 kJ and 62.8 kJ respectively over the same delta T -
+    30.1% and 69.9% of 89.8 kJ.  Half the mass, more than twice the heat.
+F7. CONDUCTION: dQ/dt = k A (delta T) / L.  k is the thermal conductivity, a
+    material property.  Rate rises with area and temperature difference, falls
+    with thickness.
+F8. STEADY STATE through a layered wall: dQ/dt is THE SAME in every layer,
+    because nothing accumulates.  Setting the three expressions equal gives the
+    interface temperatures.
+F9. THE CIRCUIT ANALOGY: dQ/dt is like current I, delta T is like voltage, and
+    L/(kA) is like resistance R.  Series resistances add, and so do the L/(kA)
+    terms - which is why one thin layer of a poor conductor can dominate a wall.
+F10. CHECK a layered answer by recomputing dQ/dt in each layer; they must agree
+    (82.4, 82.1, 82.4 J/s for the worked wall - the spread is rounding).
+========================================================================== -->
+</body>
+</html>
