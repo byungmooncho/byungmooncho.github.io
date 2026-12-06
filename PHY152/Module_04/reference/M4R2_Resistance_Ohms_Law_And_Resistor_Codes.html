@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4R2 &mdash; Resistance, Ohm's Law and Resistor Codes</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 4 (Electrical Circuits)
+     Trevor deck conversion, Tier B reference page.  M4R2 of six.
+
+     SOURCE: deck "b-Resistance and Ohms Law" (8 slides) plus the companion
+     "Resistance Color Codes.docx", both in
+     Trevor Physics Materials\Physics II\Module 04 - Circuits\Currents and Resistance\.
+     Triage: PHY152/M4_Deck_Triage_2026-11-14.md; errata addendum
+     PHY152/M4_Deck_Errata_Addendum_2026-12-05_Resistor_Tolerance_Inverted.md.
+
+     Web version of Dr. H. Trevor Johnson-Steigelman's lecture deck
+     (CC BY-NC-SA 4.0).  His attribution and licence travel with it.
+
+     TIER B, NOT A NOTE.  Lead paragraph, captions and tip boxes are added;
+     the physics, the data and the worked example are his.  No probe, no exit
+     ticket, no PE card.
+
+     ⚠ DECK DEFECTS CORRECTED ON THE PAGE, AND SAID ON THE PAGE:
+       1. s7 states Gold +/-10% and Silver +/-5%.  Both are INVERTED.  Gold is
+          +/-5%, Silver +/-10% - as his OWN companion .docx says.  The worked
+          example compounds it by drawing a SILVER fourth band and labelling it
+          +/-5%.  His arithmetic (4, 7, x10 -> 470 ohm +/-5%) is kept and the
+          BAND is redrawn gold, so picture and number agree.
+       2. s3's chart label reads R2 = 0.9598, which does not belong to the data
+          printed beside it: a least-squares fit of his own ten points gives
+          R2 = 0.997.  The page computes the fit from his table.
+       3. s2's blue annotation is layered over the black sentence beneath it and
+          obscures it.  Both sentences are recovered and both are kept.
+
+     FIGURES.  Four, redrawn as SVG.  F1's fitted line is a REAL least-squares
+     fit of his ten data points computed at build time, so the graph and the
+     numbers in the prose cannot drift apart.
+
+     REFERENCES ARE LEAVES (playbook Step 5a) - no link to any note page.
+     Never framed, so no wrapper; the index is the only framed page in the set.
+     ================================================================== */
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 4 &middot; Electrical Circuits</span>
+    <span>Chapter 9 (University Physics) &middot; Deck: b-Resistance and Ohm's Law</span>
+  </div>
+
+<h1>Resistance, Ohm's Law and Resistor Codes</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>Ohm's law is not a law of nature &mdash; it
+    is a <b>description that some materials obey and others do not</b>. Where it holds, the current
+    is proportional to the voltage and the constant of proportionality has a name. The rest of this
+    page is what that constant is, how to measure it, and how to read it off a resistor without
+    measuring anything.</div>
+
+<h2>1.&nbsp; Where Ohm's law comes from</h2>
+
+<p>Current does not flow equally easily through everything. For almost all metals, though, the
+   relationship between the potential difference across a conductor and the current through it is
+   <b>linear</b> &mdash; double the voltage and you double the current.</p>
+
+<div class="mathblock">
+  <div class="mathline"><i>V</i> &prop; <i>I</i>&#160;&#160;&#160;&#160;&#8594;&#160;&#160;&#160;&#160;<i>V</i> = <i>k</i>&#8201;<i>I</i>&#160;&#160;&#160;&#160;&#8594;&#160;&#160;&#160;&#160;<b><i>V</i> = <i>I</i>&#8201;<i>R</i></b></div>
+</div>
+
+<div class="tip"><span class="label">What the constant is doing</span>A constant is what turns a
+   proportion into an equation, and here that constant <i>is</i> the resistance. Read the equation
+   as <i>R</i> = <i>V</i>/<i>I</i> and it says something concrete: <b>more resistance means less
+   current for the same voltage.</b></div>
+
+<table class="defs">
+  <tr><td class="term"><i>V</i></td><td>Potential difference across the component</td><td>V</td></tr>
+  <tr><td class="term"><i>I</i></td><td>Current through it</td><td>A</td></tr>
+  <tr><td class="term"><i>R</i></td><td>Resistance</td><td>&#8486;</td></tr>
+</table>
+
+<p>The unit falls out of the definition rather than being invented: one volt per amp is one
+   <b>ohm</b>, written with the Greek capital omega.</p>
+
+<div class="mathblock">
+  <div class="mathline"><span class="frac"><span class="top">1 V</span><span class="bot">1 A</span></span> = 1 &#8486;</div>
+</div>
+
+<h2>2.&nbsp; Measuring it, and the axes trap</h2>
+
+<p>Put a resistor across a variable supply, step the voltage up and record the current. Trevor's
+   measured set for a resistor rated at 220&nbsp;&#8486;:</p>
+
+<table class="grid"><tr><th>Voltage (V)</th><th>Current (A)</th></tr>
+<tr><td>1.0</td><td>0.005</td></tr>
+<tr><td>2.0</td><td>0.009</td></tr>
+<tr><td>3.0</td><td>0.014</td></tr>
+<tr><td>4.0</td><td>0.019</td></tr>
+<tr><td>5.0</td><td>0.023</td></tr>
+<tr><td>6.0</td><td>0.027</td></tr>
+<tr><td>7.0</td><td>0.033</td></tr>
+<tr><td>8.0</td><td>0.036</td></tr>
+<tr><td>9.0</td><td>0.043</td></tr>
+<tr><td>10.0</td><td>0.045</td></tr>
+</table>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Measured current against voltage for a 220 ohm resistor: ten points on a straight line through the origin, with the fitted slope and its reciprocal.">
+  <rect x="70.0" y="40.0" width="360.0" height="210.0" fill="none" stroke="#d7e2da" stroke-width="1"/>
+  <line x1="70.0" y1="208.0" x2="430.0" y2="208.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="212.0" text-anchor="end" font-size="11" fill="#5c6b62">0.01</text>
+  <line x1="70.0" y1="166.0" x2="430.0" y2="166.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="170.0" text-anchor="end" font-size="11" fill="#5c6b62">0.02</text>
+  <line x1="70.0" y1="124.0" x2="430.0" y2="124.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="128.0" text-anchor="end" font-size="11" fill="#5c6b62">0.03</text>
+  <line x1="70.0" y1="82.0" x2="430.0" y2="82.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="86.0" text-anchor="end" font-size="11" fill="#5c6b62">0.04</text>
+  <line x1="70.0" y1="40.0" x2="430.0" y2="40.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="44.0" text-anchor="end" font-size="11" fill="#5c6b62">0.05</text>
+  <line x1="135.5" y1="250.0" x2="135.5" y2="40.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="135.5" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">2</text>
+  <line x1="200.9" y1="250.0" x2="200.9" y2="40.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="200.9" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">4</text>
+  <line x1="266.4" y1="250.0" x2="266.4" y2="40.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="266.4" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">6</text>
+  <line x1="331.8" y1="250.0" x2="331.8" y2="40.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="331.8" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">8</text>
+  <line x1="397.3" y1="250.0" x2="397.3" y2="40.0" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="397.3" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">10</text>
+  <line x1="70.0" y1="248.9" x2="430.0" y2="37.8" stroke="#2457b8" stroke-width="1.6"/>
+  <circle cx="102.7" cy="229.0" r="3.4" fill="#2457b8"/>
+  <circle cx="135.5" cy="212.2" r="3.4" fill="#2457b8"/>
+  <circle cx="168.2" cy="191.2" r="3.4" fill="#2457b8"/>
+  <circle cx="200.9" cy="170.2" r="3.4" fill="#2457b8"/>
+  <circle cx="233.6" cy="153.4" r="3.4" fill="#2457b8"/>
+  <circle cx="266.4" cy="136.6" r="3.4" fill="#2457b8"/>
+  <circle cx="299.1" cy="111.4" r="3.4" fill="#2457b8"/>
+  <circle cx="331.8" cy="98.8" r="3.4" fill="#2457b8"/>
+  <circle cx="364.5" cy="69.4" r="3.4" fill="#2457b8"/>
+  <circle cx="397.3" cy="61.0" r="3.4" fill="#2457b8"/>
+  <text x="250" y="284.0" text-anchor="middle" font-size="12.5">Voltage <tspan font-style="italic">V</tspan> (V)</text>
+  <text x="24" y="145" text-anchor="middle" font-size="12.5" transform="rotate(-90 24 145)">Current <tspan font-style="italic">I</tspan> (A)</text>
+  <text x="420.0" y="192.0" text-anchor="end" font-size="12.5" fill="#2457b8">slope = 0.00457 A/V</text>
+  <text x="420.0" y="211.0" text-anchor="end" font-size="13" fill="#1e6b3c" font-weight="bold">1/slope = 218.8 &#8486;</text>
+  <text x="420.0" y="228.0" text-anchor="end" font-size="11.5" fill="#5c6b62">rated 220 &#8486; &#8212; 0.5% out</text>
+</svg><figcaption>His ten points with a least-squares line through them. The fit is computed
+   from the table above, not copied from the slide.</figcaption></figure>
+
+<div class="tip"><span class="label">★ The point of the whole slide</span>Look at what is on the
+   axes. This is <b><i>I</i> against <i>V</i></b>, not <i>V</i> against <i>I</i> &mdash; so the
+   graph is <i>I</i> = (1/<i>R</i>)<i>V</i>, and its <b>slope is 1/<i>R</i></b>, not <i>R</i>. You
+   have to take the reciprocal to get the resistance. Trevor says it in one line on the slide:
+   <i>&ldquo;We didn't plot V = I R, we plotted I = (1/R) V.&rdquo;</i> It is the commonest way to
+   get a factor of 50&#8201;000 wrong in a lab report.</div>
+
+<div class="mathblock">
+  <div class="mathline">slope = <span class="frac"><span class="top">&#916;<i>I</i></span><span class="bot">&#916;<i>V</i></span></span> = 0.00457 <span class="frac"><span class="top">A</span><span class="bot">V</span></span>&#160;&#160;&#160;&#160;&#8594;&#160;&#160;&#160;&#160;<i>R</i> = <span class="frac"><span class="top">1</span><span class="bot">slope</span></span> = 218.8 &#8486;</div>
+</div>
+
+<p>Against a rated 220&nbsp;&#8486; that is 0.5&#8201;% out, which is well inside the
+   &plusmn;5&#8201;% tolerance such a resistor carries &mdash; so the measurement agrees with the
+   label, and that agreement is the result.</p>
+
+<p class="why">Two small things about the slide's own numbers. It quotes <b>217.4&nbsp;&#8486;</b>,
+   which is 1/0.0046 &mdash; the slope rounded to two figures first and then inverted; carrying the
+   full fit gives 218.8&nbsp;&#8486;. And its chart label reads <b>R&#178; = 0.96</b>, which does
+   not belong to this data: these ten points fit a straight line at <b>R&#178; = 0.997</b>. Neither
+   changes the conclusion.</p>
+
+<h2>3.&nbsp; When Ohm's law fails</h2>
+
+<p>A material that obeys <i>V</i> = <i>IR</i> with a constant <i>R</i> is called <b>ohmic</b>. Plenty
+   of things are not, and the most familiar one is a light bulb.</p>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Current against voltage for a tungsten filament lamp: the curve bends over, so the slope falls and the resistance rises as the filament heats.">
+  <rect x="70.0" y="40.0" width="360.0" height="210.0" fill="none" stroke="#d7e2da" stroke-width="1"/>
+  <line x1="70.0" y1="205.8" x2="430.0" y2="205.8" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="209.8" text-anchor="end" font-size="11" fill="#5c6b62">0.2</text>
+  <line x1="70.0" y1="161.6" x2="430.0" y2="161.6" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="165.6" text-anchor="end" font-size="11" fill="#5c6b62">0.4</text>
+  <line x1="70.0" y1="117.4" x2="430.0" y2="117.4" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="121.4" text-anchor="end" font-size="11" fill="#5c6b62">0.6</text>
+  <line x1="70.0" y1="73.2" x2="430.0" y2="73.2" stroke="#d7e2da" stroke-width="0.8"/>
+  <text x="62.0" y="77.2" text-anchor="end" font-size="11" fill="#5c6b62">0.8</text>
+  <text x="127.6" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">20</text>
+  <text x="185.2" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">40</text>
+  <text x="242.8" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">60</text>
+  <text x="300.4" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">80</text>
+  <text x="358.0" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">100</text>
+  <text x="415.6" y="266.0" text-anchor="middle" font-size="11" fill="#5c6b62">120</text>
+  <polyline points="75.8,215.9 81.5,204.4 87.3,196.0 93.0,189.0 98.8,183.1 104.6,177.7 110.3,172.9 116.1,168.4 121.8,164.3 127.6,160.4 133.4,156.8 139.1,153.3 144.9,150.0 150.6,146.8 156.4,143.8 162.2,140.9 167.9,138.1 173.7,135.3 179.4,132.7 185.2,130.2 191.0,127.7 196.7,125.3 202.5,122.9 208.2,120.6 214.0,118.4 219.8,116.2 225.5,114.1 231.3,112.0 237.0,109.9 242.8,107.9 248.6,105.9 254.3,104.0 260.1,102.1 265.8,100.2 271.6,98.4 277.4,96.6 283.1,94.8 288.9,93.1 294.6,91.4 300.4,89.7 306.2,88.0 311.9,86.3 317.7,84.7 323.4,83.1 329.2,81.5 335.0,80.0 340.7,78.4 346.5,76.9 352.2,75.4 358.0,73.9 363.8,72.4 369.5,71.0 375.3,69.5 381.0,68.1 386.8,66.7 392.6,65.3 398.3,63.9 404.1,62.6 409.8,61.2 415.6,59.9" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <line x1="84.4" y1="200.0" x2="142.0" y2="151.6" stroke="#1e6b3c" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <line x1="329.2" y1="81.5" x2="401.2" y2="63.3" stroke="#1e6b3c" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="144.9" y="192.5" font-size="12" fill="#1e6b3c" font-weight="bold">steeper &#8594; smaller R</text>
+  <text x="248.6" y="117.4" font-size="12" fill="#1e6b3c" font-weight="bold">shallower &#8594; larger R</text>
+  <text x="250" y="284.0" text-anchor="middle" font-size="12.5">Voltage <tspan font-style="italic">V</tspan> (V)</text>
+  <text x="24" y="145" text-anchor="middle" font-size="12.5" transform="rotate(-90 24 145)">Current <tspan font-style="italic">I</tspan> (A)</text>
+</svg><figcaption>A tungsten filament. The curve bends over, so the slope falls as the
+   voltage rises &mdash; and since the slope is 1/<i>R</i>, a falling slope means a <b>rising
+   resistance</b>.</figcaption></figure>
+
+<p>The reason is temperature. Driving more current through the filament heats it, and tungsten's
+   resistivity climbs with temperature, so the filament fights back harder the harder you drive it.
+   A cold bulb draws a large inrush current for a few milliseconds before it settles &mdash; which is
+   why bulbs so often fail at the moment you switch them on.</p>
+
+<div class="tip"><span class="label">Non-ohmic is the norm, not the exception</span>Diodes,
+   transistors, LEDs and thermistors are all deliberately non-ohmic, and most of modern electronics
+   is built out of exactly that. Ohm's law is the special case that happens to cover wires and
+   resistors.</div>
+
+<h2>4.&nbsp; Charge on a conductor, and why all of it is at one potential</h2>
+
+<p>Put excess charge on an isolated conductor and the charges repel each other until they are as far
+   apart as they can get &mdash; which puts them on the <b>outer surface</b>. Nothing moves after
+   that, and the whole conductor sits at one potential.</p>
+
+<p>Connect that conductor into a circuit and the picture changes: now the charges are <b>moving</b>,
+   so they are spread through the body of the conductor rather than pinned to its skin. What does
+   not change is that every point of a given cross-section is at the same potential &mdash; which is
+   what lets us talk about <i>the</i> voltage across a component at all.</p>
+
+<h2>5.&nbsp; Two symbols for the same thing</h2>
+
+<figure><svg viewBox="0 0 470 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two standard resistor symbols: the ANSI zig-zag and the IEC rectangle, each drawn in a length of wire.">
+  <line x1="40" y1="58" x2="150" y2="58" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="320" y1="58" x2="430" y2="58" stroke="#1d2b23" stroke-width="1.8"/>
+  <text x="40" y="44" font-size="12.5" fill="#5c6b62">wire</text>
+  <text x="430" y="44" text-anchor="end" font-size="12.5" fill="#5c6b62">wire</text>
+  <polyline points="150,58 178.3,43 206.7,73 235.0,43 263.3,73 291.7,43 320.0,73 320,58" fill="none" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="40" y1="170" x2="150" y2="170" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="320" y1="170" x2="430" y2="170" stroke="#1d2b23" stroke-width="1.8"/>
+  <text x="40" y="156" font-size="12.5" fill="#5c6b62">wire</text>
+  <text x="430" y="156" text-anchor="end" font-size="12.5" fill="#5c6b62">wire</text>
+  <rect x="178" y="155" width="114" height="30" fill="none" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="150" y1="170" x2="178" y2="170" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="292" y1="170" x2="320" y2="170" stroke="#1d2b23" stroke-width="1.8"/>
+  <text x="235" y="100" text-anchor="middle" font-size="13" font-weight="bold">ANSI</text>
+  <text x="235" y="118" text-anchor="middle" font-size="12" fill="#5c6b62">American National Standards Institute</text>
+  <text x="235" y="212" text-anchor="middle" font-size="13" font-weight="bold">IEC</text>
+  <text x="235" y="230" text-anchor="middle" font-size="12" fill="#5c6b62">International Electrotechnical Commission</text>
+</svg><figcaption>Both symbols mean the same component. Which one you meet depends on where
+   the schematic was drawn.</figcaption></figure>
+
+<div class="tip"><span class="label">A resistor is a poor conductor, not an insulator</span>That
+   distinction matters. An insulator would stop the current; a resistor is just bad enough at
+   conducting to drop a useful voltage across itself while still letting charge through.</div>
+
+<h2>6.&nbsp; Reading the colour code</h2>
+
+<p>Resistors are too small to print a number on, and a printed number would be hidden half the time
+   anyway. So the value is painted on in bands that wrap right round the body, readable whichever
+   way the resistor is rotated.</p>
+
+<div class="mathblock">
+  <div class="mathline"><i>AB</i> &times; 10<sup><i>C</i></sup> &plusmn; <i>D</i>&#8201;%</div>
+</div>
+
+<p>The first two bands are digits, the third is the power of ten to multiply by, and the fourth is
+   the tolerance. Black and brown are zero and one; the rest run in rainbow order, which is the only
+   part of the table worth memorising.</p>
+
+<table class="grid">
+  <tr><th>Colour</th><th>Digit</th><th>Multiplier</th></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#111111;border:1px solid #111111;margin-right:6px"></span>Black</td><td>0</td><td>10<sup>0</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#8a4b1e;border:1px solid #8a4b1e;margin-right:6px"></span>Brown</td><td>1</td><td>10<sup>1</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#c0392b;border:1px solid #c0392b;margin-right:6px"></span>Red</td><td>2</td><td>10<sup>2</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#e07b22;border:1px solid #e07b22;margin-right:6px"></span>Orange</td><td>3</td><td>10<sup>3</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#f2c200;border:1px solid #f2c200;margin-right:6px"></span>Yellow</td><td>4</td><td>10<sup>4</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#1e8a3c;border:1px solid #1e8a3c;margin-right:6px"></span>Green</td><td>5</td><td>10<sup>5</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#2457b8;border:1px solid #2457b8;margin-right:6px"></span>Blue</td><td>6</td><td>10<sup>6</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#6b2fa0;border:1px solid #6b2fa0;margin-right:6px"></span>Violet</td><td>7</td><td>10<sup>7</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#9aa0a2;border:1px solid #9aa0a2;margin-right:6px"></span>Gray</td><td>8</td><td>10<sup>8</sup></td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#ffffff;border:1px solid #999;margin-right:6px"></span>White</td><td>9</td><td>10<sup>9</sup></td></tr>
+</table>
+
+<figure><svg viewBox="0 0 470 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A four-band resistor: yellow, violet, brown and gold, decoding to 470 ohms plus or minus five percent.">
+  <line x1="26" y1="78" x2="96" y2="78" stroke="#9aa0a2" stroke-width="7"/>
+  <line x1="374" y1="78" x2="444" y2="78" stroke="#9aa0a2" stroke-width="7"/>
+  <rect x="96" y="48" width="278" height="60" rx="26" fill="#e7cfa6" stroke="#1d2b23" stroke-width="1.4"/>
+  <rect x="140" y="48" width="22" height="60" fill="#f2c200" stroke="#1d2b23" stroke-width="1.1"/>
+  <text x="151" y="38" text-anchor="middle" font-size="13" font-style="italic">A</text>
+  <line x1="151" y1="112" x2="151" y2="136" stroke="#2457b8" stroke-width="1.3"/>
+  <text x="151" y="154" text-anchor="middle" font-size="13">4</text>
+  <text x="151" y="172" text-anchor="middle" font-size="11" fill="#5c6b62">yellow</text>
+  <rect x="190" y="48" width="22" height="60" fill="#6b2fa0" stroke="#1d2b23" stroke-width="1.1"/>
+  <text x="201" y="38" text-anchor="middle" font-size="13" font-style="italic">B</text>
+  <line x1="201" y1="112" x2="201" y2="136" stroke="#2457b8" stroke-width="1.3"/>
+  <text x="201" y="154" text-anchor="middle" font-size="13">7</text>
+  <text x="201" y="172" text-anchor="middle" font-size="11" fill="#5c6b62">violet</text>
+  <rect x="240" y="48" width="22" height="60" fill="#8a4b1e" stroke="#1d2b23" stroke-width="1.1"/>
+  <text x="251" y="38" text-anchor="middle" font-size="13" font-style="italic">C</text>
+  <line x1="251" y1="112" x2="251" y2="136" stroke="#2457b8" stroke-width="1.3"/>
+  <text x="251" y="154" text-anchor="middle" font-size="13">&times;10<tspan font-size="9" dy="-5">1</tspan></text>
+  <text x="251" y="172" text-anchor="middle" font-size="11" fill="#5c6b62">brown</text>
+  <rect x="310" y="48" width="22" height="60" fill="#e8b008" stroke="#1d2b23" stroke-width="1.1"/>
+  <text x="321" y="38" text-anchor="middle" font-size="13" font-style="italic">D</text>
+  <line x1="321" y1="112" x2="321" y2="136" stroke="#2457b8" stroke-width="1.3"/>
+  <text x="321" y="154" text-anchor="middle" font-size="13">&plusmn;5%</text>
+  <text x="321" y="172" text-anchor="middle" font-size="11" fill="#5c6b62">gold</text>
+  <text x="235" y="206" text-anchor="middle" font-size="15">47 &times; 10<tspan font-size="10" dy="-6">1</tspan><tspan dy="6"> </tspan> &#8486; = <tspan font-weight="bold">470 &#8486;</tspan>, &plusmn;5%</text>
+</svg><figcaption>Trevor's worked example: yellow&#8211;violet&#8211;brown&#8211;gold is
+   47&#8201;&times;&#8201;10 = 470&#8201;&#8486;, &plusmn;5&#8201;%.</figcaption></figure>
+
+<table class="grid">
+  <tr><th>Colour</th><th>Tolerance</th></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#c0392b;border:1px solid #c0392b;margin-right:6px"></span>Red</td><td>&plusmn;2%</td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#e8b008;border:1px solid #e8b008;margin-right:6px"></span>Gold</td><td>&plusmn;5%</td></tr>
+  <tr><td class="term"><span style="display:inline-block;width:13px;height:13px;vertical-align:-2px;background:#c8ccce;border:1px solid #999;margin-right:6px"></span>Silver</td><td>&plusmn;10%</td></tr>
+</table>
+
+<div class="tip"><span class="label">⚠ Corrected from the slide</span>The deck's tolerance table
+   reads <b>Silver &plusmn;5&#8201;%</b> and <b>Gold &plusmn;10&#8201;%</b>. Both are the wrong way
+   round, and the worked example compounds it by drawing a <b>silver</b> fourth band while labelling
+   the answer &plusmn;5&#8201;%. <b>Gold is &plusmn;5&#8201;%; silver is &plusmn;10&#8201;%</b> &mdash;
+   which is what Trevor's own companion handout, <i>Resistance Color Codes</i>, says in the same
+   folder. His arithmetic is right and is kept exactly: 4, 7, &times;10 gives 470&#8201;&#8486;. The
+   figure above redraws the fourth band <b>gold</b> so that the picture and the number agree. Get
+   this the wrong way round in the lab and you will accept a resistor that is twice as far out of
+   spec as you think.</div>
+
+<p class="why">Telling the bands apart is genuinely hard on a resistor with a dark or blue body, and
+   gold and silver look alike under poor light. A magnifier and a bright lamp are not fussiness. If
+   it still will not resolve, measure it.</p>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term"><i>V</i> = <i>IR</i></td><td>Ohm's law &mdash; a description that ohmic
+      materials obey, not a law of nature</td><td></td></tr>
+  <tr><td class="term">slope</td><td>On an <i>I</i>-vs-<i>V</i> graph the slope is <b>1/<i>R</i></b>.
+      Invert it.</td><td>A/V</td></tr>
+  <tr><td class="term">non-ohmic</td><td>A bent <i>I</i>-vs-<i>V</i> curve. A filament's resistance
+      rises as it heats.</td><td></td></tr>
+  <tr><td class="term"><i>AB</i>&times;10<sup><i>C</i></sup></td><td>Two digits, a multiplier, then
+      tolerance: <b>gold &plusmn;5&#8201;%, silver &plusmn;10&#8201;%</b></td><td>&#8486;</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>Resistance and Ohm's Law</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>

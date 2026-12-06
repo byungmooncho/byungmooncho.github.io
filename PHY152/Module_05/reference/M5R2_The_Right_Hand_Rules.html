@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5R2 &mdash; The Right-Hand Rules</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 5 (Magnetism)
+     Tier B reference page, M5R2 of twelve.
+     SOURCE: b-Right Hand Rule.pptx, 7 slides, all read.
+     ALSO: e-Torques on Current Loops s3 - the area-vector rule, which
+     triage rev 2 section 5 places beside the other three HERE.
+
+     ⚠⚠ TWO ERRATA CORRECTED ON THE PAGE, both on his s4.
+     (1) "The magnitude of the DOT PRODUCT is given by F_B = q v B sin th."
+         It is the CROSS product.  THE SAME SLIDE DECK WRITES
+         F_B = q v x B on s6 and s7 - it contradicts itself two slides
+         later.  The identical sentence is on a-Magnetic Fields s8, so it
+         was written once and pasted into two decks (triage finding 1).
+     (2) "If you go past th = 180 deg, the force becomes negative."
+         A MAGNITUDE CANNOT BE NEGATIVE (triage finding 2).  What his own
+         figure shows - and it is drawn correctly - is the force VECTOR
+         REVERSING.  The page says that, and keeps his figure's behaviour.
+
+     ★ s3 IS THE BEST SLIDE IN THE MODULE and the page is built round it:
+     three right-hand rules side by side with "be consistent with the
+     right-hand rule you use".  His own notes have no equivalent.
+     Redrawn as FOUR schematic hands in one pose vocabulary (his three plus
+     the area-vector rule), because his three are PHOTOGRAPHS - one of his
+     own hand, two OpenStax rasters - and a photograph cannot show that
+     three of the four are the same curl applied to different pairs.
+
+     ⚠ s5 is titled "Magnetic Field Lines" but is about drawing 3D vectors
+     on 2D paper.  Content kept (the page needs the notation); the title is
+     not reproduced, and field lines proper are M5R1.
+
+     NOT REPRODUCED: the photograph of his hand (s3), the two OpenStax hand
+     rasters (s3), the OpenStax raster on s6, and the Excel sine-function
+     inset on s4 - that curve is COMPUTED here instead.
+
+     NOTATION: the shared M5 banner, from m5_notation.py.
+     REFERENCES ARE LEAVES - no link to any note page.  No wrapper.
+     ==================================================================
+     */
+
+  
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 5 &middot; Magnetism</span>
+    <span>Chapter 11 (University Physics Vol.&nbsp;2) &middot; Deck: b-Right Hand Rule</span>
+  </div>
+
+<h1>The Right-Hand Rules</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>A cross product's direction is a convention, and the right hand is how it gets remembered &mdash; but there is more than one right-hand rule in circulation. Four of them side by side, what each one is actually for, and how the force follows the sine of the angle right through zero and out the other side.</div>
+
+<div class="tip"><span class="label">&#9888; Symbols used on this page</span><p>The lecture decks this module is built from are not consistent with each other about three symbols, so <b>this page uses one choice throughout</b> and name it here. If a slide you have looks different, this is why.</p><table class="grid"><tr><th>Quantity</th><th>Written here</th><th>Also seen in the slides as</th></tr><tr><td>electromotive force</td><td><b>&#8496;</b></td><td><i>V</i><sub>emf</sub> &mdash; the same thing, and the same &#8496; used in Module 4</td></tr><tr><td>current density</td><td><b><i>J</i></b></td><td>&#963; &mdash; which in Module 4 means <b>conductivity</b>, and elsewhere a field gradient. Three meanings for one letter; <i>J</i> avoids all of them</td></tr><tr><td>distance along a ring&rsquo;s axis</td><td><b><i>z</i></b></td><td><i>y</i>, in one deck only</td></tr></table><p><b>None of this is a disagreement about physics.</b> It is one lesson being written up on different days. Where a page corrects something that <i>is</i> a physics or units error, it says so in a box of its own.</p></div>
+
+<h2>1.&nbsp; One cross product, four hands</h2>
+
+<p>A cross product has a direction that no amount of arithmetic will hand you &mdash; you have to
+   decide which of the two perpendicular directions it is. That decision is a <b>convention</b>, and
+   the right hand is how it gets remembered.</p>
+
+<p>The difficulty is that there is more than one right-hand rule in circulation, and they use the
+   hand differently. The lecture slide this page is built on puts three of them side by side under
+   one warning, and it is the right warning:</p>
+
+<div class="tip"><span class="label">&#9733; The warning, in his words</span>
+   <b>&ldquo;Be consistent with the right-hand rule you use.&rdquo;</b> They all give the same
+   physics. Mixing two of them halfway through a problem is how you get a sign wrong.</div>
+
+<figure><svg viewBox="0 0 478 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four right-hand rules drawn side by side: the slap rule, the OpenStax curl rule, the rule for the field around a current, and the rule for a loop's area vector.">
+  <defs><marker id="m5a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="m5f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b7fb5"/></marker><marker id="m5r" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#c0392b"/></marker><marker id="m5g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker><marker id="m5b" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#2457b8"/></marker><marker id="m5m" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5c6b62"/></marker></defs>
+  <rect x="6" y="24" width="228" height="196" fill="none" stroke="#d7e2da" stroke-width="1.1" rx="4"/>
+  <text x="120.0" y="16" text-anchor="middle" font-size="12" font-weight="bold">Dr. Johnson&rsquo;s (the slap)</text>
+  <text x="120.0" y="210" text-anchor="middle" font-size="11" fill="#5c6b62">fingers and thumb need NOT be at 90&deg;</text>
+  <rect x="71.0" y="103.0" width="42.0" height="50.0" rx="7.0" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.2"/>
+  <rect x="111.0" y="109.0" width="30.0" height="9.5" rx="4.5" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.1"/>
+  <rect x="111.0" y="121.5" width="30.0" height="9.5" rx="4.5" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.1"/>
+  <rect x="111.0" y="134.0" width="30.0" height="9.5" rx="4.5" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.1"/>
+  <rect x="111.0" y="146.5" width="30.0" height="9.5" rx="4.5" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.1"/>
+  <rect x="70.0" y="77.0" width="11.0" height="30.0" rx="5.0" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.1"/>
+  <line x1="74" y1="98" x2="74" y2="52" stroke="#1e6b3c" stroke-width="2.6" marker-end="url(#m5g)"/>
+  <text x="60" y="60" font-size="13" font-weight="bold" fill="#1e6b3c">v</text>
+  <line x1="138" y1="128" x2="218" y2="128" stroke="#2457b8" stroke-width="2.6" marker-end="url(#m5b)"/>
+  <text x="204" y="119" font-size="13" font-weight="bold" fill="#2457b8">B</text>
+  <circle cx="92" cy="128" r="9" fill="#fff" stroke="#c0392b" stroke-width="1.8"/>
+  <circle cx="92" cy="128" r="2.3" fill="#c0392b"/>
+  <text x="120.0" y="190" text-anchor="middle" font-size="12" fill="#c0392b"><tspan font-weight="bold">F</tspan> out of the page, through the palm</text>
+  <rect x="244" y="24" width="228" height="196" fill="none" stroke="#d7e2da" stroke-width="1.1" rx="4"/>
+  <text x="358.0" y="16" text-anchor="middle" font-size="12" font-weight="bold">OpenStax (curl v into B)</text>
+  <text x="358.0" y="210" text-anchor="middle" font-size="11" fill="#5c6b62">same answer, different hand</text>
+  <rect x="308.0" y="113.0" width="40.0" height="46.0" rx="7.0" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.2"/>
+  <path d="M 346.0 119.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 346.0 119.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 346.0 130.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 346.0 130.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 346.0 142.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 346.0 142.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 346.0 153.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 346.0 153.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <rect x="307.0" y="87.0" width="11.0" height="30.0" rx="5.0" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.1"/>
+  <line x1="310" y1="110" x2="310" y2="52" stroke="#c0392b" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="296" y="60" font-size="13" font-weight="bold" fill="#c0392b">F</text>
+  <line x1="350" y1="110" x2="402" y2="110" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#m5g)"/>
+  <text x="406" y="114" font-size="13" font-weight="bold" fill="#1e6b3c">v</text>
+  <line x1="352" y1="166" x2="402" y2="166" stroke="#2457b8" stroke-width="2.4" marker-end="url(#m5b)"/>
+  <text x="406" y="170" font-size="13" font-weight="bold" fill="#2457b8">B</text>
+  <path d="M 390 118 a 26 26 0 0 1 0 40" fill="none" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#m5m)"/>
+  <rect x="6" y="248" width="228" height="196" fill="none" stroke="#d7e2da" stroke-width="1.1" rx="4"/>
+  <text x="120.0" y="240" text-anchor="middle" font-size="12" font-weight="bold">the field around a current</text>
+  <text x="120.0" y="434" text-anchor="middle" font-size="11" fill="#5c6b62">a DIFFERENT question &mdash; no force here</text>
+  <rect x="70.0" y="337.0" width="40.0" height="46.0" rx="7.0" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.2"/>
+  <path d="M 108.0 343.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 108.0 343.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 108.0 354.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 108.0 354.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 108.0 366.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 108.0 366.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 108.0 377.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 108.0 377.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <rect x="69.0" y="311.0" width="11.0" height="30.0" rx="5.0" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.1"/>
+  <line x1="72" y1="334" x2="72" y2="276" stroke="#1e6b3c" stroke-width="2.6" marker-end="url(#m5g)"/>
+  <text x="56" y="284" font-size="13" font-weight="bold" fill="#1e6b3c">I</text>
+  <line x1="114" y1="334" x2="166" y2="334" stroke="#2457b8" stroke-width="2.2" marker-end="url(#m5b)"/>
+  <text x="170" y="338" font-size="13" font-weight="bold" fill="#2457b8">B</text>
+  <line x1="166" y1="390" x2="114" y2="390" stroke="#2457b8" stroke-width="2.2" marker-end="url(#m5b)" opacity="0.45"/>
+  <text x="120.0" y="408" text-anchor="middle" font-size="10" fill="#5c6b62">the far side runs the other way</text>
+  <path d="M 156 342 a 26 26 0 0 1 0 40" fill="none" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#m5m)"/>
+  <rect x="244" y="248" width="228" height="196" fill="none" stroke="#d7e2da" stroke-width="1.1" rx="4"/>
+  <text x="358.0" y="240" text-anchor="middle" font-size="12" font-weight="bold">the area vector of a loop</text>
+  <text x="358.0" y="434" text-anchor="middle" font-size="11" fill="#5c6b62">from the torque deck &mdash; same curl</text>
+  <rect x="302.0" y="337.0" width="40.0" height="46.0" rx="7.0" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.2"/>
+  <path d="M 340.0 343.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 340.0 343.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 340.0 354.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 340.0 354.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 340.0 366.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 340.0 366.0 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <path d="M 340.0 377.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#c9a789" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M 340.0 377.5 q 22.0 1.0 24.0 15.0" fill="none" stroke="#f4e3d2" stroke-width="5.0" stroke-linecap="round"/>
+  <rect x="301.0" y="311.0" width="11.0" height="30.0" rx="5.0" fill="#f4e3d2" stroke="#c9a789" stroke-width="1.1"/>
+  <line x1="304" y1="334" x2="304" y2="276" stroke="#1d2b23" stroke-width="2.6" marker-end="url(#m5a)"/>
+  <text x="286" y="284" font-size="13" font-weight="bold">A</text>
+  <ellipse cx="390" cy="366" rx="28" ry="15" fill="none" stroke="#1e6b3c" stroke-width="2.4"/>
+  <path d="M 416 362 l 4 4 l -5 4 z" fill="#1e6b3c"/>
+  <text x="424" y="370" font-size="13" font-weight="bold" fill="#1e6b3c">I</text>
+</svg><figcaption>Four right-hand rules. Three of them are the same curl applied to a
+   different pair of things; only the first uses a flat hand.</figcaption></figure>
+
+<table class="grid">
+  <tr><th>Rule</th><th>Thumb</th><th>Fingers</th><th>Answer</th></tr>
+  <tr><td><b>The slap</b> &mdash; his preferred one</td><td><b><i>v</i></b>, the way the charge
+      moves</td><td><b><i>B</i></b>, the field</td><td><b>the palm</b> &mdash; the way you would
+      slap</td></tr>
+  <tr><td><b>Curl v into B</b> &mdash; OpenStax</td><td><b><i>F</i></b></td><td>sweep from
+      <b><i>v</i></b> round to <b><i>B</i></b></td><td><b>the thumb</b></td></tr>
+  <tr><td><b>Field around a current</b></td><td><i>I</i></td><td>curl round the wire</td>
+      <td><b>the fingers</b> &mdash; they follow <b><i>B</i></b></td></tr>
+  <tr><td><b>Area vector of a loop</b></td><td><b><i>A</i></b></td><td>curl the way the current
+      goes round</td><td><b>the thumb</b></td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9733; They are not four alternatives &mdash; they answer two different questions</span>
+   <p>The <b>first two</b> are genuinely interchangeable: both give the force on a moving charge,
+   and they will never disagree. Use whichever your hand finds easier and then stop switching.</p>
+   <p>The <b>third</b> is not an alternative to them at all. It answers <i>&ldquo;what field does
+   this current make?&rdquo;</i>, which is a different question with no force in it anywhere &mdash;
+   that is Module 5's second half, from M5R5 onwards.</p>
+   <p>The <b>fourth</b> fixes which way round a surface counts as positive, and matters once there
+   is a loop with a current in it.</p></div>
+
+<h3>Why the slap rule has an odd feature</h3>
+
+<p>In the slap rule your thumb and fingers do <b>not</b> have to be at right angles &mdash; and that
+   is not sloppiness. <b><i>v</i></b> and <b><i>B</i></b> need not be perpendicular either. Whatever
+   angle you open your hand to, the <b>palm stays perpendicular to both</b>, which is exactly what
+   the force does.</p>
+
+<h2>2.&nbsp; Drawing three dimensions on a flat page</h2>
+
+<p>A cross product is never flat &mdash; the answer sticks out of the plane the other two lie in. So
+   a page needs a way to draw a vector coming toward you or going away from you:</p>
+
+<figure><svg viewBox="0 0 470 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Notation for drawing three-dimensional vectors on a flat page: an arrow in the plane, a cross for into the page, a dot for out of the page.">
+  <defs><marker id="m5a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="m5f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b7fb5"/></marker><marker id="m5r" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#c0392b"/></marker><marker id="m5g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker><marker id="m5b" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#2457b8"/></marker><marker id="m5m" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5c6b62"/></marker></defs>
+  <text x="84" y="26" text-anchor="middle" font-size="12" font-weight="bold">in the plane</text>
+  <line x1="50" y1="72" x2="114" y2="72" stroke="#2457b8" stroke-width="2.4" marker-end="url(#m5b)"/>
+  <text x="84" y="104" text-anchor="middle" font-size="11" fill="#5c6b62">you see it side-on</text>
+  <text x="236" y="26" text-anchor="middle" font-size="12" font-weight="bold">into the page</text>
+  <circle cx="236" cy="72" r="15" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="225.8" y1="61.8" x2="246.2" y2="82.2" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="225.8" y1="82.2" x2="246.2" y2="61.8" stroke="#2457b8" stroke-width="1.6"/>
+  <text x="236" y="104" text-anchor="middle" font-size="11" fill="#5c6b62">the tail feathers, going away</text>
+  <text x="388" y="26" text-anchor="middle" font-size="12" font-weight="bold">out of the page</text>
+  <circle cx="388" cy="72" r="15" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="388" cy="72" r="3.9" fill="#2457b8"/>
+  <text x="388" y="104" text-anchor="middle" font-size="11" fill="#5c6b62">the point, coming at you</text>
+  <circle cx="118" cy="150" r="11" fill="#fff" stroke="#5c6b62" stroke-width="1.8"/>
+  <line x1="110.5" y1="142.5" x2="125.5" y2="157.5" stroke="#5c6b62" stroke-width="1.6"/>
+  <line x1="110.5" y1="157.5" x2="125.5" y2="142.5" stroke="#5c6b62" stroke-width="1.6"/>
+  <line x1="134" y1="150" x2="298" y2="150" stroke="#5c6b62" stroke-width="2"/>
+  <path d="M 136 143 l 9 7 l -9 7" fill="none" stroke="#5c6b62" stroke-width="1.5"/>
+  <path d="M 145 143 l 9 7 l -9 7" fill="none" stroke="#5c6b62" stroke-width="1.5"/>
+  <path d="M 154 143 l 9 7 l -9 7" fill="none" stroke="#5c6b62" stroke-width="1.5"/>
+  <circle cx="314" cy="150" r="11" fill="#fff" stroke="#5c6b62" stroke-width="1.8"/>
+  <circle cx="314" cy="150" r="2.9" fill="#5c6b62"/>
+  <text x="235.0" y="182" text-anchor="middle" font-size="12" fill="#5c6b62">one arrow, seen from each end</text>
+</svg><figcaption>The mnemonic is a single arrow seen from each end: the fletching makes a
+   cross going away, the point makes a dot coming at you.</figcaption></figure>
+
+<h2>3.&nbsp; How big the force is</h2>
+
+<div class="mathblock">
+  <div class="mathline"><b><i>F</i></b><sub>B</sub> = <i>q</i>&#8201;<b><i>v</i></b> &times; <b><i>B</i></b>&#160;&#160;&#160;&#160;&#160;&#160;<i>F</i><sub>B</sub> = <i>qvB</i>&#8201;sin&#8201;&#952;</div>
+</div>
+
+<p>Swing the velocity round while the field stays put, and the force follows sin&#8201;&#952;:</p>
+
+<figure><svg viewBox="0 0 470 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A positive charge in a field pointing right, with its velocity swung from 0 to 215 degrees; the magnetic force grows to a maximum at 90 degrees, falls to zero at 180, and points the other way beyond it, following a plotted sine curve.">
+  <defs><marker id="m5a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="m5f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b7fb5"/></marker><marker id="m5r" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#c0392b"/></marker><marker id="m5g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker><marker id="m5b" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#2457b8"/></marker><marker id="m5m" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5c6b62"/></marker></defs>
+  <line x1="18" y1="112" x2="448" y2="112" stroke="#d7e2da" stroke-width="1.1"/>
+  <line x1="34.0" y1="112" x2="84.0" y2="112" stroke="#2457b8" stroke-width="1.6" marker-end="url(#m5b)"/>
+  <line x1="54.0" y1="112" x2="88.0" y2="112.0" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#m5g)"/>
+  <text x="54.0" y="60" text-anchor="middle" font-size="10.5" fill="#5c6b62" font-weight="bold">F = 0</text>
+  <circle cx="54.0" cy="112" r="5" fill="#2457b8" stroke="#1d2b23" stroke-width="0.9"/>
+  <text x="54.0" y="115.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">+</text>
+  <text x="54.0" y="176" text-anchor="middle" font-size="10.5" font-style="italic">&#952; = 0&deg;</text>
+  <line x1="94.66666666666666" y1="112" x2="144.66666666666666" y2="112" stroke="#2457b8" stroke-width="1.6" marker-end="url(#m5b)"/>
+  <line x1="114.66666666666666" y1="112" x2="144.1" y2="95.0" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#m5g)"/>
+  <line x1="114.66666666666666" y1="112" x2="114.66666666666666" y2="90.0" stroke="#c0392b" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="114.66666666666666" y="83.0" text-anchor="middle" font-size="10.5" fill="#c0392b" font-weight="bold">F</text>
+  <circle cx="114.66666666666666" cy="112" r="5" fill="#2457b8" stroke="#1d2b23" stroke-width="0.9"/>
+  <text x="114.66666666666666" y="115.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">+</text>
+  <text x="114.66666666666666" y="176" text-anchor="middle" font-size="10.5" font-style="italic">&#952; = 30&deg;</text>
+  <line x1="155.33333333333331" y1="112" x2="205.33333333333331" y2="112" stroke="#2457b8" stroke-width="1.6" marker-end="url(#m5b)"/>
+  <line x1="175.33333333333331" y1="112" x2="192.3" y2="82.6" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#m5g)"/>
+  <line x1="175.33333333333331" y1="112" x2="175.33333333333331" y2="73.9" stroke="#c0392b" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="175.33333333333331" y="66.9" text-anchor="middle" font-size="10.5" fill="#c0392b" font-weight="bold">F</text>
+  <circle cx="175.33333333333331" cy="112" r="5" fill="#2457b8" stroke="#1d2b23" stroke-width="0.9"/>
+  <text x="175.33333333333331" y="115.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">+</text>
+  <text x="175.33333333333331" y="176" text-anchor="middle" font-size="10.5" font-style="italic">&#952; = 60&deg;</text>
+  <line x1="216.0" y1="112" x2="266.0" y2="112" stroke="#2457b8" stroke-width="1.6" marker-end="url(#m5b)"/>
+  <line x1="236.0" y1="112" x2="236.0" y2="78.0" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#m5g)"/>
+  <line x1="236.0" y1="112" x2="236.0" y2="68.0" stroke="#c0392b" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="236.0" y="61.0" text-anchor="middle" font-size="10.5" fill="#c0392b" font-weight="bold">F</text>
+  <circle cx="236.0" cy="112" r="5" fill="#2457b8" stroke="#1d2b23" stroke-width="0.9"/>
+  <text x="236.0" y="115.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">+</text>
+  <text x="236.0" y="176" text-anchor="middle" font-size="10.5" font-style="italic">&#952; = 90&deg;</text>
+  <line x1="276.66666666666663" y1="112" x2="326.66666666666663" y2="112" stroke="#2457b8" stroke-width="1.6" marker-end="url(#m5b)"/>
+  <line x1="296.66666666666663" y1="112" x2="274.8" y2="86.0" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#m5g)"/>
+  <line x1="296.66666666666663" y1="112" x2="296.66666666666663" y2="78.3" stroke="#c0392b" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="296.66666666666663" y="71.3" text-anchor="middle" font-size="10.5" fill="#c0392b" font-weight="bold">F</text>
+  <circle cx="296.66666666666663" cy="112" r="5" fill="#2457b8" stroke="#1d2b23" stroke-width="0.9"/>
+  <text x="296.66666666666663" y="115.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">+</text>
+  <text x="296.66666666666663" y="176" text-anchor="middle" font-size="10.5" font-style="italic">&#952; = 130&deg;</text>
+  <line x1="337.3333333333333" y1="112" x2="387.3333333333333" y2="112" stroke="#2457b8" stroke-width="1.6" marker-end="url(#m5b)"/>
+  <line x1="357.3333333333333" y1="112" x2="323.3" y2="112.0" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#m5g)"/>
+  <text x="357.3333333333333" y="60" text-anchor="middle" font-size="10.5" fill="#5c6b62" font-weight="bold">F = 0</text>
+  <circle cx="357.3333333333333" cy="112" r="5" fill="#2457b8" stroke="#1d2b23" stroke-width="0.9"/>
+  <text x="357.3333333333333" y="115.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">+</text>
+  <text x="357.3333333333333" y="176" text-anchor="middle" font-size="10.5" font-style="italic">&#952; = 180&deg;</text>
+  <line x1="398.0" y1="112" x2="448.0" y2="112" stroke="#2457b8" stroke-width="1.6" marker-end="url(#m5b)"/>
+  <line x1="418.0" y1="112" x2="390.1" y2="131.5" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#m5g)"/>
+  <line x1="418.0" y1="112" x2="418.0" y2="137.2" stroke="#c0392b" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="418.0" y="152.2" text-anchor="middle" font-size="10.5" fill="#c0392b" font-weight="bold">F</text>
+  <circle cx="418.0" cy="112" r="5" fill="#2457b8" stroke="#1d2b23" stroke-width="0.9"/>
+  <text x="418.0" y="115.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">+</text>
+  <text x="418.0" y="176" text-anchor="middle" font-size="10.5" font-style="italic">&#952; = 215&deg;</text>
+  <text x="452" y="116" font-size="12" font-weight="bold" fill="#2457b8">B</text>
+  <text x="235.0" y="30" text-anchor="middle" font-size="11.5" fill="#5c6b62">the field stays put; the velocity swings round</text>
+  <line x1="30" y1="241.0" x2="442" y2="241.0" stroke="#d7e2da" stroke-width="1"/>
+  <polyline points="30.0,241.0 31.1,240.4 32.3,239.9 33.4,239.3 34.6,238.8 35.7,238.2 36.9,237.7 38.0,237.1 39.2,236.5 40.3,236.0 41.4,235.4 42.6,234.9 43.7,234.3 44.9,233.8 46.0,233.3 47.2,232.7 48.3,232.2 49.5,231.6 50.6,231.1 51.7,230.6 52.9,230.1 54.0,229.5 55.2,229.0 56.3,228.5 57.5,228.0 58.6,227.5 59.8,227.0 60.9,226.5 62.0,226.0 63.2,225.5 64.3,225.0 65.5,224.5 66.6,224.0 67.8,223.6 68.9,223.1 70.1,222.6 71.2,222.2 72.3,221.7 73.5,221.3 74.6,220.9 75.8,220.4 76.9,220.0 78.1,219.6 79.2,219.2 80.4,218.8 81.5,218.4 82.6,218.0 83.8,217.6 84.9,217.2 86.1,216.8 87.2,216.5 88.4,216.1 89.5,215.8 90.7,215.4 91.8,215.1 92.9,214.8 94.1,214.5 95.2,214.2 96.4,213.9 97.5,213.6 98.7,213.3 99.8,213.0 101.0,212.7 102.1,212.5 103.2,212.2 104.4,212.0 105.5,211.8 106.7,211.5 107.8,211.3 109.0,211.1 110.1,210.9 111.3,210.7 112.4,210.6 113.5,210.4 114.7,210.2 115.8,210.1 117.0,210.0 118.1,209.8 119.3,209.7 120.4,209.6 121.6,209.5 122.7,209.4 123.8,209.3 125.0,209.2 126.1,209.2 127.3,209.1 128.4,209.1 129.6,209.0 130.7,209.0 131.9,209.0 133.0,209.0 134.1,209.0 135.3,209.0 136.4,209.0 137.6,209.1 138.7,209.1 139.9,209.2 141.0,209.2 142.2,209.3 143.3,209.4 144.4,209.5 145.6,209.6 146.7,209.7 147.9,209.8 149.0,210.0 150.2,210.1 151.3,210.2 152.5,210.4 153.6,210.6 154.7,210.7 155.9,210.9 157.0,211.1 158.2,211.3 159.3,211.5 160.5,211.8 161.6,212.0 162.8,212.2 163.9,212.5 165.0,212.7 166.2,213.0 167.3,213.3 168.5,213.6 169.6,213.9 170.8,214.2 171.9,214.5 173.1,214.8 174.2,215.1 175.3,215.4 176.5,215.8 177.6,216.1 178.8,216.5 179.9,216.8 181.1,217.2 182.2,217.6 183.4,218.0 184.5,218.4 185.6,218.8 186.8,219.2 187.9,219.6 189.1,220.0 190.2,220.4 191.4,220.9 192.5,221.3 193.7,221.7 194.8,222.2 195.9,222.6 197.1,223.1 198.2,223.6 199.4,224.0 200.5,224.5 201.7,225.0 202.8,225.5 204.0,226.0 205.1,226.5 206.2,227.0 207.4,227.5 208.5,228.0 209.7,228.5 210.8,229.0 212.0,229.5 213.1,230.1 214.3,230.6 215.4,231.1 216.5,231.6 217.7,232.2 218.8,232.7 220.0,233.3 221.1,233.8 222.3,234.3 223.4,234.9 224.6,235.4 225.7,236.0 226.8,236.5 228.0,237.1 229.1,237.7 230.3,238.2 231.4,238.8 232.6,239.3 233.7,239.9 234.9,240.4 236.0,241.0 237.1,241.6 238.3,242.1 239.4,242.7 240.6,243.2 241.7,243.8 242.9,244.3 244.0,244.9 245.2,245.5 246.3,246.0 247.4,246.6 248.6,247.1 249.7,247.7 250.9,248.2 252.0,248.7 253.2,249.3 254.3,249.8 255.5,250.4 256.6,250.9 257.7,251.4 258.9,251.9 260.0,252.5 261.2,253.0 262.3,253.5 263.5,254.0 264.6,254.5 265.8,255.0 266.9,255.5 268.0,256.0 269.2,256.5 270.3,257.0 271.5,257.5 272.6,258.0 273.8,258.4 274.9,258.9 276.1,259.4 277.2,259.8 278.3,260.3 279.5,260.7 280.6,261.1 281.8,261.6 282.9,262.0 284.1,262.4 285.2,262.8 286.4,263.2 287.5,263.6 288.6,264.0 289.8,264.4 290.9,264.8 292.1,265.2 293.2,265.5 294.4,265.9 295.5,266.2 296.7,266.6 297.8,266.9 298.9,267.2 300.1,267.5 301.2,267.8 302.4,268.1 303.5,268.4 304.7,268.7 305.8,269.0 307.0,269.3 308.1,269.5 309.2,269.8 310.4,270.0 311.5,270.2 312.7,270.5 313.8,270.7 315.0,270.9 316.1,271.1 317.3,271.3 318.4,271.4 319.5,271.6 320.7,271.8 321.8,271.9 323.0,272.0 324.1,272.2 325.3,272.3 326.4,272.4 327.6,272.5 328.7,272.6 329.8,272.7 331.0,272.8 332.1,272.8 333.3,272.9 334.4,272.9 335.6,273.0 336.7,273.0 337.9,273.0 339.0,273.0 340.1,273.0 341.3,273.0 342.4,273.0 343.6,272.9 344.7,272.9 345.9,272.8 347.0,272.8 348.2,272.7 349.3,272.6 350.4,272.5 351.6,272.4 352.7,272.3 353.9,272.2 355.0,272.0 356.2,271.9 357.3,271.8 358.5,271.6 359.6,271.4 360.7,271.3 361.9,271.1 363.0,270.9 364.2,270.7 365.3,270.5 366.5,270.2 367.6,270.0 368.8,269.8 369.9,269.5 371.0,269.3 372.2,269.0 373.3,268.7 374.5,268.4 375.6,268.1 376.8,267.8 377.9,267.5 379.1,267.2 380.2,266.9 381.3,266.6 382.5,266.2 383.6,265.9 384.8,265.5 385.9,265.2 387.1,264.8 388.2,264.4 389.4,264.0 390.5,263.6 391.6,263.2 392.8,262.8 393.9,262.4 395.1,262.0 396.2,261.6 397.4,261.1 398.5,260.7 399.7,260.3 400.8,259.8 401.9,259.4 403.1,258.9 404.2,258.4 405.4,258.0 406.5,257.5 407.7,257.0 408.8,256.5 410.0,256.0 411.1,255.5 412.2,255.0 413.4,254.5 414.5,254.0 415.7,253.5 416.8,253.0 418.0,252.5 419.1,251.9 420.3,251.4 421.4,250.9 422.5,250.4 423.7,249.8 424.8,249.3 426.0,248.7 427.1,248.2 428.3,247.7 429.4,247.1 430.6,246.6 431.7,246.0 432.8,245.5 434.0,244.9 435.1,244.3 436.3,243.8 437.4,243.2 438.6,242.7 439.7,242.1 440.9,241.6 442.0,241.0" fill="none" stroke="#e08a1e" stroke-width="1.7"/>
+  <circle cx="30.0" cy="241.0" r="3.2" fill="#c0392b"/>
+  <circle cx="64.3" cy="225.0" r="3.2" fill="#c0392b"/>
+  <circle cx="98.7" cy="213.3" r="3.2" fill="#c0392b"/>
+  <circle cx="133.0" cy="209.0" r="3.2" fill="#c0392b"/>
+  <circle cx="178.8" cy="216.5" r="3.2" fill="#c0392b"/>
+  <circle cx="236.0" cy="241.0" r="3.2" fill="#c0392b"/>
+  <circle cx="276.1" cy="259.4" r="3.2" fill="#c0392b"/>
+  <line x1="30.0" y1="238.0" x2="30.0" y2="244.0" stroke="#5c6b62" stroke-width="1"/>
+  <text x="30.0" y="294" text-anchor="middle" font-size="10" fill="#5c6b62">0&deg;</text>
+  <line x1="133.0" y1="238.0" x2="133.0" y2="244.0" stroke="#5c6b62" stroke-width="1"/>
+  <text x="133.0" y="294" text-anchor="middle" font-size="10" fill="#5c6b62">90&deg;</text>
+  <line x1="236.0" y1="238.0" x2="236.0" y2="244.0" stroke="#5c6b62" stroke-width="1"/>
+  <text x="236.0" y="294" text-anchor="middle" font-size="10" fill="#5c6b62">180&deg;</text>
+  <line x1="339.0" y1="238.0" x2="339.0" y2="244.0" stroke="#5c6b62" stroke-width="1"/>
+  <text x="339.0" y="294" text-anchor="middle" font-size="10" fill="#5c6b62">270&deg;</text>
+  <line x1="442.0" y1="238.0" x2="442.0" y2="244.0" stroke="#5c6b62" stroke-width="1"/>
+  <text x="442.0" y="294" text-anchor="middle" font-size="10" fill="#5c6b62">360&deg;</text>
+  <text x="25" y="245.0" text-anchor="end" font-size="10" fill="#5c6b62">0</text>
+  <text x="335" y="230.0" text-anchor="middle" font-size="10.5" fill="#c0392b">negative here &#8212; the arrow flips</text>
+  <text x="235.0" y="314" text-anchor="middle" font-size="11.5" fill="#5c6b62">sin&#8201;&#952; &#8212; the same number that scales every red arrow above</text>
+</svg><figcaption>Every red arrow is scaled by the sine plotted underneath, so the two halves
+   of the picture are the same number twice.</figcaption></figure>
+
+<table class="grid">
+  <tr><th><span class="nocaps">&#952;</span></th><th>sin <span class="nocaps">&#952;</span></th><th>What the force does</th></tr>
+  <tr><td>0&deg;</td><td>0</td><td><b>Nothing.</b> Moving along the field is moving along the field;
+      there is nothing for the field to push across.</td></tr>
+  <tr><td>90&deg;</td><td>1</td><td><b>Maximum.</b> All of the motion is across the field.</td></tr>
+  <tr><td>180&deg;</td><td>0</td><td><b>Nothing again</b> &mdash; antiparallel is still parallel as
+      far as a sine is concerned.</td></tr>
+  <tr><td>past 180&deg;</td><td>negative</td><td><b>The force reverses.</b> See the box
+      below.</td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9888; A correction to the original slide, twice over</span>
+   <p><b>It is the cross product, not the dot product.</b> The slide introducing
+   <i>F</i><sub>B</sub> = <i>qvB</i> sin&#8201;&#952; calls it <i>&ldquo;the magnitude of the dot
+   product&rdquo;</i>. Two slides later the same deck writes
+   <b><i>F</i></b><sub>B</sub> = <i>q</i> <b><i>v</i></b> &times; <b><i>B</i></b>, and the review
+   slide calls it a cross product as well &mdash; so the deck contradicts itself, and the sin&#8201;&#952;
+   printed right beside the claim settles it. A dot product gives <i>vB</i>&#8201;<b>cos</b>&#8201;&#952;
+   and returns a <b>scalar</b>, which could not have a direction for you to point at.</p>
+   <p><b>And a magnitude cannot become negative.</b> The slide says <i>&ldquo;if you go past
+   &#952; = 180&deg;, the force becomes negative&rdquo;</i>. What actually happens &mdash; and
+   <b>his own figure draws it correctly</b> &mdash; is that sin&#8201;&#952; goes negative, so the
+   force <b>vector turns round and points the other way</b>. Its magnitude is
+   |<i>qvB</i>&#8201;sin&#8201;&#952;|, and that is never negative. Nothing is lost by saying it the
+   right way: the picture is unchanged.</p>
+   <p>His parenthetical is worth keeping, though &mdash; <i>&ldquo;your fingers don't bend that
+   way&rdquo;</i>. Past 180&deg; your hand runs out of travel, which is a fair warning that you are
+   about to misread your own hand.</p></div>
+
+<h2>4.&nbsp; Three cases to check yourself on</h2>
+
+<figure><svg viewBox="0 0 470 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three cases checked with the right-hand rule: field into the page gives an upward force, field out of the page gives a downward force, and a field along the velocity gives no force at all.">
+  <defs><marker id="m5a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="m5f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b7fb5"/></marker><marker id="m5r" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#c0392b"/></marker><marker id="m5g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker><marker id="m5b" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#2457b8"/></marker><marker id="m5m" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5c6b62"/></marker></defs>
+  <rect x="6" y="22" width="150" height="168" fill="none" stroke="#d7e2da" stroke-width="1.1" rx="4"/>
+  <text x="81.0" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">B into the page</text>
+  <circle cx="37.0" cy="46" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="31.6" y1="40.6" x2="42.4" y2="51.4" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="31.6" y1="51.4" x2="42.4" y2="40.6" stroke="#2457b8" stroke-width="1.6"/>
+  <circle cx="81.0" cy="46" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="75.6" y1="40.6" x2="86.4" y2="51.4" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="75.6" y1="51.4" x2="86.4" y2="40.6" stroke="#2457b8" stroke-width="1.6"/>
+  <circle cx="125.0" cy="46" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="119.6" y1="40.6" x2="130.4" y2="51.4" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="119.6" y1="51.4" x2="130.4" y2="40.6" stroke="#2457b8" stroke-width="1.6"/>
+  <circle cx="37.0" cy="86" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="31.6" y1="80.6" x2="42.4" y2="91.4" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="31.6" y1="91.4" x2="42.4" y2="80.6" stroke="#2457b8" stroke-width="1.6"/>
+  <circle cx="125.0" cy="86" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="119.6" y1="80.6" x2="130.4" y2="91.4" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="119.6" y1="91.4" x2="130.4" y2="80.6" stroke="#2457b8" stroke-width="1.6"/>
+  <circle cx="37.0" cy="126" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="31.6" y1="120.6" x2="42.4" y2="131.4" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="31.6" y1="131.4" x2="42.4" y2="120.6" stroke="#2457b8" stroke-width="1.6"/>
+  <circle cx="81.0" cy="126" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="75.6" y1="120.6" x2="86.4" y2="131.4" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="75.6" y1="131.4" x2="86.4" y2="120.6" stroke="#2457b8" stroke-width="1.6"/>
+  <circle cx="125.0" cy="126" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <line x1="119.6" y1="120.6" x2="130.4" y2="131.4" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="119.6" y1="131.4" x2="130.4" y2="120.6" stroke="#2457b8" stroke-width="1.6"/>
+  <line x1="81.0" y1="86" x2="117.0" y2="86" stroke="#1e6b3c" stroke-width="2.6" marker-end="url(#m5g)"/>
+  <text x="107.0" y="104" font-size="12" font-weight="bold" fill="#1e6b3c">v</text>
+  <line x1="81.0" y1="86" x2="81.0" y2="50" stroke="#c0392b" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="65.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">F</text>
+  <circle cx="81.0" cy="86" r="6.5" fill="#2457b8" stroke="#1d2b23" stroke-width="1"/>
+  <text x="81.0" y="89.5" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">+</text>
+  <text x="81.0" y="178" text-anchor="middle" font-size="11" fill="#5c6b62">force is up</text>
+  <rect x="160" y="22" width="150" height="168" fill="none" stroke="#d7e2da" stroke-width="1.1" rx="4"/>
+  <text x="235.0" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">B out of the page</text>
+  <circle cx="191.0" cy="46" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="191.0" cy="46" r="2.1" fill="#2457b8"/>
+  <circle cx="235.0" cy="46" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="235.0" cy="46" r="2.1" fill="#2457b8"/>
+  <circle cx="279.0" cy="46" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="279.0" cy="46" r="2.1" fill="#2457b8"/>
+  <circle cx="191.0" cy="86" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="191.0" cy="86" r="2.1" fill="#2457b8"/>
+  <circle cx="279.0" cy="86" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="279.0" cy="86" r="2.1" fill="#2457b8"/>
+  <circle cx="191.0" cy="126" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="191.0" cy="126" r="2.1" fill="#2457b8"/>
+  <circle cx="235.0" cy="126" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="235.0" cy="126" r="2.1" fill="#2457b8"/>
+  <circle cx="279.0" cy="126" r="8" fill="#fff" stroke="#2457b8" stroke-width="1.8"/>
+  <circle cx="279.0" cy="126" r="2.1" fill="#2457b8"/>
+  <line x1="235.0" y1="86" x2="271.0" y2="86" stroke="#1e6b3c" stroke-width="2.6" marker-end="url(#m5g)"/>
+  <text x="261.0" y="104" font-size="12" font-weight="bold" fill="#1e6b3c">v</text>
+  <line x1="235.0" y1="86" x2="235.0" y2="122" stroke="#c0392b" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="219.0" y="110" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">F</text>
+  <circle cx="235.0" cy="86" r="6.5" fill="#2457b8" stroke="#1d2b23" stroke-width="1"/>
+  <text x="235.0" y="89.5" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">+</text>
+  <text x="235.0" y="178" text-anchor="middle" font-size="11" fill="#5c6b62">force is down</text>
+  <rect x="314" y="22" width="150" height="168" fill="none" stroke="#d7e2da" stroke-width="1.1" rx="4"/>
+  <text x="389.0" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">B along v</text>
+  <line x1="326" y1="46" x2="452" y2="46" stroke="#2457b8" stroke-width="1.5" marker-end="url(#m5b)"/>
+  <line x1="326" y1="86" x2="452" y2="86" stroke="#2457b8" stroke-width="1.5" marker-end="url(#m5b)"/>
+  <line x1="326" y1="126" x2="452" y2="126" stroke="#2457b8" stroke-width="1.5" marker-end="url(#m5b)"/>
+  <line x1="359.0" y1="86" x2="395.0" y2="86" stroke="#1e6b3c" stroke-width="2.6" marker-end="url(#m5g)"/>
+  <text x="385.0" y="104" font-size="12" font-weight="bold" fill="#1e6b3c">v</text>
+  <circle cx="359.0" cy="86" r="6.5" fill="#2457b8" stroke="#1d2b23" stroke-width="1"/>
+  <text x="359.0" y="89.5" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">+</text>
+  <text x="389.0" y="178" text-anchor="middle" font-size="11" fill="#5c6b62">sin&#8201;0&deg; = 0, no force</text>
+  <text x="235.0" y="216" text-anchor="middle" font-size="11.5" fill="#5c6b62">each arrow placed from <tspan font-weight="bold">F</tspan> = <tspan font-style="italic">q</tspan>&#8201;<tspan font-weight="bold">v</tspan> &times; <tspan font-weight="bold">B</tspan>, computed &#8212; not placed by eye</text>
+</svg><figcaption>Work each one with your own hand before reading the verdict underneath
+   it.</figcaption></figure>
+
+<div class="tip"><span class="label">&#9733; What the middle case is for</span>
+   The first two differ <b>only</b> in which way the field points, and the force comes out opposite.
+   That is the whole content of a cross product: reverse one input and you reverse the output. If
+   your hand gives you the same answer for both, you have turned it over somewhere.</div>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term">pick one</td><td>All the force rules agree. <b>Switching halfway is the
+      error</b>, not choosing the &ldquo;wrong&rdquo; one.</td><td>&mdash;</td></tr>
+  <tr><td class="term">two questions</td><td><b><i>v</i></b>&times;<b><i>B</i></b> gives a
+      <b>force on a charge</b>. The curl-round-a-wire rule gives the <b>field a current
+      makes</b>. Different question.</td><td>&mdash;</td></tr>
+  <tr><td class="term">&#8855; and &#8857;</td><td>Tail feathers going away, point coming at
+      you.</td><td>&mdash;</td></tr>
+  <tr><td class="term"><i>F</i> = <i>qvB</i> sin &#952;</td><td>Zero when <b><i>v</i></b> is along
+      <b><i>B</i></b>, largest across it.</td><td>N</td></tr>
+  <tr><td class="term">past 180&deg;</td><td>The force <b>reverses direction</b>. A magnitude is
+      never negative.</td><td>&mdash;</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>b-Right Hand Rule</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>

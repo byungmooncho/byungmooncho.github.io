@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6R7 &mdash; Kinetic Theory and Molecular Speeds</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 6.  Tier B reference page, M6R7 of ten.
+     SOURCE: Kinetic Theory\Kinetic Theory.pptx, 9 slides.
+
+     ★★ F11 and F12 use the TRUE NORMALISED f(v) that N8 verified on
+     2026-12-04 - A = (4/sqrt(pi))(M/2RT)^1.5.  Asserted here: the 900 K peak
+     is exactly 1/sqrt(3) of the 300 K peak and both curves have unit area.
+     ⚠⚠ Scaling each curve to its own peak is what inverted N8's Figure 3.
+     Never plot an unnormalised curve when two are on one pair of axes.
+
+     ⚠ His s8 writes f(v) = 4(pi)N(m/2(pi)kT)^1.5 v^2 e^..., WITH an explicit
+     N, so his is a NUMBER distribution; the notes use the normalised form
+     with no N.  Not a defect - a difference, stated in one line on the page.
+
+     ⚠ DECK DEFECTS recorded, not propagated:
+       - s1 objectives are the unwritten "1. To / 2. To"      (erratum 8)
+       - s5 links an NTNU Java applet; Java applets are long dead - NOT
+         carried, and the page says what it was                (erratum 13)
+       - s9 Review is empty but for the reference list         (erratum 9)
+     NOT REPRODUCED: both OpenStax distribution plots (s8) - F11 and F12 are
+     computed from scratch.
+     ==================================================================
+     */
+
+  
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 6 &middot; Thermodynamics</span>
+    <span>Chapter 2 (University Physics Vol.&nbsp;2) &middot; Deck: Kinetic Theory</span>
+  </div>
+
+<h1>Kinetic Theory and Molecular Speeds</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>Follow one molecule bouncing off one wall and the pressure of a gas falls out of ordinary mechanics. Follow it a little further and you reach the result that temperature <i>is</i> average kinetic energy, with no mass left in the formula.</div>
+
+<div class="tip"><span class="label">&#9888; Read this before anything else on the page</span><p>this page is written in <b>the convention PHY&nbsp;152 uses throughout</b>:</p><div class="mathblock"><div class="mathline"><b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b>&#160;&#160;&#160;&#160;<span style="font-size:.86em"><i>W</i> = work done <u>on</u> the system&#160;&#8901;&#160;<i>Q</i> = heat added <u>to</u> it&#160;&#8901;&#160;<b>both positive when energy comes in</b></span></div></div><p>This is the <b>chemistry and physical-chemistry convention</b>, and it is the one your course notes use. <b>The original slides this page is built from use the opposite one</b> &mdash; <i>&#916;E</i><sub>int</sub> = <i>Q</i> &minus; <i>W</i>, with <i>W</i> meaning the work done <u>by</u> the gas. <b>Every sign on this page has been flipped into ours.</b> If you open the original deck, expect <i>W</i> to carry the opposite sign; the translation is <i>W</i><sub>theirs</sub> = &minus;<i>W</i><sub>ours</sub>.</p><p><b>Why engineers and most physics textbooks flip it.</b> Those books are on their way to <b>heat engines</b>, where the quantity you are paying for is the work the gas <i>delivers</i>. Making that the positive one lets efficiency come out as <i>e</i> = <i>W</i>/<i>Q</i><sub>H</sub> &mdash; a ratio of two positive numbers with no minus sign to carry through every problem. We are studying the gas rather than the engine, so we count what goes <i>into</i> it, and the law reads as a plain sum. <b>Neither is more correct. It is bookkeeping.</b></p></div>
+
+<h2>1.&nbsp; What the model assumes</h2>
+
+<p>Kinetic theory derives the gas laws from mechanics you already have. The price is four
+   assumptions, and it is worth knowing which they are, because each one is the reason some real
+   gas eventually stops obeying the result.</p>
+
+<table class="defs">
+  <tr><td class="term">many, identical</td><td>Enough molecules that averages mean something, and
+      all alike.</td><td>&mdash;</td></tr>
+  <tr><td class="term">small</td><td>The molecules' own volume is negligible beside the
+      container's.</td><td>&mdash;</td></tr>
+  <tr><td class="term">random, Newtonian</td><td>No preferred direction, and ordinary mechanics
+      between collisions.</td><td>&mdash;</td></tr>
+  <tr><td class="term">elastic</td><td>No kinetic energy is lost in a collision.</td><td>&mdash;</td></tr>
+</table>
+
+<figure><svg viewBox="0 0 470 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A box of gas molecules with velocity arrows pointing in random directions.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <polygon points="110,50 350,50 390,10 150,10" fill="none" stroke="#d7e2da" stroke-width="1.2"/>
+  <polygon points="350,50 390,10 390,160 350,200" fill="none" stroke="#d7e2da" stroke-width="1.2"/>
+  <rect x="110" y="50" width="240" height="150" fill="none" stroke="#1d2b23" stroke-width="1.6"/>
+  <line x1="191.2" y1="79.6" x2="181.9" y2="66.6" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="191.2" cy="79.6" r="2.6" fill="#2b3a8f"/>
+  <line x1="135.9" y1="129.7" x2="125.3" y2="141.6" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="135.9" cy="129.7" r="2.6" fill="#2b3a8f"/>
+  <line x1="132.8" y1="126.0" x2="148.3" y2="129.7" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="132.8" cy="126.0" r="2.6" fill="#2b3a8f"/>
+  <line x1="215.4" y1="69.1" x2="228.9" y2="77.7" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="215.4" cy="69.1" r="2.6" fill="#2b3a8f"/>
+  <line x1="213.4" y1="167.5" x2="224.8" y2="178.7" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="213.4" cy="167.5" r="2.6" fill="#2b3a8f"/>
+  <line x1="169.1" y1="141.6" x2="184.3" y2="136.4" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="169.1" cy="141.6" r="2.6" fill="#2b3a8f"/>
+  <line x1="247.0" y1="111.6" x2="262.8" y2="109.2" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="247.0" cy="111.6" r="2.6" fill="#2b3a8f"/>
+  <line x1="130.2" y1="171.6" x2="126.3" y2="187.1" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="130.2" cy="171.6" r="2.6" fill="#2b3a8f"/>
+  <line x1="151.7" y1="75.3" x2="146.0" y2="90.2" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="151.7" cy="75.3" r="2.6" fill="#2b3a8f"/>
+  <line x1="299.5" y1="83.5" x2="285.6" y2="75.6" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="299.5" cy="83.5" r="2.6" fill="#2b3a8f"/>
+  <line x1="260.6" y1="108.4" x2="245.3" y2="103.7" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="260.6" cy="108.4" r="2.6" fill="#2b3a8f"/>
+  <line x1="133.8" y1="67.7" x2="138.2" y2="83.1" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="133.8" cy="67.7" r="2.6" fill="#2b3a8f"/>
+  <line x1="269.7" y1="115.6" x2="263.4" y2="130.3" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="269.7" cy="115.6" r="2.6" fill="#2b3a8f"/>
+  <line x1="248.8" y1="118.9" x2="243.9" y2="134.1" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="248.8" cy="118.9" r="2.6" fill="#2b3a8f"/>
+  <line x1="294.8" y1="150.9" x2="295.4" y2="166.9" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="294.8" cy="150.9" r="2.6" fill="#2b3a8f"/>
+  <line x1="246.4" y1="128.3" x2="257.7" y2="117.0" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="246.4" cy="128.3" r="2.6" fill="#2b3a8f"/>
+  <line x1="280.5" y1="97.4" x2="296.4" y2="95.4" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="280.5" cy="97.4" r="2.6" fill="#2b3a8f"/>
+  <line x1="146.0" y1="114.4" x2="146.7" y2="98.4" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="146.0" cy="114.4" r="2.6" fill="#2b3a8f"/>
+  <line x1="153.4" y1="123.6" x2="169.0" y2="127.5" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="153.4" cy="123.6" r="2.6" fill="#2b3a8f"/>
+  <line x1="267.0" y1="159.4" x2="252.7" y2="152.3" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="267.0" cy="159.4" r="2.6" fill="#2b3a8f"/>
+  <line x1="312.6" y1="100.8" x2="307.2" y2="85.7" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="312.6" cy="100.8" r="2.6" fill="#2b3a8f"/>
+  <line x1="250.8" y1="135.4" x2="235.4" y2="139.7" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="250.8" cy="135.4" r="2.6" fill="#2b3a8f"/>
+  <line x1="304.8" y1="182.8" x2="289.0" y2="185.4" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="304.8" cy="182.8" r="2.6" fill="#2b3a8f"/>
+  <line x1="266.1" y1="67.9" x2="261.3" y2="52.6" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="266.1" cy="67.9" r="2.6" fill="#2b3a8f"/>
+  <line x1="262.4" y1="189.1" x2="269.4" y2="174.7" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="262.4" cy="189.1" r="2.6" fill="#2b3a8f"/>
+  <line x1="182.6" y1="110.2" x2="174.8" y2="96.2" stroke="#5c6b62" stroke-width="1.1" marker-end="url(#a9)"/>
+  <circle cx="182.6" cy="110.2" r="2.6" fill="#2b3a8f"/>
+  <text x="235" y="226" text-anchor="middle" font-size="12.5" fill="#5c6b62">random directions, elastic collisions, and a typical speed near 500 m/s</text>
+</svg><figcaption>A gas, as the model sees it.</figcaption></figure>
+
+<div class="tip"><span class="label">A number worth carrying</span>A typical air molecule moves at
+   roughly <b>500 m/s</b> &mdash; about 1100 mph. Gas molecules are not drifting; they are moving at
+   rifle-bullet speeds and simply not getting anywhere, because they collide constantly.</div>
+
+<h2>2.&nbsp; Pressure, from one molecule up</h2>
+
+<p>Pressure is molecules hitting the walls. Follow a single one bouncing between two opposite faces
+   of a cube of side <i>L</i>:</p>
+
+<figure><svg viewBox="0 0 470 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cube of side L with a single molecule bouncing back and forth between two opposite walls, a round trip of 2L.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <polygon points="130,56 300,56 350,6 180,6" fill="none" stroke="#d7e2da" stroke-width="1.2"/>
+  <polygon points="300,56 350,6 350,176 300,226" fill="none" stroke="#d7e2da" stroke-width="1.2"/>
+  <rect x="130" y="56" width="170" height="170" fill="none" stroke="#1d2b23" stroke-width="1.7"/>
+  <circle cx="152" cy="141.0" r="4" fill="#c0392b"/>
+  <circle cx="278" cy="141.0" r="4" fill="#c0392b"/>
+  <line x1="160" y1="141.0" x2="270" y2="141.0" stroke="#c0392b" stroke-width="1.5" marker-start="url(#a9)" marker-end="url(#a9)" stroke-dasharray="5 4"/>
+  <text x="215.0" y="131.0" text-anchor="middle" font-size="12.5" fill="#c0392b">round trip 2<tspan font-style="italic">L</tspan></text>
+  <line x1="130" y1="240" x2="300" y2="240" stroke="#2457b8" stroke-width="1.2" marker-start="url(#a9)" marker-end="url(#a9)"/>
+  <line x1="364" y1="6" x2="364" y2="176" stroke="#2457b8" stroke-width="1.2" marker-start="url(#a9)" marker-end="url(#a9)"/>
+  <text x="215.0" y="258" text-anchor="middle" font-size="13" font-style="italic" fill="#2457b8">L</text>
+  <text x="376" y="121.0" font-size="13" font-style="italic" fill="#2457b8">L</text>
+  <text x="235" y="282" text-anchor="middle" font-size="12" fill="#5c6b62">one molecule, one wall, and the time between hits: <tspan font-style="italic">t</tspan> = 2<tspan font-style="italic">L</tspan>/<tspan font-style="italic">v</tspan></text>
+</svg><figcaption>Out and back is a distance 2<i>L</i>, so the time between hits on the
+   same wall is <i>t</i> = 2<i>L</i>/<i>v</i>.</figcaption></figure>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>p</i> = &minus;2<i>mv</i>&#160;&#160;per bounce&#160;&#160;&#8594;&#160;&#160;<i>F</i> = <span class="frac"><span class="top">&#916;<i>p</i></span><span class="bot">&#916;<i>t</i></span></span> = <span class="frac"><span class="top">2<i>mv</i></span><span class="bot">2<i>L</i>/<i>v</i></span></span> = <span class="frac"><span class="top"><i>mv</i>&#178;</span><span class="bot"><i>L</i></span></span></div>
+  <div class="mathline"><i>P</i> = <span class="frac"><span class="top"><i>F</i></span><span class="bot"><i>A</i></span></span> = <span class="frac"><span class="top"><i>mv</i>&#178;/<i>L</i></span><span class="bot"><i>L</i>&#178;</span></span> = <span class="frac"><span class="top"><i>mv</i>&#178;</span><span class="bot"><i>L</i>&#179;</span></span> = <span class="frac"><span class="top"><i>mv</i>&#178;</span><span class="bot"><i>V</i></span></span></div>
+</div>
+
+<p class="why">The sign on &#916;<i>p</i> is the molecule's; the wall feels the opposite. Taking the
+   magnitude is what the third line does.</p>
+
+<h2>3.&nbsp; Tying the micro to the macro</h2>
+
+<p>One molecule is not a gas. Three steps turn that result into one:</p>
+
+<table class="grid">
+  <tr><th>Step</th><th>What changes</th><th>Result</th></tr>
+  <tr><td>average over speeds</td><td><i>v</i>&#178; becomes
+      (<i>v</i>&#178;)<sub>ave</sub></td>
+      <td><i>P</i> = <i>m</i>(<i>v</i>&#178;)<sub>ave</sub>/<i>V</i></td></tr>
+  <tr><td>use all <i>N</i> molecules</td><td>multiply by <i>N</i></td>
+      <td><i>P</i> = (<i>N</i>/<i>V</i>)<i>m</i>(<i>v</i>&#178;)<sub>ave</sub></td></tr>
+  <tr><td>allow all directions</td><td>only one axis in three pushes this wall</td>
+      <td><b><i>P</i> = &#8531;(<i>N</i>/<i>V</i>)<i>m</i>(<i>v</i>&#178;)<sub>ave</sub></b></td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9733; The trick on the next line, which is worth copying</span>
+   <p>He asks: <b>where have we seen <i>mv</i>&#178; before?</b> Nowhere &mdash; but we have seen
+   &#189;<i>mv</i>&#178;. So multiply by 2&#8901;&#189;, which changes nothing:</p>
+   <div class="mathblock"><div class="mathline"><i>P</i> = &#8531;<span class="frac"><span class="top"><i>N</i></span><span class="bot"><i>V</i></span></span>&#8201;2&#8901;&#189;&#8201;<i>m</i>(<i>v</i>&#178;)<sub>ave</sub> = <span class="frac"><span class="top">2</span><span class="bot">3</span></span><span class="frac"><span class="top"><i>N</i></span><span class="bot"><i>V</i></span></span><i>K</i><sub>ave</sub></div></div>
+   <p>and suddenly the pressure of a gas is written in terms of <b>the average kinetic energy of one
+   molecule</b>. Multiplying by a cleverly chosen 1 is not a trick to see through; it is the step
+   that makes the connection visible.</p></div>
+
+<h2>4.&nbsp; Which speed?</h2>
+
+<p>&ldquo;The&rdquo; speed of a gas molecule is three different numbers depending on what you
+   average. The one kinetic theory hands you is the <b>root-mean-square</b>, because
+   <i>v</i>&#178; is what appeared:</p>
+
+<div class="mathblock">
+  <div class="mathline"><i>v</i><sub>rms</sub> = &radic;(<i>v</i>&#178;)<sub>ave</sub>&#160;&#160;&#160;&#160;<i>K</i><sub>ave</sub> = &#189;<i>mv</i><sub>rms</sub>&#178;</div>
+</div>
+
+<figure><svg viewBox="0 0 470 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Maxwell-Boltzmann speed distribution for oxygen at 300 kelvin, with the most probable, average and root-mean-square speeds marked in that order.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <line x1="86" y1="196" x2="420" y2="196" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <line x1="86" y1="196" x2="86" y2="28" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <line x1="86.0" y1="196" x2="86.0" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="86.0" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">0</text>
+  <line x1="139.7" y1="196" x2="139.7" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="139.7" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">217</text>
+  <line x1="193.3" y1="196" x2="193.3" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="193.3" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">433</text>
+  <line x1="247.0" y1="196" x2="247.0" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="247.0" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">650</text>
+  <line x1="300.7" y1="196" x2="300.7" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="300.7" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">867</text>
+  <line x1="354.3" y1="196" x2="354.3" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="354.3" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">1083</text>
+  <line x1="408.0" y1="196" x2="408.0" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="408.0" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">1300</text>
+  <text x="247" y="234" text-anchor="middle" font-size="12">speed <tspan font-style="italic">v</tspan> (m/s)</text>
+  <text x="52" y="118" text-anchor="middle" font-size="12" transform="rotate(-90 52 118)">f(v)</text>
+  <polyline points="86.0,196.0 88.0,195.8 90.0,195.4 92.0,194.6 94.0,193.5 96.1,192.1 98.1,190.4 100.1,188.4 102.1,186.2 104.1,183.7 106.1,180.9 108.1,177.9 110.2,174.7 112.2,171.2 114.2,167.6 116.2,163.8 118.2,159.8 120.2,155.7 122.2,151.5 124.2,147.2 126.2,142.8 128.3,138.4 130.3,133.9 132.3,129.4 134.3,124.9 136.3,120.4 138.3,116.0 140.3,111.7 142.3,107.4 144.4,103.2 146.4,99.2 148.4,95.2 150.4,91.5 152.4,87.8 154.4,84.4 156.4,81.1 158.4,78.1 160.5,75.2 162.5,72.6 164.5,70.2 166.5,68.0 168.5,66.1 170.5,64.4 172.5,62.9 174.6,61.7 176.6,60.7 178.6,59.9 180.6,59.5 182.6,59.2 184.6,59.2 186.6,59.4 188.6,59.8 190.7,60.5 192.7,61.3 194.7,62.4 196.7,63.6 198.7,65.1 200.7,66.7 202.7,68.5 204.7,70.4 206.8,72.5 208.8,74.8 210.8,77.1 212.8,79.6 214.8,82.1 216.8,84.8 218.8,87.5 220.8,90.3 222.8,93.2 224.9,96.1 226.9,99.1 228.9,102.1 230.9,105.1 232.9,108.1 234.9,111.1 236.9,114.2 238.9,117.2 241.0,120.2 243.0,123.1 245.0,126.1 247.0,128.9 249.0,131.8 251.0,134.6 253.0,137.3 255.1,140.0 257.1,142.6 259.1,145.2 261.1,147.7 263.1,150.1 265.1,152.4 267.1,154.7 269.1,156.9 271.1,159.0 273.2,161.0 275.2,163.0 277.2,164.9 279.2,166.7 281.2,168.4 283.2,170.1 285.2,171.7 287.2,173.2 289.3,174.6 291.3,176.0 293.3,177.3 295.3,178.5 297.3,179.7 299.3,180.8 301.3,181.9 303.4,182.8 305.4,183.8 307.4,184.7 309.4,185.5 311.4,186.3 313.4,187.0 315.4,187.7 317.4,188.3 319.4,188.9 321.5,189.5 323.5,190.0 325.5,190.5 327.5,190.9 329.5,191.3 331.5,191.7 333.5,192.1 335.6,192.4 337.6,192.7 339.6,193.0 341.6,193.3 343.6,193.5 345.6,193.7 347.6,193.9 349.6,194.1 351.6,194.3 353.7,194.4 355.7,194.6 357.7,194.7 359.7,194.8 361.7,195.0 363.7,195.1 365.7,195.1 367.8,195.2 369.8,195.3 371.8,195.4 373.8,195.4 375.8,195.5 377.8,195.5 379.8,195.6 381.8,195.6 383.9,195.7 385.9,195.7 387.9,195.7 389.9,195.8 391.9,195.8 393.9,195.8 395.9,195.8 397.9,195.9 399.9,195.9 402.0,195.9 404.0,195.9 406.0,195.9 408.0,195.9" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+  <line x1="183.8" y1="196" x2="183.8" y2="59.2" stroke="#1e6b3c" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="183.8" y="51.2" text-anchor="middle" font-size="11.5" fill="#1e6b3c" font-style="italic">v<tspan font-size="8" dy="3">p</tspan></text>
+  <line x1="196.4" y1="196" x2="196.4" y2="63.4" stroke="#5c6b62" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="196.4" y="39.4" text-anchor="middle" font-size="11.5" fill="#5c6b62" font-style="italic">v<tspan font-size="8" dy="3">avg</tspan></text>
+  <line x1="205.8" y1="196" x2="205.8" y2="71.5" stroke="#2457b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="205.8" y="31.5" text-anchor="middle" font-size="11.5" fill="#2457b8" font-style="italic">v<tspan font-size="8" dy="3">rms</tspan></text>
+  <text x="402" y="56" text-anchor="end" font-size="12.5">O<tspan font-size="9" dy="3">2</tspan><tspan dy="-3"> at 300 K</tspan></text>
+  <text x="235" y="252" text-anchor="middle" font-size="11.5" fill="#5c6b62">v<tspan font-size="8" dy="3">p</tspan><tspan dy="-3"> = 395&#160;&#8201;&lt;&#8201;&#160;v</tspan><tspan font-size="8" dy="3">avg</tspan><tspan dy="-3"> = 446&#160;&#8201;&lt;&#8201;&#160;v</tspan><tspan font-size="8" dy="3">rms</tspan><tspan dy="-3"> = 484 m/s &#8212; always in that order</tspan></text>
+</svg><figcaption>Oxygen at 300 K, with all three marked. Computed from
+   <i>f</i>(<i>v</i>), not traced.</figcaption></figure>
+
+<div class="tip"><span class="label">They are always in this order</span><b><i>v</i><sub>p</sub>
+   &lt; <i>v</i><sub>avg</sub> &lt; <i>v</i><sub>rms</sub></b>, and never anything else, because
+   the distribution has a long tail to the right. Squaring before averaging weights that tail
+   heavily, which is why <i>v</i><sub>rms</sub> is the largest of the three.</div>
+
+<h2>5.&nbsp; Temperature is average kinetic energy</h2>
+
+<p>Set the two expressions for <i>PV</i> against each other:</p>
+
+<div class="mathblock">
+  <div class="mathline"><span class="frac"><span class="top">2</span><span class="bot">3</span></span><i>N</i><i>K</i><sub>ave</sub> = <i>Nk</i><sub>B</sub><i>T</i>&#160;&#160;&#160;&#160;&#8594;&#160;&#160;&#160;&#160;<b><i>K</i><sub>ave</sub> = <span class="frac"><span class="top">3</span><span class="bot">2</span></span><i>k</i><sub>B</sub><i>T</i></b></div>
+  <div class="mathline">&#916;<i>E</i><sub>thermal</sub> = <span class="frac"><span class="top">3</span><span class="bot">2</span></span><i>Nk</i><sub>B</sub>&#916;<i>T</i>&#160;&#160;&#160;&#160;<span style="font-size:.84em">(ideal monatomic)</span></div>
+</div>
+
+<div class="tip"><span class="label">&#9733; This is what temperature <i>is</i></span>Not a
+   sensation, not a reading on a dial: <b>temperature is average molecular kinetic energy, up to the
+   constant <i>k</i><sub>B</sub></b>. Notice what has dropped out &mdash; the mass. At a given
+   temperature a heavy molecule and a light one carry the <i>same</i> average kinetic energy, so
+   the heavy one must be moving more slowly.</div>
+
+<div class="tip"><span class="label">&#9888; &ldquo;Where is the potential energy?&rdquo;</span>The
+   slide asks and moves on. The answer is in the assumptions: an ideal gas has <b>no intermolecular
+   forces</b>, so there is no potential energy to store. That is exactly why the internal energy of
+   an ideal gas depends on temperature alone &mdash; and why <b>monatomic</b> is attached to the
+   result. A diatomic molecule can also rotate, which gives it somewhere else to put energy.</div>
+
+<h2>6.&nbsp; The distribution itself</h2>
+
+<figure><svg viewBox="0 0 470 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maxwell-Boltzmann distributions for oxygen at 300 and 900 kelvin on one pair of axes: the hotter curve is lower and broader, with the same area.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <line x1="86" y1="196" x2="420" y2="196" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <line x1="86" y1="196" x2="86" y2="28" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <line x1="86.0" y1="196" x2="86.0" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="86.0" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">0</text>
+  <line x1="139.7" y1="196" x2="139.7" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="139.7" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">367</text>
+  <line x1="193.3" y1="196" x2="193.3" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="193.3" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">733</text>
+  <line x1="247.0" y1="196" x2="247.0" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="247.0" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">1100</text>
+  <line x1="300.7" y1="196" x2="300.7" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="300.7" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">1467</text>
+  <line x1="354.3" y1="196" x2="354.3" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="354.3" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">1833</text>
+  <line x1="408.0" y1="196" x2="408.0" y2="201" stroke="#1d2b23" stroke-width="1"/>
+  <text x="408.0" y="215" text-anchor="middle" font-size="10.5" fill="#5c6b62">2200</text>
+  <text x="247" y="234" text-anchor="middle" font-size="12">speed <tspan font-style="italic">v</tspan> (m/s)</text>
+  <text x="52" y="118" text-anchor="middle" font-size="12" transform="rotate(-90 52 118)">f(v)</text>
+  <polyline points="86.0,196.0 87.8,195.6 89.6,194.6 91.4,192.8 93.2,190.4 94.9,187.3 96.7,183.6 98.5,179.3 100.3,174.5 102.1,169.3 103.9,163.6 105.7,157.6 107.5,151.3 109.3,144.8 111.0,138.1 112.8,131.4 114.6,124.6 116.4,117.9 118.2,111.3 120.0,105.0 121.8,98.8 123.6,93.0 125.4,87.5 127.1,82.4 128.9,77.8 130.7,73.6 132.5,69.9 134.3,66.8 136.1,64.2 137.9,62.1 139.7,60.6 141.5,59.6 143.2,59.2 145.0,59.3 146.8,59.9 148.6,61.0 150.4,62.6 152.2,64.6 154.0,67.0 155.8,69.8 157.6,72.9 159.3,76.3 161.1,80.0 162.9,83.9 164.7,88.1 166.5,92.3 168.3,96.7 170.1,101.2 171.9,105.7 173.7,110.3 175.4,114.8 177.2,119.3 179.0,123.8 180.8,128.2 182.6,132.4 184.4,136.6 186.2,140.6 188.0,144.5 189.8,148.3 191.5,151.8 193.3,155.3 195.1,158.5 196.9,161.6 198.7,164.5 200.5,167.2 202.3,169.7 204.1,172.1 205.9,174.3 207.6,176.4 209.4,178.3 211.2,180.0 213.0,181.7 214.8,183.1 216.6,184.5 218.4,185.7 220.2,186.9 222.0,187.9 223.7,188.8 225.5,189.6 227.3,190.4 229.1,191.0 230.9,191.7 232.7,192.2 234.5,192.7 236.3,193.1 238.1,193.5 239.8,193.8 241.6,194.1 243.4,194.3 245.2,194.6 247.0,194.8 248.8,194.9 250.6,195.1 252.4,195.2 254.2,195.3 255.9,195.4 257.7,195.5 259.5,195.6 261.3,195.7 263.1,195.7 264.9,195.8 266.7,195.8 268.5,195.8 270.3,195.9 272.0,195.9 273.8,195.9 275.6,195.9 277.4,195.9 279.2,195.9 281.0,196.0 282.8,196.0 284.6,196.0 286.4,196.0 288.1,196.0 289.9,196.0 291.7,196.0 293.5,196.0 295.3,196.0 297.1,196.0 298.9,196.0 300.7,196.0 302.5,196.0 304.2,196.0 306.0,196.0 307.8,196.0 309.6,196.0 311.4,196.0 313.2,196.0 315.0,196.0 316.8,196.0 318.6,196.0 320.3,196.0 322.1,196.0 323.9,196.0 325.7,196.0 327.5,196.0 329.3,196.0 331.1,196.0 332.9,196.0 334.7,196.0 336.4,196.0 338.2,196.0 340.0,196.0 341.8,196.0 343.6,196.0 345.4,196.0 347.2,196.0 349.0,196.0 350.8,196.0 352.5,196.0 354.3,196.0 356.1,196.0 357.9,196.0 359.7,196.0 361.5,196.0 363.3,196.0 365.1,196.0 366.9,196.0 368.6,196.0 370.4,196.0 372.2,196.0 374.0,196.0 375.8,196.0 377.6,196.0 379.4,196.0 381.2,196.0 383.0,196.0 384.7,196.0 386.5,196.0 388.3,196.0 390.1,196.0 391.9,196.0 393.7,196.0 395.5,196.0 397.3,196.0 399.1,196.0 400.8,196.0 402.6,196.0 404.4,196.0 406.2,196.0 408.0,196.0" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+  <text x="157.8" y="51.2" font-size="11.5" fill="#c0392b" font-style="italic">T<tspan font-size="8" dy="3">1</tspan><tspan dy="-3"> = 300 K</tspan></text>
+  <polyline points="86.0,196.0 87.8,195.9 89.6,195.7 91.4,195.4 93.2,194.9 94.9,194.3 96.7,193.6 98.5,192.7 100.3,191.7 102.1,190.6 103.9,189.4 105.7,188.0 107.5,186.6 109.3,185.0 111.0,183.4 112.8,181.6 114.6,179.8 116.4,177.9 118.2,176.0 120.0,173.9 121.8,171.9 123.6,169.7 125.4,167.6 127.1,165.4 128.9,163.1 130.7,160.9 132.5,158.6 134.3,156.4 136.1,154.1 137.9,151.9 139.7,149.7 141.5,147.5 143.2,145.4 145.0,143.2 146.8,141.2 148.6,139.2 150.4,137.2 152.2,135.4 154.0,133.5 155.8,131.8 157.6,130.2 159.3,128.6 161.1,127.1 162.9,125.7 164.7,124.4 166.5,123.3 168.3,122.2 170.1,121.2 171.9,120.3 173.7,119.5 175.4,118.8 177.2,118.3 179.0,117.8 180.8,117.4 182.6,117.2 184.4,117.0 186.2,117.0 188.0,117.0 189.8,117.2 191.5,117.5 193.3,117.8 195.1,118.2 196.9,118.8 198.7,119.4 200.5,120.1 202.3,120.8 204.1,121.7 205.9,122.6 207.6,123.6 209.4,124.6 211.2,125.7 213.0,126.9 214.8,128.1 216.6,129.4 218.4,130.7 220.2,132.0 222.0,133.4 223.7,134.8 225.5,136.2 227.3,137.7 229.1,139.2 230.9,140.6 232.7,142.2 234.5,143.7 236.3,145.2 238.1,146.7 239.8,148.2 241.6,149.7 243.4,151.2 245.2,152.7 247.0,154.2 248.8,155.7 250.6,157.1 252.4,158.5 254.2,160.0 255.9,161.3 257.7,162.7 259.5,164.0 261.3,165.3 263.1,166.6 264.9,167.9 266.7,169.1 268.5,170.3 270.3,171.4 272.0,172.6 273.8,173.7 275.6,174.7 277.4,175.7 279.2,176.7 281.0,177.7 282.8,178.6 284.6,179.5 286.4,180.3 288.1,181.2 289.9,182.0 291.7,182.7 293.5,183.5 295.3,184.2 297.1,184.8 298.9,185.5 300.7,186.1 302.5,186.6 304.2,187.2 306.0,187.7 307.8,188.2 309.6,188.7 311.4,189.2 313.2,189.6 315.0,190.0 316.8,190.4 318.6,190.8 320.3,191.1 322.1,191.4 323.9,191.7 325.7,192.0 327.5,192.3 329.3,192.6 331.1,192.8 332.9,193.0 334.7,193.2 336.4,193.4 338.2,193.6 340.0,193.8 341.8,194.0 343.6,194.1 345.4,194.3 347.2,194.4 349.0,194.5 350.8,194.6 352.5,194.7 354.3,194.8 356.1,194.9 357.9,195.0 359.7,195.1 361.5,195.2 363.3,195.2 365.1,195.3 366.9,195.4 368.6,195.4 370.4,195.5 372.2,195.5 374.0,195.5 375.8,195.6 377.6,195.6 379.4,195.7 381.2,195.7 383.0,195.7 384.7,195.7 386.5,195.8 388.3,195.8 390.1,195.8 391.9,195.8 393.7,195.8 395.5,195.9 397.3,195.9 399.1,195.9 400.8,195.9 402.6,195.9 404.4,195.9 406.2,195.9 408.0,195.9" fill="none" stroke="#1e6b3c" stroke-width="2.4"/>
+  <text x="200.1" y="109.0" font-size="11.5" fill="#1e6b3c" font-style="italic">T<tspan font-size="8" dy="3">2</tspan><tspan dy="-3"> = 900 K</tspan></text>
+  <text x="235" y="252" text-anchor="middle" font-size="11.5" fill="#5c6b62">the hotter gas is <tspan font-weight="bold">lower</tspan> and broader &#8212; both areas are exactly 1</text>
+</svg><figcaption>The same gas at two temperatures, on one pair of axes.</figcaption></figure>
+
+<div class="tip"><span class="label">&#9733; Why the hot curve is <i>lower</i></span>Heating a gas
+   does not lift the curve &mdash; it <b>spreads</b> it. Both curves enclose an area of exactly 1,
+   because every molecule has some speed and the total probability cannot change. So a wider curve
+   must be a shorter one. <b>A plot that showed the hot gas peaking higher would be saying
+   molecules had been created.</b></div>
+
+<p class="why">His slide writes the distribution with an explicit <i>N</i> in front, which makes it
+   a count of molecules per unit speed rather than a probability per unit speed. Your course notes
+   use the normalised form, without the <i>N</i>. The shape is identical; only the vertical scale
+   differs, and the figures above are normalised.</p>
+
+<p class="why">The original slide links an interactive NTNU Java applet. <b>Java applets no longer
+   run in any current browser</b>, so the link is not carried.</p>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term"><i>P</i> = &#8532;(<i>N</i>/<i>V</i>)<i>K</i><sub>ave</sub></td>
+      <td>Pressure from mechanics alone.</td><td>Pa</td></tr>
+  <tr><td class="term"><i>K</i><sub>ave</sub> = 1.5&#8201;<i>k</i><sub>B</sub><i>T</i></td>
+      <td><b>Temperature is average kinetic energy.</b> No mass in it.</td><td>J</td></tr>
+  <tr><td class="term"><i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>)</td>
+      <td>O&#8322; at 300 K: 484 m/s.</td><td>m/s</td></tr>
+  <tr><td class="term">order</td><td><i>v</i><sub>p</sub> &lt; <i>v</i><sub>avg</sub> &lt;
+      <i>v</i><sub>rms</sub>&#160;&#8212;&#160;395 &lt; 446 &lt; 484 m/s.</td><td>m/s</td></tr>
+  <tr><td class="term">area = 1</td><td>Heating spreads the curve and lowers it.</td><td>&mdash;</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>Kinetic Theory</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>

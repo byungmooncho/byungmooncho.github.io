@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6R9 &mdash; The Second Law, Heat Engines and Carnot</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 6 (Thermodynamics)
+     Trevor deck conversion, Tier B reference page.  M6R9 of ten.
+
+     SOURCE: Thermodynamics\Second Law of Thermodynamics.pptx, 15 slides.
+
+     ⚠⚠⚠ CHO'S CONVENTION.  Banner imported from m6_convention.py so it is
+     byte-identical across the module.  Trevor's s2 repeats his first-law sign
+     box (dE_int = Q - W) and s6 derives the engine relation in it; both are
+     FLIPPED here.  Engine quantities then move to MAGNITUDES, announced, the
+     way his own N10 does it.  W_Trevor = -W_Cho.  Triage §6 is superseded.
+
+     FIGURES.  Five, all redrawn:
+       F16 Clausius, hot -> cold and never the reverse        (s3)
+       F17 the reservoir / engine / work schematic            (s4, s6, s7)
+       F18 PV area is work, and N.m = J                       (s5)
+       F19 ★ THE CARNOT CYCLE, COMPUTED - isotherms PV = nRT, adiabats
+           PV^1.4 = const, with T_h/T_c = 3/2 so the figure's efficiency is
+           1/3 = 33%, THE SAME NUMBER as the deck's own worked example on s13.
+           The deck's own Carnot figure is a Pearson raster.           (s11)
+       F20 ★ THE REFRIGERATOR THE SLIDE PROMISES AND NEVER DRAWS.  s14 is
+           titled "Heat Pumps, Refrigerators, Air Conditioners" and carries a
+           title and two copies of the engine picture - no text at all
+           (triage erratum 7).  The page supplies it and says so.      (s14)
+
+     ⚠ DECK DEFECTS recorded, not propagated:
+       - s1 objectives are the unwritten "1. To / 2. To"        (erratum 8)
+       - s11 notation drifts to T_L/Q_L where the rest of the deck uses
+         T_c/Q_c, and cites "Derivations in 19-9 and 20-3"      (erratum 6)
+       - s13 cites "Figure 18-29", a dangling reference to another textbook
+       - s15 Review is empty but for the reference list         (erratum 9)
+     NOT REPRODUCED: the two Flickr car photographs (s12), the Pearson Carnot
+     raster (s11) and the OpenStax Carnot four-step raster (s10).
+
+     REFERENCES ARE LEAVES - no link to any note page.  No wrapper.
+     ================================================================== */
+
+  
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 6 &middot; Thermodynamics</span>
+    <span>Chapter 4 (University Physics Vol.&nbsp;2) &middot; Deck: Second Law of Thermodynamics</span>
+  </div>
+
+<h1>The Second Law, Heat Engines and Carnot</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>The first law lets a cup of coffee warm up while the room cools, and something clearly stops it. That something is the second law, and following it leads to a ceiling on every engine ever built, fixed by two temperatures and nothing else.</div>
+
+<div class="tip"><span class="label">&#9888; Read this before anything else on the page</span><p>this page is written in <b>the convention PHY&nbsp;152 uses throughout</b>:</p><div class="mathblock"><div class="mathline"><b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b>&#160;&#160;&#160;&#160;<span style="font-size:.86em"><i>W</i> = work done <u>on</u> the system&#160;&#8901;&#160;<i>Q</i> = heat added <u>to</u> it&#160;&#8901;&#160;<b>both positive when energy comes in</b></span></div></div><p>This is the <b>chemistry and physical-chemistry convention</b>, and it is the one your course notes use. <b>The original slides this page is built from use the opposite one</b> &mdash; <i>&#916;E</i><sub>int</sub> = <i>Q</i> &minus; <i>W</i>, with <i>W</i> meaning the work done <u>by</u> the gas. <b>Every sign on this page has been flipped into ours.</b> If you open the original deck, expect <i>W</i> to carry the opposite sign; the translation is <i>W</i><sub>theirs</sub> = &minus;<i>W</i><sub>ours</sub>.</p><p><b>Why engineers and most physics textbooks flip it.</b> Those books are on their way to <b>heat engines</b>, where the quantity you are paying for is the work the gas <i>delivers</i>. Making that the positive one lets efficiency come out as <i>e</i> = <i>W</i>/<i>Q</i><sub>H</sub> &mdash; a ratio of two positive numbers with no minus sign to carry through every problem. We are studying the gas rather than the engine, so we count what goes <i>into</i> it, and the law reads as a plain sum. <b>Neither is more correct. It is bookkeeping.</b></p></div>
+
+<h2>1.&nbsp; What the first law allows, and the world does not</h2>
+
+<p>The first law is a bookkeeper. It checks that energy balances and it is perfectly content for a
+   cup of coffee to grow hotter while the room around it cools &mdash; nothing in
+   &#916;<i>U</i> = <i>W</i> + <i>Q</i> forbids it. Something clearly does, and <b>that something is
+   the second law</b>.</p>
+
+<figure><svg viewBox="0 0 470 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heat flows from a hot body to a cold one of its own accord; the reverse never happens on its own.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <rect x="20" y="34" width="118" height="40" fill="#d9534f" stroke="#1d2b23" stroke-width="1.3"/>
+  <text x="79" y="59" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">hot</text>
+  <rect x="20" y="150" width="118" height="40" fill="#5b8dd6" stroke="#1d2b23" stroke-width="1.3"/>
+  <text x="79" y="175" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">cold</text>
+  <line x1="79" y1="78" x2="79" y2="144" stroke="#d9534f" stroke-width="3.4" marker-end="url(#a9h)"/>
+  <text x="90" y="118" font-size="13" font-style="italic" fill="#d9534f">Q</text>
+  <text x="79" y="214" text-anchor="middle" font-size="12.5" fill="#1e6b3c" font-weight="bold">happens by itself</text>
+  <rect x="258" y="34" width="118" height="40" fill="#d9534f" stroke="#1d2b23" stroke-width="1.3"/>
+  <text x="317" y="59" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">hot</text>
+  <rect x="258" y="150" width="118" height="40" fill="#5b8dd6" stroke="#1d2b23" stroke-width="1.3"/>
+  <text x="317" y="175" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">cold</text>
+  <line x1="317" y1="144" x2="317" y2="80" stroke="#5c6b62" stroke-width="3.4" marker-end="url(#a9)" opacity="0.45"/>
+  <line x1="292" y1="136" x2="342" y2="88" stroke="#c0392b" stroke-width="3.6"/>
+  <line x1="292" y1="88" x2="342" y2="136" stroke="#c0392b" stroke-width="3.6"/>
+  <text x="317" y="214" text-anchor="middle" font-size="12.5" fill="#c0392b" font-weight="bold">never by itself</text>
+  <text x="196" y="118" text-anchor="middle" font-size="15" fill="#5c6b62">vs</text>
+</svg><figcaption>Clausius' statement: heat flows from hot to cold of its own accord, and
+   never the other way of its own accord.</figcaption></figure>
+
+<div class="tip"><span class="label">Two statements, one law</span>
+   <p><b>Clausius.</b> Heat flows spontaneously from a hot object to a cold one; it will not flow
+   spontaneously from a cold object to a hot one.</p>
+   <p><b>Kelvin&ndash;Planck.</b> No device is possible whose <i>sole</i> effect is to transform a
+   given amount of heat completely into work.</p>
+   <p>They look like different claims and they are equivalent: assume a machine that violates one
+   and you can build one that violates the other. <b>Both of those weasel words matter</b> &mdash;
+   <i>spontaneously</i>, because a refrigerator moves heat the &ldquo;wrong&rdquo; way every day,
+   and <i>sole</i>, because a gas expanding isothermally really does turn heat entirely into work,
+   just not without also ending up somewhere else.</p></div>
+
+<h2>2.&nbsp; A heat engine</h2>
+
+<p>So heat will run from hot to cold by itself. The practical question the second law was invented
+   to answer is whether you can put a machine in the way and <b>take some work out of the flow on
+   its way past</b>.</p>
+
+<figure><svg viewBox="0 0 470 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A heat engine: heat Q h enters from the hot reservoir, work W leaves, and the remainder Q c is dumped into the cold reservoir.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <rect x="94" y="16" width="150" height="34" fill="#d9534f" stroke="#1d2b23" stroke-width="1.3"/>
+  <text x="169" y="38" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="bold">hot reservoir&#160; T<tspan font-size="9" dy="3">h</tspan></text>
+  <rect x="94" y="166" width="150" height="34" fill="#5b8dd6" stroke="#1d2b23" stroke-width="1.3"/>
+  <text x="169" y="188" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="bold">cold reservoir&#160; T<tspan font-size="9" dy="3">c</tspan></text>
+  <circle cx="169" cy="108" r="30" fill="#fdf4e6" stroke="#e8a33d" stroke-width="2.6"/>
+  <text x="169" y="113" text-anchor="middle" font-size="12.5" font-weight="bold">engine</text>
+  <line x1="169" y1="54" x2="169" y2="74" stroke="#d9534f" stroke-width="3.4" marker-end="url(#a9h)"/>
+  <line x1="169" y1="142" x2="169" y2="162" stroke="#5b8dd6" stroke-width="3.4" marker-end="url(#a9c)"/>
+  <line x1="201" y1="108" x2="252" y2="108" stroke="#1e6b3c" stroke-width="3.4" marker-end="url(#a9g)"/>
+  <text x="258" y="112" font-size="13" font-weight="bold" fill="#1e6b3c">W</text>
+  <text x="178" y="68" font-size="12.5" font-style="italic" fill="#d9534f">Q<tspan font-size="9" dy="3">h</tspan></text>
+  <text x="178" y="158" font-size="12.5" font-style="italic" fill="#5b8dd6">Q<tspan font-size="9" dy="3">c</tspan></text>
+  <text x="235" y="226" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e6b3c"><tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3">h</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">W</tspan><tspan dy="0"> + </tspan><tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3">c</tspan></text>
+  <text x="235" y="246" text-anchor="middle" font-size="11.5" fill="#5c6b62">everything that comes in leaves again &#8212; as work, or as exhaust</text>
+</svg><figcaption>Heat in from the hot reservoir, work out, the remainder dumped into the
+   cold one.</figcaption></figure>
+
+<div class="tip"><span class="label">&#9733; Where the signs give way to magnitudes</span><p>From here on <i>Q</i><sub>h</sub>, <i>Q</i><sub>c</sub> and <i>W</i> are <b>sizes, not signed quantities</b> &mdash; the heat taken in, the heat dumped out, and the work delivered, each a positive number. That is the standard way to handle engines, and your course notes make the same switch in the same place.</p><p>The first law still governs it. Over one complete cycle the engine returns to exactly the state it started in, so <b>&#916;<i>U</i> = 0</b>, and <b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b> says the signed work and the signed heat must cancel. Written in sizes, that is the statement that everything in comes out again.</p></div>
+
+<div class="mathblock">
+  <div class="mathline"><i>Q</i><sub>h</sub> = <i>W</i> + <i>Q</i><sub>c</sub>&#160;&#160;&#160;&#160;so&#160;&#160;&#160;&#160;<i>W</i> = <i>Q</i><sub>h</sub> &minus; <i>Q</i><sub>c</sub></div>
+</div>
+
+<p>The engine itself stores nothing. Everything that comes in as heat leaves again, either as work
+   or as exhaust &mdash; and <b>there is always exhaust</b>, which is the whole content of
+   Kelvin&ndash;Planck.</p>
+
+<h2>3.&nbsp; Work is the area, and the units already say so</h2>
+
+<figure><svg viewBox="0 0 470 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pressure-volume diagram with the area under the curve shaded and labelled as work, and a box noting that newtons times metres are joules.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <line x1="92" y1="196" x2="400" y2="196" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#a9)"/>
+  <line x1="92" y1="196" x2="92" y2="40" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#a9)"/>
+  <text x="246.0" y="230" text-anchor="middle" font-size="13">Volume&#160;&#160;(m<tspan font-size="9" dy="-5">3</tspan>)</text>
+  <text x="42" y="118.0" text-anchor="middle" font-size="13" transform="rotate(-90 42 118.0)">Pressure&#160;&#160;(N/m<tspan font-size="9" dy="-5">2</tspan>)</text>
+  <polyline points="92.0,52.5 97.9,60.0 103.8,66.7 109.6,72.8 115.5,78.4 121.4,83.4 127.3,88.1 133.2,92.4 139.0,96.3 144.9,100.0 150.8,103.4 156.7,106.6 162.6,109.5 168.4,112.3 174.3,114.9 180.2,117.4 186.1,119.7 192.0,121.8 197.9,123.9 203.7,125.8 209.6,127.7 215.5,129.4 221.4,131.1 227.3,132.6 233.1,134.1 239.0,135.6 244.9,136.9 250.8,138.2 256.7,139.5 262.5,140.7 268.4,141.8 274.3,142.9 280.2,144.0 286.1,145.0 291.9,146.0 297.8,146.9 303.7,147.8 309.6,148.7 315.5,149.6 321.4,150.4 327.2,151.2" fill="none" stroke="#2457b8" stroke-width="2.4"/>
+  <polygon points="92,196 92.0,52.5 97.9,60.0 103.8,66.7 109.6,72.8 115.5,78.4 121.4,83.4 127.3,88.1 133.2,92.4 139.0,96.3 144.9,100.0 150.8,103.4 156.7,106.6 162.6,109.5 168.4,112.3 174.3,114.9 180.2,117.4 186.1,119.7 192.0,121.8 197.9,123.9 203.7,125.8 209.6,127.7 215.5,129.4 221.4,131.1 227.3,132.6 233.1,134.1 239.0,135.6 244.9,136.9 250.8,138.2 256.7,139.5 262.5,140.7 268.4,141.8 274.3,142.9 280.2,144.0 286.1,145.0 291.9,146.0 297.8,146.9 303.7,147.8 309.6,148.7 315.5,149.6 321.4,150.4 327.2,151.2 327.2,196" fill="#2457b8" opacity="0.14"/>
+  <text x="184" y="162" font-size="13" font-weight="bold" fill="#2457b8">area = work</text>
+  <rect x="304" y="46" width="92" height="40" rx="5" fill="#eef5f0" stroke="#1e6b3c" stroke-width="1.4"/>
+  <text x="350" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e6b3c">N&#8901;m = J</text>
+  <text x="235" y="252" text-anchor="middle" font-size="12" fill="#5c6b62">pressure &times; volume already has the units of energy &#8212; nothing has to be converted</text>
+</svg><figcaption>A cycle on a <i>PV</i> diagram. The enclosed area is the work done in one
+   pass round.</figcaption></figure>
+
+<div class="tip"><span class="label">A small thing worth noticing</span>Pressure is
+   N/m<sup>2</sup> and volume is m<sup>3</sup>, so <b>pressure &times; volume is
+   N&#8901;m, which is a joule</b>. Nothing has to be converted and no constant has to be
+   remembered. An area on a <i>PV</i> diagram <i>is</i> an energy.</div>
+
+<h2>4.&nbsp; Efficiency</h2>
+
+<p>Efficiency is the fraction of what you paid for that you actually got &mdash; the work out over
+   the heat in:</p>
+
+<div class="mathblock">
+  <div class="mathline"><i>e</i> = <span class="frac"><span class="top"><i>W</i></span><span class="bot"><i>Q</i><sub>h</sub></span></span> = <span class="frac"><span class="top"><i>Q</i><sub>h</sub> &minus; <i>Q</i><sub>c</sub></span><span class="bot"><i>Q</i><sub>h</sub></span></span> = 1 &minus; <span class="frac"><span class="top"><i>Q</i><sub>c</sub></span><span class="bot"><i>Q</i><sub>h</sub></span></span></div>
+</div>
+
+<p>That is just the definition rearranged, and it is true of <b>any</b> engine. The interesting
+   question is how small <i>Q</i><sub>c</sub>/<i>Q</i><sub>h</sub> can be made.</p>
+
+<h2>5.&nbsp; Carnot</h2>
+
+<div class="tip"><span class="label">Carnot's theorem</span>Of all engines running between two
+   fixed temperatures, <b>the most efficient is one whose every process is reversible</b> &mdash;
+   and all such engines have the same efficiency, whatever they are made of and whatever the
+   working fluid is.</div>
+
+<figure><svg viewBox="0 0 470 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A Carnot cycle on a pressure-volume diagram: isothermal expansion at the hot temperature, adiabatic expansion, isothermal compression at the cold temperature, and adiabatic compression back to the start, with the enclosed area shaded.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <polygon points="100.9,53.1 102.3,54.8 103.7,56.4 105.0,58.0 106.4,59.6 107.8,61.2 109.2,62.7 110.6,64.2 112.0,65.6 113.4,67.0 114.8,68.5 116.2,69.8 117.6,71.2 119.0,72.5 120.4,73.8 121.8,75.1 123.2,76.3 124.6,77.6 126.0,78.8 127.4,80.0 128.8,81.1 130.2,82.3 131.6,83.4 133.0,84.5 134.4,85.6 135.8,86.6 137.2,87.7 138.6,88.7 140.0,89.7 141.4,90.7 142.8,91.7 144.2,92.7 145.6,93.6 147.0,94.6 148.3,95.5 149.7,96.4 151.1,97.3 152.5,98.2 153.9,99.1 155.3,99.9 156.7,100.8 158.1,101.6 159.5,102.4 160.9,103.2 162.3,104.0 163.7,104.8 165.1,105.5 166.5,106.3 167.9,107.0 169.3,107.8 170.7,108.5 172.1,109.2 173.5,109.9 174.9,110.6 176.3,111.3 177.7,112.0 179.1,112.7 179.1,112.7 182.2,115.1 185.3,117.4 188.4,119.7 191.5,121.8 194.7,123.9 197.8,125.9 200.9,127.9 204.0,129.7 207.1,131.5 210.3,133.3 213.4,134.9 216.5,136.6 219.6,138.1 222.7,139.6 225.8,141.1 229.0,142.5 232.1,143.9 235.2,145.2 238.3,146.5 241.4,147.8 244.6,149.0 247.7,150.2 250.8,151.3 253.9,152.4 257.0,153.5 260.1,154.5 263.3,155.5 266.4,156.5 269.5,157.5 272.6,158.4 275.7,159.3 278.9,160.2 282.0,161.1 285.1,161.9 288.2,162.7 291.3,163.5 294.4,164.3 297.6,165.1 300.7,165.8 303.8,166.5 306.9,167.2 310.0,167.9 313.1,168.6 316.3,169.2 319.4,169.9 322.5,170.5 325.6,171.1 328.7,171.7 331.9,172.3 335.0,172.8 338.1,173.4 341.2,173.9 344.3,174.4 347.4,175.0 350.6,175.5 353.7,176.0 353.7,176.0 351.1,175.7 348.5,175.5 346.0,175.2 343.4,175.0 340.9,174.7 338.3,174.4 335.7,174.2 333.2,173.9 330.6,173.6 328.0,173.4 325.5,173.1 322.9,172.8 320.3,172.5 317.8,172.2 315.2,171.9 312.6,171.6 310.1,171.3 307.5,171.0 304.9,170.7 302.4,170.4 299.8,170.1 297.2,169.7 294.7,169.4 292.1,169.1 289.5,168.7 287.0,168.4 284.4,168.0 281.8,167.6 279.3,167.3 276.7,166.9 274.1,166.5 271.6,166.1 269.0,165.7 266.4,165.3 263.9,164.9 261.3,164.5 258.7,164.1 256.2,163.7 253.6,163.2 251.0,162.8 248.5,162.3 245.9,161.8 243.3,161.4 240.8,160.9 238.2,160.4 235.6,159.9 233.1,159.4 230.5,158.9 227.9,158.4 225.4,157.8 222.8,157.3 220.3,156.7 217.7,156.1 215.1,155.5 212.6,154.9 210.0,154.3 210.0,154.3 208.0,153.5 206.1,152.7 204.1,151.9 202.2,151.1 200.2,150.2 198.3,149.3 196.3,148.4 194.4,147.5 192.4,146.5 190.5,145.6 188.6,144.6 186.6,143.6 184.7,142.5 182.7,141.4 180.8,140.4 178.8,139.2 176.9,138.1 174.9,136.9 173.0,135.7 171.0,134.5 169.1,133.2 167.1,131.9 165.2,130.5 163.2,129.2 161.3,127.7 159.3,126.3 157.4,124.8 155.4,123.3 153.5,121.7 151.5,120.1 149.6,118.4 147.6,116.7 145.7,114.9 143.7,113.1 141.8,111.2 139.8,109.2 137.9,107.2 135.9,105.2 134.0,103.0 132.0,100.8 130.1,98.6 128.1,96.2 126.2,93.8 124.2,91.3 122.3,88.7 120.3,86.0 118.4,83.2 116.4,80.3 114.5,77.4 112.6,74.3 110.6,71.1 108.7,67.7 106.7,64.3 104.8,60.7 102.8,57.0 100.9,53.1" fill="#e8a33d" opacity="0.10"/>
+  <line x1="80" y1="212" x2="408" y2="212" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <line x1="80" y1="212" x2="80" y2="20" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <text x="236.0" y="240" text-anchor="middle" font-size="12.5" font-style="italic">V</text>
+  <text x="54" y="123.0" text-anchor="middle" font-size="12.5" font-style="italic" transform="rotate(-90 54 123.0)">P</text>
+  <polyline points="100.9,53.1 102.3,54.8 103.7,56.4 105.0,58.0 106.4,59.6 107.8,61.2 109.2,62.7 110.6,64.2 112.0,65.6 113.4,67.0 114.8,68.5 116.2,69.8 117.6,71.2 119.0,72.5 120.4,73.8 121.8,75.1 123.2,76.3 124.6,77.6 126.0,78.8 127.4,80.0 128.8,81.1 130.2,82.3 131.6,83.4 133.0,84.5 134.4,85.6 135.8,86.6 137.2,87.7 138.6,88.7 140.0,89.7 141.4,90.7 142.8,91.7 144.2,92.7 145.6,93.6 147.0,94.6 148.3,95.5 149.7,96.4 151.1,97.3 152.5,98.2 153.9,99.1 155.3,99.9 156.7,100.8 158.1,101.6 159.5,102.4 160.9,103.2 162.3,104.0 163.7,104.8 165.1,105.5 166.5,106.3 167.9,107.0 169.3,107.8 170.7,108.5 172.1,109.2 173.5,109.9 174.9,110.6 176.3,111.3 177.7,112.0 179.1,112.7" fill="none" stroke="#d9534f" stroke-width="2.8"/>
+  <line x1="140.0" y1="89.7" x2="144.2" y2="92.7" stroke="#d9534f" stroke-width="2.8" marker-end="url(#a9)"/>
+  <polyline points="179.1,112.7 182.2,115.1 185.3,117.4 188.4,119.7 191.5,121.8 194.7,123.9 197.8,125.9 200.9,127.9 204.0,129.7 207.1,131.5 210.3,133.3 213.4,134.9 216.5,136.6 219.6,138.1 222.7,139.6 225.8,141.1 229.0,142.5 232.1,143.9 235.2,145.2 238.3,146.5 241.4,147.8 244.6,149.0 247.7,150.2 250.8,151.3 253.9,152.4 257.0,153.5 260.1,154.5 263.3,155.5 266.4,156.5 269.5,157.5 272.6,158.4 275.7,159.3 278.9,160.2 282.0,161.1 285.1,161.9 288.2,162.7 291.3,163.5 294.4,164.3 297.6,165.1 300.7,165.8 303.8,166.5 306.9,167.2 310.0,167.9 313.1,168.6 316.3,169.2 319.4,169.9 322.5,170.5 325.6,171.1 328.7,171.7 331.9,172.3 335.0,172.8 338.1,173.4 341.2,173.9 344.3,174.4 347.4,175.0 350.6,175.5 353.7,176.0" fill="none" stroke="#1d2b23" stroke-width="2.2"/>
+  <line x1="266.4" y1="156.5" x2="275.7" y2="159.3" stroke="#1d2b23" stroke-width="2.8" marker-end="url(#a9)"/>
+  <polyline points="353.7,176.0 351.1,175.7 348.5,175.5 346.0,175.2 343.4,175.0 340.9,174.7 338.3,174.4 335.7,174.2 333.2,173.9 330.6,173.6 328.0,173.4 325.5,173.1 322.9,172.8 320.3,172.5 317.8,172.2 315.2,171.9 312.6,171.6 310.1,171.3 307.5,171.0 304.9,170.7 302.4,170.4 299.8,170.1 297.2,169.7 294.7,169.4 292.1,169.1 289.5,168.7 287.0,168.4 284.4,168.0 281.8,167.6 279.3,167.3 276.7,166.9 274.1,166.5 271.6,166.1 269.0,165.7 266.4,165.3 263.9,164.9 261.3,164.5 258.7,164.1 256.2,163.7 253.6,163.2 251.0,162.8 248.5,162.3 245.9,161.8 243.3,161.4 240.8,160.9 238.2,160.4 235.6,159.9 233.1,159.4 230.5,158.9 227.9,158.4 225.4,157.8 222.8,157.3 220.3,156.7 217.7,156.1 215.1,155.5 212.6,154.9 210.0,154.3" fill="none" stroke="#5b8dd6" stroke-width="2.8"/>
+  <line x1="281.8" y1="167.6" x2="274.1" y2="166.5" stroke="#5b8dd6" stroke-width="2.8" marker-end="url(#a9)"/>
+  <polyline points="210.0,154.3 208.0,153.5 206.1,152.7 204.1,151.9 202.2,151.1 200.2,150.2 198.3,149.3 196.3,148.4 194.4,147.5 192.4,146.5 190.5,145.6 188.6,144.6 186.6,143.6 184.7,142.5 182.7,141.4 180.8,140.4 178.8,139.2 176.9,138.1 174.9,136.9 173.0,135.7 171.0,134.5 169.1,133.2 167.1,131.9 165.2,130.5 163.2,129.2 161.3,127.7 159.3,126.3 157.4,124.8 155.4,123.3 153.5,121.7 151.5,120.1 149.6,118.4 147.6,116.7 145.7,114.9 143.7,113.1 141.8,111.2 139.8,109.2 137.9,107.2 135.9,105.2 134.0,103.0 132.0,100.8 130.1,98.6 128.1,96.2 126.2,93.8 124.2,91.3 122.3,88.7 120.3,86.0 118.4,83.2 116.4,80.3 114.5,77.4 112.6,74.3 110.6,71.1 108.7,67.7 106.7,64.3 104.8,60.7 102.8,57.0 100.9,53.1" fill="none" stroke="#1d2b23" stroke-width="2.2"/>
+  <line x1="155.4" y1="123.3" x2="149.6" y2="118.4" stroke="#1d2b23" stroke-width="2.8" marker-end="url(#a9)"/>
+  <circle cx="100.9" cy="53.1" r="3.6" fill="#1d2b23"/>
+  <text x="86.9" y="51.1" font-size="12.5" font-weight="bold">a</text>
+  <circle cx="179.1" cy="112.7" r="3.6" fill="#1d2b23"/>
+  <text x="185.1" y="104.7" font-size="12.5" font-weight="bold">b</text>
+  <circle cx="353.7" cy="176.0" r="3.6" fill="#1d2b23"/>
+  <text x="361.7" y="181.0" font-size="12.5" font-weight="bold">c</text>
+  <circle cx="210.0" cy="154.3" r="3.6" fill="#1d2b23"/>
+  <text x="196.0" y="162.3" font-size="12.5" font-weight="bold">d</text>
+  <text x="386" y="40" text-anchor="end" font-size="11.5" fill="#d9534f">a&#8594;b&#160; isothermal at T<tspan font-size="8" dy="3">h</tspan></text>
+  <text x="386" y="56" text-anchor="end" font-size="11.5" fill="#1d2b23">b&#8594;c&#160; adiabatic expansion</text>
+  <text x="386" y="72" text-anchor="end" font-size="11.5" fill="#5b8dd6">c&#8594;d&#160; isothermal at T<tspan font-size="8" dy="3">c</tspan></text>
+  <text x="386" y="88" text-anchor="end" font-size="11.5" fill="#1d2b23">d&#8594;a&#160; adiabatic compression</text>
+  <text x="88" y="200" font-size="11.5" fill="#5c6b62">shaded area = work delivered per cycle</text>
+  <text x="235" y="264" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e6b3c"><tspan font-style="italic">e</tspan> = 1 &minus; <tspan font-style="italic">T</tspan><tspan font-size="9" dy="3">c</tspan><tspan dy="-3">/</tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3">h</tspan><tspan dy="-3"> = 1 &minus; 400/600 = 33%</tspan></text>
+</svg><figcaption>The Carnot cycle: isothermal expansion at
+   <i>T</i><sub>h</sub>, adiabatic expansion, isothermal compression at <i>T</i><sub>c</sub>,
+   adiabatic compression home. Drawn from <i>PV</i> = <i>nRT</i> and
+   <i>PV</i><sup>&#947;</sup> = constant, not traced.</figcaption></figure>
+
+<div class="mathblock">
+  <div class="mathline"><i>e</i><sub>max</sub> = <span class="frac"><span class="top"><i>T</i><sub>h</sub> &minus; <i>T</i><sub>c</sub></span><span class="bot"><i>T</i><sub>h</sub></span></span> = 1 &minus; <span class="frac"><span class="top"><i>T</i><sub>c</sub></span><span class="bot"><i>T</i><sub>h</sub></span></span></div>
+</div>
+
+<div class="tip"><span class="label">&#9733; Why that result is startling</span>The heats have
+   vanished and been replaced by <b>nothing but the two temperatures</b>. Before you know anything
+   about the fuel, the machine, the working fluid or the engineering, <b>the two reservoirs have
+   already fixed the best you could possibly do.</b> &#160;&#8212;&#160; and the temperatures must
+   be in <b>kelvin</b>, because the formula divides by one.</div>
+
+<div class="tip"><span class="label">&#9888; How would you get 100&nbsp;%?</span>The slide asks it
+   and leaves it hanging. <i>e</i> = 1 needs <i>T</i><sub>c</sub> = 0&#160;K, and the
+   <b>third law</b> says absolute zero cannot be reached in a finite number of steps. So the answer
+   is that you cannot &mdash; and the reason is a different law from the one this page is about.</div>
+
+<h2>6.&nbsp; A worked example &mdash; the deck's own</h2>
+
+<p>An engine takes in heat <i>Q</i><sub>h</sub> and exhausts
+   <i>Q</i><sub>c</sub> = 2<i>Q</i><sub>h</sub>/3.</p>
+
+<table class="grid">
+  <tr><th>Asked</th><th>Working</th><th>Answer</th></tr>
+  <tr><td>its efficiency</td><td><i>e</i> = 1 &minus; <i>Q</i><sub>c</sub>/<i>Q</i><sub>h</sub>
+      = 1 &minus; 2/3</td><td><b>33&nbsp;%</b></td></tr>
+  <tr><td>the ratio <i>T</i><sub>c</sub>/<i>T</i><sub>h</sub>, if it is a Carnot engine</td>
+      <td><i>T</i><sub>c</sub>/<i>T</i><sub>h</sub> = 1 &minus; <i>e</i> = 1 &minus; 1/3</td>
+      <td><b>2/3</b></td></tr>
+</table>
+
+<p class="why">Note what the second part assumes. <i>e</i> = 1 &minus;
+   <i>Q</i><sub>c</sub>/<i>Q</i><sub>h</sub> holds for any engine, but <i>e</i> = 1 &minus;
+   <i>T</i><sub>c</sub>/<i>T</i><sub>h</sub> is the <b>Carnot</b> result, so reading temperatures
+   off an efficiency only works for a reversible engine. A real engine with the same
+   <i>Q</i><sub>c</sub>/<i>Q</i><sub>h</sub> is running between reservoirs further apart than
+   2/3.</p>
+
+<h2>7.&nbsp; The same diagram, run backwards</h2>
+
+<p>Nothing in the engine picture says which way the arrows have to point.</p>
+
+<figure><svg viewBox="0 0 470 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A refrigerator drawn as the heat-engine schematic with every arrow reversed: work goes in, heat is drawn from the cold reservoir and dumped into the hot one.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <rect x="94" y="16" width="150" height="34" fill="#d9534f" stroke="#1d2b23" stroke-width="1.3"/>
+  <text x="169" y="38" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="bold">hot reservoir&#160; T<tspan font-size="9" dy="3">h</tspan></text>
+  <rect x="94" y="166" width="150" height="34" fill="#5b8dd6" stroke="#1d2b23" stroke-width="1.3"/>
+  <text x="169" y="188" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="bold">cold reservoir&#160; T<tspan font-size="9" dy="3">c</tspan></text>
+  <circle cx="169" cy="108" r="30" fill="#fdf4e6" stroke="#e8a33d" stroke-width="2.6"/>
+  <text x="169" y="113" text-anchor="middle" font-size="12" font-weight="bold">fridge</text>
+  <line x1="169" y1="74" x2="169" y2="54" stroke="#d9534f" stroke-width="3.4" marker-end="url(#a9h)"/>
+  <line x1="169" y1="162" x2="169" y2="142" stroke="#5b8dd6" stroke-width="3.4" marker-end="url(#a9c)"/>
+  <line x1="258" y1="108" x2="203" y2="108" stroke="#1e6b3c" stroke-width="3.4" marker-end="url(#a9g)"/>
+  <text x="264" y="112" font-size="13" font-weight="bold" fill="#1e6b3c">W in</text>
+  <text x="178" y="68" font-size="12.5" font-style="italic" fill="#d9534f">Q<tspan font-size="9" dy="3">h</tspan></text>
+  <text x="178" y="158" font-size="12.5" font-style="italic" fill="#5b8dd6">Q<tspan font-size="9" dy="3">c</tspan></text>
+  <text x="235" y="226" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c0392b">the same diagram with every arrow reversed</text>
+  <text x="235" y="246" text-anchor="middle" font-size="11.5" fill="#5c6b62">put work IN and heat is pulled OUT of the cold side &#8212; that is a refrigerator</text>
+</svg><figcaption>Reverse every arrow and you have a refrigerator: work goes <i>in</i>, heat
+   is drawn <i>out</i> of the cold side and dumped into the hot one.</figcaption></figure>
+
+<div class="tip"><span class="label">And this is the honest answer to Clausius</span>A refrigerator
+   moves heat from cold to hot all day long, which looks like a flat contradiction of &sect;1 until
+   you read the statement again: heat will not flow that way <b>spontaneously</b>. A refrigerator is
+   not spontaneous. <b>You pay for it, in work, continuously</b>, and that is exactly what the
+   reversed diagram shows.</div>
+
+<p class="why">The slide this comes from is titled &ldquo;Heat Pumps, Refrigerators, Air
+   Conditioners&rdquo; and carries <b>two copies of the engine picture and no text at all</b>. The
+   figure above is ours, supplying what the slide promised; the physics is standard and is OpenStax
+   Vol&nbsp;2 &sect;4.4.</p>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term">Clausius</td><td>Heat does not flow cold &rarr; hot <b>spontaneously</b>.</td><td>&mdash;</td></tr>
+  <tr><td class="term">Kelvin&ndash;Planck</td><td>No engine turns heat <b>entirely</b> into work as
+      its sole effect. There is always exhaust.</td><td>&mdash;</td></tr>
+  <tr><td class="term"><i>Q</i><sub>h</sub> = <i>W</i> + <i>Q</i><sub>c</sub></td>
+      <td>Magnitudes, over one cycle, because &#916;<i>U</i> = 0.</td><td>J</td></tr>
+  <tr><td class="term"><i>e</i> = 1 &minus; <i>Q</i><sub>c</sub>/<i>Q</i><sub>h</sub></td>
+      <td><b>Any</b> engine. Just the definition rearranged.</td><td>&mdash;</td></tr>
+  <tr><td class="term"><i>e</i> = 1 &minus; <i>T</i><sub>c</sub>/<i>T</i><sub>h</sub></td>
+      <td><b>Carnot only</b> &mdash; the ceiling, reached only by a reversible engine.
+      Kelvin.</td><td>&mdash;</td></tr>
+  <tr><td class="term">backwards</td><td>Work in, heat from cold to hot: a refrigerator.</td><td>&mdash;</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>Second Law of Thermodynamics</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    <b>The sign convention has been converted to the one used throughout PHY 152.</b>
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>
