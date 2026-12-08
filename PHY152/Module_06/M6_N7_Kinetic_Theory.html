@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6 N7 &mdash; Kinetic Theory</title>
+<style>
+  
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+</style>
+</head>
+<body>
+<div class="note-wrap">
+<div class="eyebrow"><span><strong>FLCC Physics</strong></span><span>Module 6 &middot; Thermodynamics</span><span>Note 7</span></div>
+<h1>Kinetic Theory</h1>
+<div class="synopsis"><span class="label">Synopsis</span>Note&nbsp;6 wrote the gas laws down from the outside, measured.&nbsp; This note starts instead from a box of bouncing particles and Newton&rsquo;s laws, works out the pressure they must produce, and finds the ideal gas law waiting at the bottom of the algebra &mdash; together with an answer to a question Note&nbsp;1 could only dodge.</div>
+<div class="hook"><span class="label">Before you start &mdash; predict</span><p>Right now, in this room, a nitrogen molecule is travelling at roughly the speed of a rifle bullet, and you cannot feel a thing.</p><p><b>Which single quantity sets that speed</b> &mdash; the pressure, the volume, or the temperature?&nbsp; And a helium atom in the same room: is it moving faster, slower, or at the same speed?</p></div>
+<h2>What we are allowed to assume</h2>
+<p>The whole of this note comes out of four statements and Newton&rsquo;s laws.&nbsp; Nothing else goes in.</p>
+<ol class="tasks"><li>a <b>very large number</b> of particles, each of mass <i>m</i>;</li><li>they <b>obey Newton&rsquo;s laws</b>, with random, <b>isotropic</b> motion &mdash; no direction is special;</li><li>the particles have <b>negligible volume</b>;</li><li>all collisions are <b>elastic</b> &mdash; nothing is lost to heat or deformation.</li></ol>
+<p>That list overlaps the one in Note&nbsp;6, deliberately: there the conditions said when a <i>real</i> gas behaves ideally, here they say what we are entitled to put into the algebra.&nbsp; The one new item is the last &mdash; <b>elastic</b> collisions, which is what lets a molecule bounce off a wall for ever without running down.</p>
+<h2>One molecule, one wall</h2>
+<p>Put a single molecule in a cubical box of side <i>l</i> and let it run back and forth along one axis.&nbsp; Each time it hits the right-hand wall it comes back with the same speed reversed, so its momentum changes by 2<i>mv</i>.</p>
+<div class="fig"><svg viewBox="0 0 700 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cubical box of side l with one molecule crossing it and rebounding from the right-hand wall"><defs><marker id="n7k" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1d2b23"/></marker><marker id="n7r" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#b3261e"/></marker><marker id="n7b" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#1f4e8c"/></marker><marker id="n7g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1e6b3c"/></marker></defs><path d="M 70 120 L 70 322 L 330 322 L 330 120 Z" fill="#fbfcfb" stroke="#1d2b23" stroke-width="2"/><path d="M 70 120 L 136 72 L 396 72 L 330 120" fill="#f2f6f3" stroke="#1d2b23" stroke-width="2"/><path d="M 330 120 L 396 72 L 396 274 L 330 322" fill="#eef3ef" stroke="#1d2b23" stroke-width="2"/><line x1="70" y1="340" x2="330" y2="340" stroke="#5c6b62" stroke-width="1.2"/><text x="200" y="362" text-anchor="middle" font-size="16" font-style="italic">l</text><circle cx="104" cy="214" r="7" fill="#1f4e8c"/><text x="104" y="194" text-anchor="middle" font-size="14" font-style="italic" fill="#1f4e8c">m</text><line x1="114" y1="214" x2="320" y2="214" stroke="#1f4e8c" stroke-width="2.2" marker-end="url(#n7b)"/><text x="214" y="204" text-anchor="middle" font-size="14" font-style="italic" fill="#1f4e8c">v</text><line x1="318" y1="248" x2="112" y2="248" stroke="#1f4e8c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#n7b)"/><text x="214" y="240" text-anchor="middle" font-size="14" font-style="italic" fill="#1f4e8c">&minus;v</text><text x="214" y="288" text-anchor="middle" font-size="15" fill="#1d2b23">&#916;<tspan font-style="italic">t</tspan> = 2<tspan font-style="italic">l</tspan> / <tspan font-style="italic">v</tspan></text><line x1="400" y1="176" x2="470" y2="140" stroke="#b3261e" stroke-width="2" marker-start="url(#n7r)"/><text x="478" y="136" font-size="14" fill="#b3261e" font-weight="bold">Force on the wall</text><text x="478" y="162" font-size="14.5" fill="#b3261e"><tspan font-style="italic">F</tspan> = &#916;<tspan font-style="italic">p</tspan> / &#916;<tspan font-style="italic">t</tspan> = 2<tspan font-style="italic">mv</tspan> / &#916;<tspan font-style="italic">t</tspan></text><text x="478" y="188" font-size="14.5" fill="#b3261e">= <tspan font-style="italic">mv</tspan><tspan baseline-shift="super" font-size="10">2</tspan> / <tspan font-style="italic">l</tspan></text><text x="478" y="216" font-size="12.5" fill="#5c6b62">one molecule, one wall</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b>&nbsp; One molecule, one wall, and the round trip that sets how often it strikes.</div>
+<p>It will not be back until it has crossed the box and returned, which takes &#916;<i>t</i> = 2<i>l</i>/<i>v</i>.&nbsp; So the average force it exerts on that wall is:</p>
+<span class="disp"><i>F</i> = &#916;<i>p</i>/&#916;<i>t</i> = 2<i>mv</i> / (2<i>l</i>/<i>v</i>) = <i>mv</i><sup>2</sup>/<i>l</i></span>
+<h2>Now all of them</h2>
+<p>Add up what every molecule contributes:</p>
+<span class="disp">&#931;<i>F</i><sub>i</sub> = &#931; <i>mv</i><sub>i</sub><sup>2</sup>/<i>l</i> = (<i>m</i>/<i>l</i>) &#931;<i>v</i><sub>i</sub><sup>2</sup></span>
+<p>and there is no hope of knowing the individual speeds &mdash; nor any need.&nbsp; By the definition of an average, &#931;<i>v</i><sub>i</sub><sup>2</sup> = <i>N</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup>, so:</p>
+<span class="disp">&#931;<i>F</i><sub>i</sub> = (<i>m</i>/<i>l</i>) <i>N</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> &nbsp;&nbsp; <span style="font-size:.85em">(in one dimension)</span></span>
+<h2>Three dimensions, and where the one-third comes from</h2>
+<p>But the molecules are not running along one axis.&nbsp; Only the part of the motion aimed at a given wall pushes on it, and here assumption 2 does the work:</p>
+<div class="fig"><svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A velocity vector on three perpendicular axes, with the relation between its components"><defs><marker id="n7k" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1d2b23"/></marker><marker id="n7r" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#b3261e"/></marker><marker id="n7b" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#1f4e8c"/></marker><marker id="n7g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1e6b3c"/></marker></defs><line x1="190.0" y1="210.0" x2="340.0" y2="210.0" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#n7k)"/><line x1="190.0" y1="210.0" x2="190.0" y2="60.0" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#n7k)"/><line x1="190.0" y1="210.0" x2="98.0" y2="276.0" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#n7k)"/><text x="348.0" y="215.0" font-size="13" font-style="italic">x</text><text x="185.0" y="52.0" text-anchor="end" font-size="13" font-style="italic">y</text><text x="86.0" y="290.0" font-size="13" font-style="italic">z</text><line x1="190.0" y1="210.0" x2="298.0" y2="106.0" stroke="#b3261e" stroke-width="3" marker-end="url(#n7r)"/><text x="310.0" y="102.0" font-size="16" font-style="italic" fill="#b3261e" font-weight="bold">v</text><text x="420" y="88" font-size="15"><tspan font-style="italic">v</tspan><tspan baseline-shift="super" font-size="10">2</tspan> = <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">x</tspan><tspan baseline-shift="super" font-size="10">2</tspan> + <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">y</tspan><tspan baseline-shift="super" font-size="10">2</tspan> + <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">z</tspan><tspan baseline-shift="super" font-size="10">2</tspan></text><text x="420" y="118" font-size="13" fill="#5c6b62">and no direction is special, so on average</text><text x="420" y="146" font-size="15"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">x</tspan><tspan baseline-shift="super" font-size="10">2</tspan> = <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">y</tspan><tspan baseline-shift="super" font-size="10">2</tspan> = <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="10">z</tspan><tspan baseline-shift="super" font-size="10">2</tspan></text><rect x="408" y="178" width="258" height="66" rx="8" fill="#f2f6f3" stroke="#1e6b3c" stroke-width="1.6"/><text x="537" y="220" text-anchor="middle" font-size="19" fill="#1e6b3c" font-weight="bold"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="12">x</tspan><tspan baseline-shift="super" font-size="12">2</tspan> = &#8531; <tspan font-style="italic">v</tspan><tspan baseline-shift="super" font-size="12">2</tspan></text><text x="537" y="270" text-anchor="middle" font-size="12.5" fill="#5c6b62">and that is the whole of the one-third</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b>&nbsp; No direction is special, so the three components share the total equally.</div>
+<p>With <i>v</i><sup>2</sup> = <i>v</i><sub>x</sub><sup>2</sup> + <i>v</i><sub>y</sub><sup>2</sup> + <i>v</i><sub>z</sub><sup>2</sup> and all three equal on average, each one is a third of the total.&nbsp; So the sum becomes:</p>
+<span class="disp"><i>F</i><sub>net</sub> = (<i>m</i>/<i>l</i>) <i>N</i> (&#8531;<span style="text-decoration:overline"><i>v</i></span><sup>2</sup>) = <i>mN</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> / 3<i>l</i></span>
+<div class="ahead"><span class="label">The step to watch</span><p>That one-third is not a fudge factor and it is not a rounding.&nbsp; It is the statement that a molecule heading north does nothing at all to the east wall, and that over a very large number of molecules the three directions come out equal.&nbsp; <b>It is the only place in the derivation where assumption 2 is used</b>, and it is the line students lose.</p></div>
+<h2>From force to pressure</h2>
+<p>Pressure is force per unit area, and the wall has area <i>A</i>:</p>
+<span class="disp"><i>P</i> = <i>F</i><sub>net</sub>/<i>A</i> = <i>mN</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> / 3<i>lA</i></span>
+<p>and <i>lA</i> is just the volume of the box, which turns that into something worth boxing:</p>
+<span class="disp"><i>P</i> = &#8531; (<i>mN</i>/<i>V</i>) <span style="text-decoration:overline"><i>v</i></span><sup>2</sup> &nbsp;&nbsp;&there4;&nbsp;&nbsp; <i>PV</i> = &#8531; <i>Nm</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup></span>
+<p>Look at what that is.&nbsp; <b>The left-hand side is pure thermodynamics</b> &mdash; pressure times volume, both measurable with a gauge and a ruler.&nbsp; <b>The right-hand side is pure mechanics</b> &mdash; a count of molecules, their mass, and how fast they are going.&nbsp; Nothing has been assumed about temperature at all.</p>
+<h2>Comparing the two</h2>
+<p>And from the ideal gas law, for the same box:</p>
+<span class="disp"><i>PV</i> = <i>nRT</i> = <i>Nk</i><sub>B</sub><i>T</i></span>
+<p>Two expressions for the same <i>PV</i>, so set them equal.&nbsp; <i>N</i> cancels off both sides:</p>
+<span class="disp">&#8531; <i>Nm</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> = <i>Nk</i><sub>B</sub><i>T</i> &nbsp;&rarr;&nbsp; &#8531; <i>m</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> = <i>k</i><sub>B</sub><i>T</i></span>
+<p>Multiply and divide by 2 to make the kinetic energy appear:</p>
+<span class="disp">(2/3)(&frac12;<i>m</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup>) = <i>k</i><sub>B</sub><i>T</i></span>
+<div class="punch"><span class="label">The whole note, in one line</span><span class="big">&frac12;<i>m</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> = (3/2)<i>k</i><sub>B</sub><i>T</i></span></div>
+<h2>What temperature is</h2>
+<p>This equation says, indeed, that <b>the temperature is the measure of average translational kinetic energy</b> &mdash; and it is per molecule.</p>
+<p>Note&nbsp;1 could only define temperature by what a thermometer does: the thing two bodies share when they stop exchanging heat.&nbsp; This is an answer of a different kind.&nbsp; Temperature is not <i>like</i> molecular motion and is not merely <i>caused</i> by it &mdash; up to the constant <i>k</i><sub>B</sub>, temperature <b>is</b> the average energy of that motion.&nbsp; <i>k</i><sub>B</sub> is there only because kelvin and joules were invented by different people for different reasons.</p>
+<h2>Per mole, and the rms speed</h2>
+<p>Multiply through by <i>N</i>, then write <i>N</i> = <i>nN</i><sub>A</sub> and recognise <i>N</i><sub>A</sub><i>k</i><sub>B</sub> as <i>R</i>:</p>
+<span class="disp"><i>nN</i><sub>A</sub>(&frac12;<i>m</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup>) = (3/2) <i>n</i>(<i>N</i><sub>A</sub><i>k</i><sub>B</sub>)<i>T</i></span>
+<p>and <i>N</i><sub>A</sub><i>m</i> is the mass of a whole mole, the <b>molar mass <i>M</i></b>.&nbsp; The <i>n</i> cancels:</p>
+<span class="disp">&frac12;<i>M</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> = (3/2)<i>RT</i> &nbsp;&nbsp;&there4;&nbsp;&nbsp; <span style="text-decoration:overline"><i>v</i></span><sup>2</sup> = 3<i>RT</i>/<i>M</i></span>
+<span class="disp"><i>v</i><sub>rms</sub> = &radic;(<span style="text-decoration:overline"><i>v</i></span><sup>2</sup>) = &radic;(3<i>RT</i>/<i>M</i>)</span>
+<p>where <i>M</i> is the molar mass.&nbsp; This is the root-mean-square speed &mdash; not quite the average speed, but the one the algebra hands you, and the one worth quoting.</p>
+<div class="fig"><svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Root mean square speed of five gases at twenty degrees Celsius"><defs><marker id="n7k" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1d2b23"/></marker><marker id="n7r" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#b3261e"/></marker><marker id="n7b" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto"><polygon points="0,0 13,5 0,10" fill="#1f4e8c"/></marker><marker id="n7g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1e6b3c"/></marker></defs><line x1="96.0" y1="236.0" x2="640.0" y2="236.0" stroke="#1d2b23" stroke-width="1.5"/><line x1="96.0" y1="236.0" x2="96.0" y2="58.0" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#n7k)"/><text x="86.0" y="54.0" text-anchor="end" font-size="12.5">m/s</text><rect x="120.0" y="79.9" width="70.0" height="156.1" fill="#1f4e8c"/><text x="155.0" y="70.9" text-anchor="middle" font-size="13" fill="#1f4e8c" font-weight="bold">1904</text><text x="155.0" y="257.0" text-anchor="middle" font-size="13.5">H&#8322;</text><rect x="224.0" y="125.2" width="70.0" height="110.8" fill="#2e7d6b"/><text x="259.0" y="116.2" text-anchor="middle" font-size="13" fill="#2e7d6b" font-weight="bold">1351</text><text x="259.0" y="257.0" text-anchor="middle" font-size="13.5">He</text><rect x="328.0" y="194.1" width="70.0" height="41.9" fill="#b3261e"/><text x="363.0" y="185.1" text-anchor="middle" font-size="13" fill="#b3261e" font-weight="bold">511</text><text x="363.0" y="257.0" text-anchor="middle" font-size="13.5">N&#8322;</text><rect x="432.0" y="196.8" width="70.0" height="39.2" fill="#7a5c9e"/><text x="467.0" y="187.8" text-anchor="middle" font-size="13" fill="#7a5c9e" font-weight="bold">478</text><text x="467.0" y="257.0" text-anchor="middle" font-size="13.5">O&#8322;</text><rect x="536.0" y="202.5" width="70.0" height="33.5" fill="#8a6a2f"/><text x="571.0" y="193.5" text-anchor="middle" font-size="13" fill="#8a6a2f" font-weight="bold">408</text><text x="571.0" y="257.0" text-anchor="middle" font-size="13.5">CO&#8322;</text><text x="350" y="282.0" text-anchor="middle" font-size="12.5" fill="#5c6b62">all five at the same temperature, 20&nbsp;&deg;C</text><text x="350" y="30" text-anchor="middle" font-size="13.5">Same temperature means the same average kinetic energy &mdash; <tspan font-weight="bold">not</tspan> the same speed.</text><text x="350" y="304.0" text-anchor="middle" font-size="12.5" fill="#5c6b62">Hydrogen is 14 times lighter than nitrogen, so it moves &radic;14 &#8776; 3.7 times faster.</text></svg></div>
+<div class="fig-note"><b>Figure 3.</b>&nbsp; Five gases, one temperature.&nbsp; Equal energies, very unequal speeds.</div>
+<h2>A worked example</h2>
+<p>For a <b>nitrogen molecule</b> at <b>20&nbsp;&deg;C</b>:</p><p><b>(a)</b> What is the average kinetic energy?<br><b>(b)</b> What is the rms speed?</p><p>Take <i>M</i><sub>N<sub>2</sub></sub> = 28&nbsp;g/mol.</p><div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show the solution">Show the solution</button><div class="rbody" id="r1" hidden><p>First, both conversions:</p><span class="disp"><i>M</i> = 28 g/mol = 28 &times; 10<sup>&minus;3</sup> kg/mol, &nbsp;&nbsp; <i>T</i> = 20&nbsp;&deg;C = 273.15 + 20 = 293.15&nbsp;K</span><p><b>(a)</b> Work per mole first, because <i>R</i> is the per-mole constant:</p><span class="disp">KE<sub>ave</sub> = &frac12;<i>M</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> = (3/2)<i>RT</i> = (3/2)(8.31)(293.15) = 3654&nbsp;J/mol</span><p>That is for a whole mole of them.&nbsp; <b>Per molecule, divide by <i>N</i><sub>A</sub>:</b></p><span class="disp">KE<sub>ave</sub> = 3654 / (6.02 &times; 10<sup>23</sup>) = <b>6.07 &times; 10<sup>&minus;21</sup>&nbsp;J</b> per molecule</span><p><b>(b)</b> Straight into the rms speed:</p><span class="disp"><i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>) = &radic;[3(8.31)(293.15) / (28 &times; 10<sup>&minus;3</sup>)] = <b>511&nbsp;m/s</b></span><p>Half a kilometre a second, at room temperature, in silence.&nbsp; The molecules are going in every direction at once, so nothing of it adds up to a wind &mdash; what you feel instead is the pressure.</p></div></div>
+<div class="callback"><span class="label">Back to the two molecules</span><p><b>Temperature, and temperature alone.</b>&nbsp; Nothing in &frac12;<i>m</i><span style="text-decoration:overline"><i>v</i></span><sup>2</sup> = (3/2)<i>k</i><sub>B</sub><i>T</i> mentions the pressure or the volume, and nothing in it mentions which gas it is either &mdash; so the helium atom and the nitrogen molecule in this room carry <b>exactly the same average kinetic energy</b>.</p><p>But equal energy is not equal speed.&nbsp; Helium is about seven times the lighter, so to carry the same &frac12;<i>mv</i><sup>2</sup> it has to move &radic;7 &#8776; 2.6 times faster: <b>1351 m/s against nitrogen&rsquo;s 511</b>.&nbsp; That is the whole content of <i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>) &mdash; and it is why hydrogen and helium have largely escaped from the Earth&rsquo;s atmosphere and nitrogen has not.</p></div>
+<div class="ahead"><span class="label">Beyond a single atom &mdash; where (3/2) becomes (<i>d</i>/2)</span><p>Everything above counted only the energy of a molecule <b>going somewhere</b>: three directions of travel, one <i>k</i><sub>B</sub><i>T</i>/2 apiece, and (3/2)<i>k</i><sub>B</sub><i>T</i> in total.&nbsp; A single atom has nothing else it can do, so for helium or argon that is the whole story.</p><p>A nitrogen molecule is two atoms joined by a bond, and it can also <b>tumble</b>.&nbsp; Each independent way of holding energy &mdash; each <b>degree of freedom</b> &mdash; collects the same <i>k</i><sub>B</sub><i>T</i>/2.&nbsp; At room temperature a diatomic molecule has three of travel and two of rotation, so <i>d</i> = 5:</p><span class="disp">KE<sub>total</sub> = (<i>d</i>/2)<i>RT</i> per mole, &nbsp;&nbsp; <i>C</i><sub>V</sub> = (<i>d</i>/2)<i>R</i></span><p>And heating at constant <i>pressure</i> costs more than heating at constant volume, because the gas has to push the surroundings out of the way as it expands:</p><span class="disp"><i>C</i><sub>P</sub> = <i>C</i><sub>V</sub> + <i>R</i></span><p>The extra is exactly <i>R</i>, no matter what the gas is &mdash; which is one more place where the identity of the molecule drops out.</p></div>
+<div class="pe lp"><span class="label">Performance expectations</span>
+<ol>
+<li><b>State</b> the four assumptions the derivation rests on.</li>
+<li><b>Derive</b> the force one molecule exerts on one wall, using &#916;<i>t</i> = 2<i>l</i>/<i>v</i>.</li>
+<li><b>Explain</b> where the factor of one-third comes from, in one sentence.</li>
+<li><b>Reach</b> <i>PV</i> = &#8531;<i>Nm</i>&#773;<i>v</i>&sup2; and compare it with <i>PV</i> = <i>Nk</i><sub>B</sub><i>T</i>.</li>
+<li><b>Say what temperature is</b>, in terms of average translational kinetic energy.</li>
+<li><b>Calculate</b> the average kinetic energy and the rms speed of a named gas at a given temperature, per mole and per molecule.</li>
+<li><b>Predict</b> which of two gases at the same temperature moves faster, and by what factor.</li>
+</ol></div>
+<h2>Check yourself</h2>
+<div class="ticket" id="ticket">
+<div id="card-q1"><p class="qtext">1.&nbsp; Where does the factor of one-third in <i>PV</i> = &#8531;<i>Nm</i>&#773;<i>v</i>&sup2; come from?</p>
+<label><input type="radio" name="q1" value="a"> From averaging the speeds of three different molecules.</label>
+<label><input type="radio" name="q1" value="b"> From <i>v</i>&sup2; = <i>v</i><sub>x</sub>&sup2; + <i>v</i><sub>y</sub>&sup2; + <i>v</i><sub>z</sub>&sup2; with no direction special, so each component carries a third of the total.</label>
+<label><input type="radio" name="q1" value="c"> From the three assumptions in the list at the top of the note.</label>
+<label><input type="radio" name="q1" value="d"> From the fact that a box has three pairs of walls.</label>
+<div class="qfb"></div></div>
+<div id="card-q2"><p class="qtext">2.&nbsp; Helium and oxygen are in the same room, at the same temperature.&nbsp; Which has the larger <b>average kinetic energy per molecule</b>?</p>
+<label><input type="radio" name="q2" value="a"> Oxygen, because its molecules are heavier.</label>
+<label><input type="radio" name="q2" value="b"> Helium, because its atoms move faster.</label>
+<label><input type="radio" name="q2" value="c"> Neither &mdash; they are equal.</label>
+<label><input type="radio" name="q2" value="d"> It depends on how much of each gas is present.</label>
+<div class="qfb"></div></div>
+<div id="card-q3"><p class="qtext">3.&nbsp; Find the rms speed of <b>helium</b> (<i>M</i> = 4.00&nbsp;g/mol) at <b>20&nbsp;&deg;C</b>.</p>
+<div class="qnum"><input type="number" id="q3input" step="any" inputmode="decimal" aria-label="answer for question 3"><span class="unit">m/s</span></div>
+<div class="qfb"></div></div>
+<div id="card-q4"><p class="qtext">4.&nbsp; What is the average <b>translational</b> kinetic energy of one mole of any ideal gas at <b>300&nbsp;K</b>?</p>
+<div class="qnum"><input type="number" id="q4input" step="any" inputmode="decimal" aria-label="answer for question 4"><span class="unit">J/mol</span></div>
+<div class="qfb"></div></div>
+<div style="margin-top:.6rem"><button class="btn primary" id="ticketCheck">Check</button><button class="btn" id="ticketReset">Clear</button></div><div class="score" id="ticketScore" role="status"></div></div>
+<h2>Looking ahead</h2>
+<p>One thing has been quietly swept under the carpet all the way through: <span style="text-decoration:overline"><i>v</i></span><sup>2</sup> is an <i>average</i>, and an average tells you nothing about the spread.&nbsp; Some molecules in this room are barely moving and some are going at three times the rms speed.&nbsp; <b>Note&nbsp;8</b> asks how the speeds are actually distributed, which is the question that gave Maxwell and Boltzmann their curve &mdash; and which explains why a kettle can evaporate below boiling point and why some reactions need a spark.</p>
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+Recording to come.&nbsp; Print the guided notes (link just below) and fill them in as it goes.
+</div>
+<h2>Your notes</h2>
+<div class="downloads">
+<a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/M6_N7_Kinetic_Theory_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Print and fill in</span><span class="name">Guided notes (PDF)</span><span class="hint">the version we write on together</span></a>
+<div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes</span></div>
+</div>
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<script>
+/* Check-yourself ticket, M6 Note 7.  Four items; independent feedback; no score is stored. */
+(function(){
+  var KEY={"q1": "b", "q2": "c"}, NUM={"q3": [1351, 40], "q4": [3740, 25]}, WHY={"q1": "No direction is special, so on average the three components are equal and each is a third of &#773;<i>v</i>&sup2;.&nbsp; Only the component aimed at a given wall pushes on it.&nbsp; \u26a0 Losing this factor is the commonest slip in the whole derivation.", "q2": "&frac12;<i>m</i>&#773;<i>v</i>&sup2; = (3/2)<i>k</i><sub>B</sub><i>T</i> contains nothing but the temperature.&nbsp; <b>Equal temperature means equal average kinetic energy, whatever the gas.</b>&nbsp; The <i>speeds</i> differ, because the masses do &mdash; that is <i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>).", "q3": "<i>T</i> = 293.15&nbsp;K and <i>M</i> = 4.00 &times; 10<sup>&minus;3</sup> kg/mol, so <i>v</i><sub>rms</sub> = &radic;[3(8.31)(293.15)/(4.00 &times; 10<sup>&minus;3</sup>)] = <b>1351 m/s</b> &mdash; about 2.6 times nitrogen&rsquo;s 511, because it is 7 times lighter and the speed goes as 1/&radic;<i>M</i>.", "q4": "(3/2)<i>RT</i> = (3/2)(8.31)(300) = <b>3740 J/mol</b>.&nbsp; The question says \"any ideal gas\" and means it &mdash; nothing but <i>T</i> appears.&nbsp; Divide by <i>N</i><sub>A</sub> if you want it per molecule: 6.21 &times; 10<sup>&minus;21</sup> J."};
+  function fb(c,ok,m){var d=c.querySelector('.qfb');d.className='qfb '+(ok?'good':'bad');d.innerHTML=(ok?'\u2713 ':'\u2717 ')+m;}
+  function num(id){var e=document.getElementById(id);return e&&e.value.trim()!==''?parseFloat(e.value):null;}
+  var btn=document.getElementById('ticketCheck'); if(!btn) return;
+  var total=Object.keys(WHY).length;
+  btn.addEventListener('click',function(){
+    var n=0;
+    Object.keys(NUM).forEach(function(q){
+      var v=num(q+'input'), ok=v!==null&&isFinite(v)&&Math.abs(v-NUM[q][0])<=NUM[q][1];
+      fb(document.getElementById('card-'+q),ok,WHY[q]); if(ok)n++;});
+    Object.keys(KEY).forEach(function(q){
+      var s=document.querySelector('input[name="'+q+'"]:checked');
+      var ok=!!s&&s.value===KEY[q]; fb(document.getElementById('card-'+q),ok,WHY[q]); if(ok)n++;});
+    document.getElementById('ticketScore').textContent=n+' of '+total+'.';
+  });
+  document.getElementById('ticketReset').addEventListener('click',function(){
+    Object.keys(NUM).forEach(function(q){var e=document.getElementById(q+'input'); if(e)e.value='';});
+    Object.keys(KEY).forEach(function(q){Array.prototype.forEach.call(
+      document.querySelectorAll('input[name="'+q+'"]'),function(r){r.checked=false;});});
+    Array.prototype.forEach.call(document.querySelectorAll('.qfb'),function(d){d.className='qfb';d.innerHTML='';});
+    document.getElementById('ticketScore').textContent='';
+  });
+})();
+</script>
+
+<footer>Copyright &copy; 2026 by Dr. Byungmoon Cho &middot; FLCC Physics &middot; PHY 152</footer>
+</div>
+
+<!-- ==========================================================================
+FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+Module 6 Note 7, "Kinetic Theory"
+
+F1.  Four assumptions: a very large number of particles each of mass m; they
+     obey Newton's laws with random isotropic motion; negligible particle
+     volume; perfectly elastic collisions.
+F2.  One molecule bouncing along one axis of a cubical box of side l changes
+     momentum by 2mv per wall strike and returns after dt = 2l/v, so it exerts
+     an average force F = mv^2/l on that wall.
+F3.  Summed over all molecules in one dimension: sum F = (m/l) N vbar^2, where
+     vbar^2 is the MEAN SQUARE speed.
+F4.  THE ONE-THIRD: v^2 = v_x^2 + v_y^2 + v_z^2 and no direction is special, so
+     each component averages a third of the total.  Only the component aimed at
+     a wall pushes on it.  F_net = mN vbar^2 / 3l.
+F5.  Pressure P = F_net/A = mN vbar^2 / 3lA, and lA = V, so
+     PV = (1/3) N m vbar^2.  Left side thermodynamic, right side mechanical.
+F6.  Compare with PV = N k_B T: (1/3) m vbar^2 = k_B T, hence
+     KE_ave = (1/2) m vbar^2 = (3/2) k_B T, PER MOLECULE.
+F7.  TEMPERATURE IS THE MEASURE OF AVERAGE TRANSLATIONAL KINETIC ENERGY.  It
+     does not depend on which gas, on the pressure, or on the volume.
+F8.  Per mole: (1/2) M vbar^2 = (3/2) RT, so vbar^2 = 3RT/M and
+     v_rms = sqrt(3RT/M), M the molar mass.
+F9.  Worked (his own): nitrogen at 20 degC = 293.15 K, M = 28e-3 kg/mol.
+     KE_ave = (3/2)RT = 3654 J/mol = 6.07e-21 J per molecule;
+     v_rms = 511 m/s.  At the same temperature helium reaches 1351 m/s.
+F10. Equal temperature means equal average kinetic energy but NOT equal speed;
+     v_rms goes as 1/sqrt(M).
+F11. Degrees of freedom: each independent way of holding energy carries
+     k_B T / 2.  Monatomic d = 3; diatomic at room temperature d = 5 (three of
+     translation, two of rotation).  C_V = (d/2) R and C_P = C_V + R.
+========================================================================== -->
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4R5 &mdash; EMF, Internal Resistance and Resistor Combinations</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 4 (Electrical Circuits)
+     Trevor deck conversion, Tier B reference page.  M4R5 of six.
+
+     SOURCE: two decks, both in
+     Trevor Physics Materials\Physics II\Module 04 - Circuits\Direct Current Circuits\ -
+     "a-Electromotive Force - Voltage" (5 slides) and
+     "b-Simple Circuit Combinations" (6 slides).
+     Triage: PHY152/M4_Deck_Triage_2026-11-14.md.
+
+     Web version of Dr. H. Trevor Johnson-Steigelman's lecture decks
+     (CC BY-NC-SA 4.0).  His attribution and licence travel with them.
+
+     ⚠ TWO GAPS IN THE SOURCE, FILLED AND SAID ON THE PAGE:
+       1. Deck b s2 is titled "Simple Combinations of Resistors" and opens
+          "resistors can be connected in series or in parallel" - then draws
+          ONLY the parallel pair and derives ONLY the parallel rule.  The
+          series result appears for the first time on the Review slide.  F2
+          draws both.
+       2. Deck a s3 carries NO TITLE, and its opening paragraph repeats s2's
+          closing paragraph verbatim.  Recorded in the triage; the page
+          reorganises rather than reproducing the repetition.
+
+     ★ The triage flags internal resistance as "NOT FOUND, not absent" - the
+     ten PHY 261 sheets in Cho's own coursework archive have not been read
+     against it.  Read them before anyone calls it a gap in his notes.
+
+     FIGURES.  Four.  F3 is COMPUTED: the E-12 preferred values against the
+     ideal ladder 10^(k/12), drawn on a LOG axis, which is the only axis on
+     which "equal ratios" is visible.  Trevor's own chart is a linear Excel
+     plot carrying a stray "Serie s1" legend.
+
+     REFERENCES ARE LEAVES (playbook Step 5a) - no link to any note page.
+     Never framed, so no wrapper.
+     ================================================================== */
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 4 &middot; Electrical Circuits</span>
+    <span>Chapter 10 (University Physics) &middot; Decks: a-Electromotive Force &middot; b-Simple Circuit Combinations</span>
+  </div>
+
+<h1>EMF, Internal Resistance and Resistor Combinations</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>A real battery is not a pure source of
+    potential, and a real circuit is not one resistor. This page covers the two corrections:
+    <b>what a battery actually delivers once current flows</b>, and <b>how to collapse a network of
+    resistors down to the single number that replaces it</b>.</div>
+
+<h2>1.&nbsp; &ldquo;Electromotive force&rdquo; is neither electromotive nor a force</h2>
+
+<p>Batteries and generators were built and used before anyone had the concepts of potential and
+   field. Something had to be named as the cause of the current, and the name chosen was
+   <b>electromotive force</b>. We are stuck with it.</p>
+
+<div class="tip"><span class="label">It is a voltage</span>What drives the charge is a potential
+   difference, and a potential difference is not a force &mdash; it is a force per unit charge,
+   integrated along a path. The chain is <i>F</i> = <i>qE</i> and <i>V</i> = <i>Ed</i>, so emf sits
+   two steps away from anything with units of newtons. Trevor's line: people will say &ldquo;the emf
+   of the battery&rdquo; meaning its voltage, <i>&ldquo;even though it isn't a force.&rdquo;</i></div>
+
+<p>Inside the cell a chemical reaction separates positive from negative charge and holds them apart.
+   Connect anything across the terminals and those charges move to even themselves out &mdash; that
+   motion is the current. The potential the chemistry maintains is written <b>&#8496;</b>.</p>
+
+<p class="why">Trevor adds a notation warning in his own hand on the internal-resistance slide:
+   <i>&ldquo;Don't confuse &#8496; with &#949;. Our textbook doesn't have a really distinctive size
+   for &#8496;.&rdquo;</i> Worth heeding &mdash; &#949; is doing other work in this course, in
+   &#949;<sub>0</sub>.</p>
+
+<h2>2.&nbsp; What the battery actually delivers</h2>
+
+<p>A real cell has resistance of its own, from its electrolyte and its electrodes. It is given its
+   own symbol <b><i>r</i></b> to keep it apart from everything else in the circuit, and it is in
+   series with the emf whether you draw it or not.</p>
+
+<figure><svg viewBox="0 0 470 278" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="A loop circuit. The left branch is a battery drawn as an ideal emf in series with
+                 its internal resistance r, inside a dashed box; the right branch is the load R.
+                 The terminal voltage is marked between the two nodes joining them.">
+  <rect x="86" y="68" width="92" height="118" fill="none" stroke="#d7e2da" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="40" y="234" font-size="12" fill="#5c6b62">dashed box = what you hold in your hand</text>
+  <line x1="132.0" y1="54.0" x2="132.0" y2="92" stroke="#1d2b23" stroke-width="1.6"/>
+  <g transform="rotate(90 132.0 110)"><polyline points="110.0,110.0 117.3,102.0 124.7,118.0 132.0,102.0 139.3,118.0 146.7,102.0 154.0,118.0 154.0,110.0" fill="none" stroke="#1d2b23" stroke-width="1.8"/></g>
+  <text x="154.0" y="114" font-size="13" font-style="italic">r</text>
+  <line x1="132.0" y1="128" x2="132.0" y2="146" stroke="#1d2b23" stroke-width="1.6"/>
+  <line x1="119.0" y1="152" x2="145.0" y2="152" stroke="#1d2b23" stroke-width="2.6"/>
+  <line x1="125.0" y1="162" x2="139.0" y2="162" stroke="#1d2b23" stroke-width="2.6"/>
+  <text x="108.0" y="162" text-anchor="end" font-size="14">&#8496;</text>
+  <line x1="132.0" y1="162" x2="132.0" y2="196.0" stroke="#1d2b23" stroke-width="1.6"/>
+  <line x1="132.0" y1="54.0" x2="342.0" y2="54.0" stroke="#1d2b23" stroke-width="1.6"/>
+  <line x1="132.0" y1="196.0" x2="342.0" y2="196.0" stroke="#1d2b23" stroke-width="1.6"/>
+  <line x1="342.0" y1="54.0" x2="342.0" y2="98" stroke="#1d2b23" stroke-width="1.6"/>
+  <g transform="rotate(90 342.0 125)"><polyline points="317.0,125.0 325.3,116.0 333.7,134.0 342.0,116.0 350.3,134.0 358.7,116.0 367.0,134.0 367.0,125.0" fill="none" stroke="#1d2b23" stroke-width="1.8"/></g>
+  <text x="364.0" y="130" font-size="13" font-style="italic">R</text>
+  <line x1="342.0" y1="152" x2="342.0" y2="196.0" stroke="#1d2b23" stroke-width="1.6"/>
+  <circle cx="132.0" cy="54.0" r="3.6" fill="#1d2b23"/>
+  <circle cx="132.0" cy="196.0" r="3.6" fill="#1d2b23"/>
+  <text x="122.0" y="45.0" text-anchor="end" font-size="11.5" fill="#5c6b62">terminal</text>
+  <text x="142.0" y="212.0" font-size="11.5" fill="#5c6b62">terminal</text>
+  <defs><marker id="a5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"
+      markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#2457b8"/></marker>
+    <marker id="g5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"
+      markerUnits="userSpaceOnUse"><path d="M0,0 L7,3.5 L0,7 z" fill="#1e6b3c"/></marker></defs>
+  <line x1="196" y1="42" x2="268" y2="42" stroke="#2457b8" stroke-width="1.6" marker-end="url(#a5)"/>
+  <text x="232" y="34" text-anchor="middle" font-size="12.5" fill="#2457b8" font-style="italic">I</text>
+  <line x1="240" y1="64.0" x2="240" y2="186.0" stroke="#1e6b3c" stroke-width="1.5"
+        marker-start="url(#g5)" marker-end="url(#g5)"/>
+  <text x="250" y="121" font-size="12.5" fill="#1e6b3c" font-weight="bold">V</text>
+  <text x="250" y="136" font-size="11" fill="#1e6b3c">terminal</text>
+  <text x="235" y="260" text-anchor="middle" font-size="13.5" fill="#1e6b3c" font-weight="bold">
+    V<tspan font-size="10" dy="3">terminal</tspan><tspan dy="-3"> = &#8496; &#8722; I r</tspan></text>
+</svg><figcaption>The dashed box is what you hold in your hand. Inside it, an ideal source
+   &#8496; and the internal resistance <i>r</i>. The voltmeter across the terminals never sees
+   &#8496; &mdash; it sees what is left after <i>r</i> takes its share.</figcaption></figure>
+
+<div class="mathblock">
+  <div class="mathline"><i>V</i><sub>terminal</sub> = &#8496; &minus; <i>I</i>&#8201;<i>r</i></div>
+</div>
+
+<div class="tip"><span class="label">What this predicts</span>Draw no current and
+   <i>V</i><sub>terminal</sub> = &#8496; exactly &mdash; which is why a meter across an unloaded
+   battery reads its full rated voltage. Draw a lot and the terminal voltage sags. A tired AA that
+   still reads 1.5&nbsp;V unloaded and collapses under load has not lost its emf; it has grown its
+   <i>r</i>. The same effect dims your headlights while the starter motor is turning.</div>
+
+<h2>3.&nbsp; Two resistors, two rules</h2>
+
+<figure><svg viewBox="0 0 470 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two resistors drawn in series and the same two in parallel, each with its combination rule beneath.">
+  <text x="118" y="26" text-anchor="middle" font-size="13" font-weight="bold">in series</text>
+  <line x1="22" y1="78" x2="62" y2="78" stroke="#1d2b23" stroke-width="1.8"/>
+  <polyline points="65.0,78.0 73.3,69.0 81.7,87.0 90.0,69.0 98.3,87.0 106.7,69.0 115.0,87.0 115.0,78.0" fill="none" stroke="#1d2b23" stroke-width="1.8"/><text x="90" y="103.0" text-anchor="middle" font-size="12" fill="#5c6b62"><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3">1</tspan></text>
+  <line x1="115" y1="78" x2="121" y2="78" stroke="#1d2b23" stroke-width="1.8"/>
+  <polyline points="121.0,78.0 129.3,69.0 137.7,87.0 146.0,69.0 154.3,87.0 162.7,69.0 171.0,87.0 171.0,78.0" fill="none" stroke="#1d2b23" stroke-width="1.8"/><text x="146" y="103.0" text-anchor="middle" font-size="12" fill="#5c6b62"><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3">2</tspan></text>
+  <line x1="171" y1="78" x2="214" y2="78" stroke="#1d2b23" stroke-width="1.8"/>
+  <text x="118" y="132" text-anchor="middle" font-size="14" fill="#1e6b3c" font-weight="bold">R<tspan font-size="10" dy="3">series</tspan><tspan dy="-3"> = R</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3"> + R</tspan><tspan font-size="10" dy="3">2</tspan></text>
+  <line x1="240" y1="20" x2="240" y2="150" stroke="#d7e2da" stroke-width="1.3"/>
+  <text x="358" y="26" text-anchor="middle" font-size="13" font-weight="bold">in parallel</text>
+  <line x1="266" y1="78" x2="300" y2="78" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="300" y1="52" x2="300" y2="104" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="416" y1="52" x2="416" y2="104" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="416" y1="78" x2="450" y2="78" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="300" y1="52" x2="330" y2="52" stroke="#1d2b23" stroke-width="1.8"/>
+  <polyline points="333.0,52.0 341.3,43.0 349.7,61.0 358.0,43.0 366.3,61.0 374.7,43.0 383.0,61.0 383.0,52.0" fill="none" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="386" y1="52" x2="416" y2="52" stroke="#1d2b23" stroke-width="1.8"/>
+  <text x="358" y="38" text-anchor="middle" font-size="12"><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3">1</tspan></text>
+  <line x1="300" y1="104" x2="330" y2="104" stroke="#1d2b23" stroke-width="1.8"/>
+  <polyline points="333.0,104.0 341.3,95.0 349.7,113.0 358.0,95.0 366.3,113.0 374.7,95.0 383.0,113.0 383.0,104.0" fill="none" stroke="#1d2b23" stroke-width="1.8"/>
+  <line x1="386" y1="104" x2="416" y2="104" stroke="#1d2b23" stroke-width="1.8"/>
+  <text x="358" y="90" text-anchor="middle" font-size="12"><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3">2</tspan></text>
+  <text x="358" y="132" text-anchor="middle" font-size="14" fill="#1e6b3c" font-weight="bold">R<tspan font-size="10" dy="3">&#8741;</tspan><tspan dy="-3"> = R</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3">R</tspan><tspan font-size="10" dy="3">2</tspan><tspan dy="-3"> / (R</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3"> + R</tspan><tspan font-size="10" dy="3">2</tspan><tspan dy="-3">)</tspan></text>
+</svg><figcaption>Series and parallel, with the rule under each.</figcaption></figure>
+
+<p class="why">Trevor's slide names both cases in its first line and then draws and derives only the
+   parallel one; the series result turns up for the first time on the review slide. Both are drawn
+   here. The parallel algebra is worth following once rather than memorising the end of it:</p>
+
+<div class="mathblock">
+  <div class="mathline"><span class="frac"><span class="top">1</span><span class="bot"><i>R</i><sub>&#8741;</sub></span></span> = <span class="frac"><span class="top">1</span><span class="bot"><i>R</i><sub>1</sub></span></span> + <span class="frac"><span class="top">1</span><span class="bot"><i>R</i><sub>2</sub></span></span> = <span class="frac"><span class="top"><i>R</i><sub>2</sub> + <i>R</i><sub>1</sub></span><span class="bot"><i>R</i><sub>1</sub><i>R</i><sub>2</sub></span></span>&#160;&#160;&#160;&#160;&#8594;&#160;&#160;&#160;&#160;<i>R</i><sub>&#8741;</sub> = <span class="frac"><span class="top"><i>R</i><sub>1</sub><i>R</i><sub>2</sub></span><span class="bot"><i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></span></span></div>
+</div>
+
+<div class="tip"><span class="label">A check that costs nothing</span>Series always gives you
+   <b>more</b> than either resistor; parallel always gives you <b>less than the smaller one</b>. If
+   your answer breaks either of those, you have the rules swapped. Two equal resistors in parallel
+   give exactly half &mdash; which is the case in the worked example below.</div>
+
+<h2>4.&nbsp; Why resistors come in those particular numbers</h2>
+
+<p>You cannot buy any resistance you like. Stock values follow a <b>preferred series</b>, and the
+   common one for &plusmn;10&#8201;% parts is <b>E-12</b>: twelve values per decade, each a fixed
+   <i>ratio</i> above the last rather than a fixed amount.</p>
+
+<div class="mathblock">
+  <div class="mathline">step = 10<sup>1/12</sup> = 1.2115&#160;&#160;&#160;&#160;so each value is about 21&#8201;% above the one below it</div>
+</div>
+
+<figure><svg viewBox="0 0 470 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The twelve E-12 preferred resistor values on a logarithmic axis, evenly spaced against the ideal geometric ladder of twelve steps per decade.">
+  <line x1="56.0" y1="96.0" x2="440.0" y2="96.0" stroke="#1d2b23" stroke-width="1.4"/>
+  <line x1="56.0" y1="91.0" x2="56.0" y2="101.0" stroke="#1d2b23" stroke-width="1.2"/>
+  <text x="56.0" y="118.0" text-anchor="middle" font-size="11.5" fill="#5c6b62">10</text>
+  <line x1="171.6" y1="91.0" x2="171.6" y2="101.0" stroke="#1d2b23" stroke-width="1.2"/>
+  <text x="171.6" y="118.0" text-anchor="middle" font-size="11.5" fill="#5c6b62">20</text>
+  <line x1="239.2" y1="91.0" x2="239.2" y2="101.0" stroke="#1d2b23" stroke-width="1.2"/>
+  <text x="239.2" y="118.0" text-anchor="middle" font-size="11.5" fill="#5c6b62">30</text>
+  <line x1="324.4" y1="91.0" x2="324.4" y2="101.0" stroke="#1d2b23" stroke-width="1.2"/>
+  <text x="324.4" y="118.0" text-anchor="middle" font-size="11.5" fill="#5c6b62">50</text>
+  <line x1="380.5" y1="91.0" x2="380.5" y2="101.0" stroke="#1d2b23" stroke-width="1.2"/>
+  <text x="380.5" y="118.0" text-anchor="middle" font-size="11.5" fill="#5c6b62">70</text>
+  <line x1="440.0" y1="91.0" x2="440.0" y2="101.0" stroke="#1d2b23" stroke-width="1.2"/>
+  <text x="440.0" y="118.0" text-anchor="middle" font-size="11.5" fill="#5c6b62">100</text>
+  <line x1="56.0" y1="66.0" x2="56.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="88.0" y1="66.0" x2="88.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="120.0" y1="66.0" x2="120.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="152.0" y1="66.0" x2="152.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="184.0" y1="66.0" x2="184.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="216.0" y1="66.0" x2="216.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="248.0" y1="66.0" x2="248.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="280.0" y1="66.0" x2="280.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="312.0" y1="66.0" x2="312.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="344.0" y1="66.0" x2="344.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="376.0" y1="66.0" x2="376.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <line x1="408.0" y1="66.0" x2="408.0" y2="82.0" stroke="#6b4ea8" stroke-width="1.6"/>
+  <circle cx="56.0" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="56.0" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">10</text>
+  <circle cx="86.4" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="86.4" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">12</text>
+  <circle cx="123.6" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="123.6" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">15</text>
+  <circle cx="154.0" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="154.0" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">18</text>
+  <circle cx="187.5" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="187.5" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">22</text>
+  <circle cx="221.6" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="221.6" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">27</text>
+  <circle cx="255.1" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="255.1" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">33</text>
+  <circle cx="283.0" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="283.0" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">39</text>
+  <circle cx="314.1" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="314.1" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">47</text>
+  <circle cx="343.3" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="343.3" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">56</text>
+  <circle cx="375.7" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="375.7" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">68</text>
+  <circle cx="406.9" cy="96.0" r="4" fill="#1e6b3c"/>
+  <text x="406.9" y="138.0" text-anchor="middle" font-size="11" fill="#1e6b3c">82</text>
+  <text x="56.0" y="56.0" font-size="12" fill="#6b4ea8">ideal ladder, each step &times;10<tspan font-size="9" dy="-4">1/12</tspan><tspan dy="4"> = 1.2115</tspan></text>
+  <text x="56.0" y="158.0" font-size="12" fill="#1e6b3c">E-12 preferred values, rounded to two figures</text>
+  <text x="248" y="180.0" text-anchor="middle" font-size="12" fill="#5c6b62">resistance (&#8486;), logarithmic &#8212; equal spacing here means equal <tspan font-style="italic">ratios</tspan></text>
+</svg><figcaption>The twelve E-12 values against the ideal ladder, on a logarithmic axis.
+   Evenly spaced here means a constant ratio, which is the whole design.</figcaption></figure>
+
+<table class="grid">
+  <tr><th>E-12 value</th><th>Ideal 10<sup><i>k</i>/12</sup></th><th>Rounding error</th></tr>
+  <tr><td class="term">10</td><td>10.0</td><td>+0.0&#8201;%</td></tr>
+  <tr><td class="term">12</td><td>12.1</td><td>-1.0&#8201;%</td></tr>
+  <tr><td class="term">15</td><td>14.7</td><td>+2.2&#8201;%</td></tr>
+  <tr><td class="term">18</td><td>17.8</td><td>+1.2&#8201;%</td></tr>
+  <tr><td class="term">22</td><td>21.5</td><td>+2.1&#8201;%</td></tr>
+  <tr><td class="term">27</td><td>26.1</td><td>+3.4&#8201;%</td></tr>
+  <tr><td class="term">33</td><td>31.6</td><td>+4.4&#8201;%</td></tr>
+  <tr><td class="term">39</td><td>38.3</td><td>+1.8&#8201;%</td></tr>
+  <tr><td class="term">47</td><td>46.4</td><td>+1.3&#8201;%</td></tr>
+  <tr><td class="term">56</td><td>56.2</td><td>-0.4&#8201;%</td></tr>
+  <tr><td class="term">68</td><td>68.1</td><td>-0.2&#8201;%</td></tr>
+  <tr><td class="term">82</td><td>82.5</td><td>-0.7&#8201;%</td></tr>
+</table>
+
+<div class="tip"><span class="label">Why a ratio and not a step</span>Because tolerance is a
+   percentage. If every part is good to &plusmn;10&#8201;%, then spacing the catalogue by about
+   21&#8201;% means the tolerance bands of neighbouring values just about touch &mdash; so
+   <b>every</b> resistance in the decade is covered by some stock part, with none wasted on
+   overlap. Trevor's conclusion is the practical one: with E-12 and a little cleverness in
+   combining, you can hit almost any value you need.</div>
+
+<h2>5.&nbsp; Collapsing a network, one reduction at a time</h2>
+
+<p>Nothing beyond the two rules is needed for any network built only from series and parallel
+   groupings. Find a group that is <b>purely</b> one or the other, replace it with its equivalent,
+   redraw, and look again. Repeat until one resistor is left.</p>
+
+<figure><svg viewBox="0 0 470 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="His worked example as three circuits: the original loop with a parallel pair of 220 ohm resistors, the same loop with that pair replaced by 110 ohms, and finally a single 550 ohm resistor.">
+  <line x1="34.0" y1="44.0" x2="142.0" y2="44.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="34.0" y1="136.0" x2="142.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="34.0" y1="44.0" x2="34.0" y2="80" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="23.0" y1="84" x2="45.0" y2="84" stroke="#1d2b23" stroke-width="2.4"/>
+  <line x1="28.0" y1="92" x2="40.0" y2="92" stroke="#1d2b23" stroke-width="2.4"/>
+  <text x="20.0" y="93" text-anchor="end" font-size="12">&#8496;</text>
+  <line x1="34.0" y1="92" x2="34.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <polyline points="68.0,44.0 74.7,38.0 81.3,50.0 88.0,38.0 94.7,50.0 101.3,38.0 108.0,50.0 108.0,44.0" fill="none" stroke="#c77b1f" stroke-width="1.8"/>
+  <text x="88.0" y="35.0" text-anchor="middle" font-size="11" fill="#c77b1f">110</text>
+  <polyline points="68.0,136.0 74.7,130.0 81.3,142.0 88.0,130.0 94.7,142.0 101.3,130.0 108.0,142.0 108.0,136.0" fill="none" stroke="#1e6b3c" stroke-width="1.8"/>
+  <text x="88.0" y="155.0" text-anchor="middle" font-size="11" fill="#1e6b3c">330</text>
+  <line x1="142.0" y1="44.0" x2="142.0" y2="62" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="116.0" y1="62" x2="168.0" y2="62" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="116.0" y1="118" x2="168.0" y2="118" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="142.0" y1="118" x2="142.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="116.0" y1="62" x2="116.0" y2="70" stroke="#1d2b23" stroke-width="1.5"/>
+  <g transform="rotate(90 116.0 90)"><polyline points="97.0,90.0 103.3,84.0 109.7,96.0 116.0,84.0 122.3,96.0 128.7,84.0 135.0,96.0 135.0,90.0" fill="none" stroke="#2457b8" stroke-width="1.8"/></g>
+  <line x1="116.0" y1="110" x2="116.0" y2="118" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="168.0" y1="62" x2="168.0" y2="70" stroke="#1d2b23" stroke-width="1.5"/>
+  <g transform="rotate(90 168.0 90)"><polyline points="149.0,90.0 155.3,84.0 161.7,96.0 168.0,84.0 174.3,96.0 180.7,84.0 187.0,96.0 187.0,90.0" fill="none" stroke="#2457b8" stroke-width="1.8"/></g>
+  <line x1="168.0" y1="110" x2="168.0" y2="118" stroke="#1d2b23" stroke-width="1.5"/>
+  <text x="116.0" y="113" text-anchor="middle" font-size="10.5" fill="#2457b8">220</text>
+  <text x="168.0" y="113" text-anchor="middle" font-size="10.5" fill="#2457b8">220</text>
+  <circle cx="142.0" cy="62" r="3" fill="#1d2b23"/><circle cx="142.0" cy="118" r="3" fill="#1d2b23"/>
+  <line x1="202.0" y1="44.0" x2="310.0" y2="44.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="202.0" y1="136.0" x2="310.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="202.0" y1="44.0" x2="202.0" y2="80" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="191.0" y1="84" x2="213.0" y2="84" stroke="#1d2b23" stroke-width="2.4"/>
+  <line x1="196.0" y1="92" x2="208.0" y2="92" stroke="#1d2b23" stroke-width="2.4"/>
+  <text x="188.0" y="93" text-anchor="end" font-size="12">&#8496;</text>
+  <line x1="202.0" y1="92" x2="202.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <polyline points="236.0,44.0 242.7,38.0 249.3,50.0 256.0,38.0 262.7,50.0 269.3,38.0 276.0,50.0 276.0,44.0" fill="none" stroke="#c77b1f" stroke-width="1.8"/>
+  <text x="256.0" y="35.0" text-anchor="middle" font-size="11" fill="#c77b1f">110</text>
+  <polyline points="236.0,136.0 242.7,130.0 249.3,142.0 256.0,130.0 262.7,142.0 269.3,130.0 276.0,142.0 276.0,136.0" fill="none" stroke="#1e6b3c" stroke-width="1.8"/>
+  <text x="256.0" y="155.0" text-anchor="middle" font-size="11" fill="#1e6b3c">330</text>
+  <line x1="310.0" y1="44.0" x2="310.0" y2="70" stroke="#1d2b23" stroke-width="1.5"/>
+  <g transform="rotate(90 310.0 90)"><polyline points="291.0,90.0 297.3,83.0 303.7,97.0 310.0,83.0 316.3,97.0 322.7,83.0 329.0,97.0 329.0,90.0" fill="none" stroke="#2457b8" stroke-width="1.8"/></g>
+  <text x="298.0" y="93" text-anchor="end" font-size="11" fill="#2457b8">110</text>
+  <line x1="310.0" y1="110" x2="310.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="356.0" y1="44.0" x2="452.0" y2="44.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="356.0" y1="136.0" x2="452.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="356.0" y1="44.0" x2="356.0" y2="80" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="345.0" y1="84" x2="367.0" y2="84" stroke="#1d2b23" stroke-width="2.4"/>
+  <line x1="350.0" y1="92" x2="362.0" y2="92" stroke="#1d2b23" stroke-width="2.4"/>
+  <text x="342.0" y="93" text-anchor="end" font-size="12">&#8496;</text>
+  <line x1="356.0" y1="92" x2="356.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <line x1="452.0" y1="44.0" x2="452.0" y2="68" stroke="#1d2b23" stroke-width="1.5"/>
+  <g transform="rotate(90 452.0 90)"><polyline points="431.0,90.0 438.0,82.0 445.0,98.0 452.0,82.0 459.0,98.0 466.0,82.0 473.0,98.0 473.0,90.0" fill="none" stroke="#c0392b" stroke-width="1.8"/></g>
+  <text x="438.0" y="93" text-anchor="end" font-size="12" fill="#c0392b" font-weight="bold">550 &#8486;</text>
+  <line x1="452.0" y1="112" x2="452.0" y2="136.0" stroke="#1d2b23" stroke-width="1.5"/>
+  <text x="88" y="24" text-anchor="middle" font-size="11.5" fill="#5c6b62">as drawn</text>
+  <text x="256" y="24" text-anchor="middle" font-size="11.5" fill="#5c6b62">parallel pair reduced</text>
+  <text x="404" y="24" text-anchor="middle" font-size="11.5" fill="#5c6b62">one resistor</text>
+  <text x="235" y="176" text-anchor="middle" font-size="13"><tspan fill="#2457b8">220 &#8741; 220 = 110 &#8486;</tspan><tspan fill="#5c6b62">, then </tspan><tspan fill="#c0392b">110 + 110 + 330 = 550 &#8486;</tspan></text>
+</svg><figcaption>His worked example. The two 220&#8201;&#8486; resistors are the only
+   purely parallel group, so they go first; after that everything is in series.</figcaption></figure>
+
+<div class="mathblock">
+  <div class="mathline"><i>R</i><sub>&#8741;</sub> = <span class="frac"><span class="top">220 &times; 220</span><span class="bot">220 + 220</span></span> = 110 &#8486;</div>
+  <div class="mathline"><i>R</i><sub>eq</sub> = 110 + 110 + 330 = <b>550 &#8486;</b></div>
+</div>
+
+<div class="tip"><span class="label">Order matters, and only one order is available</span>You cannot
+   start with the series pieces here, because until the parallel pair is reduced there is no
+   series pair &mdash; the branch point is in the way. <b>Find the purely series or purely parallel
+   group, reduce it, redraw.</b> Trevor's own note is that this is the same procedure used for
+   capacitors, with the two rules exchanged.</div>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term">&#8496;</td><td>emf &mdash; a voltage, not a force. What the chemistry
+      maintains.</td><td>V</td></tr>
+  <tr><td class="term"><i>r</i></td><td>Internal resistance, in series with &#8496; inside the
+      cell</td><td>&#8486;</td></tr>
+  <tr><td class="term"><i>V</i><sub>terminal</sub></td><td>&#8496; &minus; <i>Ir</i> &mdash; equals
+      &#8496; only at zero current</td><td>V</td></tr>
+  <tr><td class="term">series</td><td><i>R</i><sub>1</sub> + <i>R</i><sub>2</sub>, always more than
+      either</td><td>&#8486;</td></tr>
+  <tr><td class="term">parallel</td><td><i>R</i><sub>1</sub><i>R</i><sub>2</sub>/(<i>R</i><sub>1</sub>+<i>R</i><sub>2</sub>),
+      always less than the smaller</td><td>&#8486;</td></tr>
+  <tr><td class="term">E-12</td><td>Twelve values a decade, each &times;1.2115</td><td>&#8486;</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentations <em>Electromotive Force &ndash; Voltage</em> and
+    <em>Simple Circuit Combinations</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>

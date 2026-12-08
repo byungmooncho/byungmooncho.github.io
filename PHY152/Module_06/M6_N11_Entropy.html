@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6 N11 &mdash; Entropy</title>
+<style>
+  
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+</style>
+</head>
+<body>
+<div class="note-wrap">
+<div class="eyebrow"><span><strong>FLCC Physics</strong></span><span>Module 6 &middot; Thermodynamics</span><span>Note 11</span></div>
+<h1>Entropy</h1>
+<div class="synopsis"><span class="label">Synopsis</span>Note&nbsp;10 asserted that heat only ever runs one way.&nbsp; This note takes a single line off that page, turns it into a quantity you can put a number on, and then proves the assertion instead of making it.</div>
+<div class="hook"><span class="label">Before you start &mdash; predict</span><p>Watch a film of a cup falling off a table and shattering, then watch it backwards.&nbsp; You know instantly which way round it was shot.&nbsp; But <b>energy is conserved in both versions</b>, and every force law in this course runs equally well either way &mdash; reverse each molecular collision and all of them are still legal.</p><p><b>So where does the difference actually come from?</b>&nbsp; And why should a quantity invented to describe steam engines have anything at all to say about a broken cup?</p></div>
+<h2>One line, rearranged</h2>
+<p>Note&nbsp;10 ended with a chain that ran from the definition of efficiency to a result containing nothing but temperatures:</p>
+<span class="disp"><i>e</i> = 1 &minus; <i>Q</i><sub>c</sub>/<i>Q</i><sub>h</sub> = 1 &minus; <i>T</i><sub>c</sub>/<i>T</i><sub>h</sub></span>
+<p>Cancel the ones and look at what is left:</p>
+<span class="disp"><i>Q</i><sub>c</sub>/<i>Q</i><sub>h</sub> = <i>T</i><sub>c</sub>/<i>T</i><sub>h</sub> &nbsp;&nbsp;&there4;&nbsp;&nbsp; <b><i>Q</i><sub>h</sub>/<i>T</i><sub>h</sub> = <i>Q</i><sub>c</sub>/<i>T</i><sub>c</sub></b></span>
+<div class="fig"><svg viewBox="0 0 700 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A reversible engine, with the ratio of heat to temperature equal on both sides"><defs><marker id="nbK" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1d2b23"/></marker><marker id="nbR" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#b3261e"/></marker><marker id="nbB" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#1f4e8c"/></marker><marker id="nbG" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#1e6b3c"/></marker></defs><rect x="150" y="26" width="260" height="48" rx="12" fill="#f6d9d7" stroke="#b3261e" stroke-width="2"/><text x="280" y="57" text-anchor="middle" font-size="17" font-style="italic" fill="#b3261e">T<tspan baseline-shift="sub" font-size="11">h</tspan></text><rect x="150" y="292" width="260" height="48" rx="12" fill="#dde8f3" stroke="#1f4e8c" stroke-width="2"/><text x="280" y="323" text-anchor="middle" font-size="17" font-style="italic" fill="#1f4e8c">T<tspan baseline-shift="sub" font-size="11">c</tspan></text><circle cx="280" cy="183" r="54" fill="#ffffff" stroke="#1d2b23" stroke-width="2.4"/><text x="280" y="180" text-anchor="middle" font-size="13" font-weight="bold">reversible</text><text x="280" y="198" text-anchor="middle" font-size="13" font-weight="bold">engine</text><line x1="280" y1="78" x2="280" y2="124" stroke="#b3261e" stroke-width="4" marker-end="url(#nbR)"/><text x="298" y="108" font-size="15" font-style="italic" fill="#b3261e">Q<tspan baseline-shift="sub" font-size="10">h</tspan></text><line x1="280" y1="241" x2="280" y2="288" stroke="#1f4e8c" stroke-width="4" marker-end="url(#nbB)"/><text x="298" y="272" font-size="15" font-style="italic" fill="#1f4e8c">Q<tspan baseline-shift="sub" font-size="10">c</tspan></text><line x1="338" y1="183" x2="420" y2="183" stroke="#1e6b3c" stroke-width="4" marker-end="url(#nbG)"/><text x="432" y="189" font-size="16" font-style="italic" fill="#1e6b3c" font-weight="bold">W</text><rect x="452" y="104" width="222" height="90" rx="10" fill="#f2f6f3" stroke="#1e6b3c" stroke-width="1.8"/><text x="563" y="146" text-anchor="middle" font-size="22" fill="#1e6b3c" font-weight="bold" font-style="italic">Q<tspan baseline-shift="sub" font-size="13">h</tspan> / T<tspan baseline-shift="sub" font-size="13">h</tspan> = Q<tspan baseline-shift="sub" font-size="13">c</tspan> / T<tspan baseline-shift="sub" font-size="13">c</tspan></text><text x="563" y="176" text-anchor="middle" font-size="12" fill="#5c6b62">what goes in equals what comes out</text><text x="350" y="362" text-anchor="middle" font-size="12.5" fill="#5c6b62">The heats differ, and the temperatures differ &mdash; but the <tspan font-style="italic">ratio</tspan> does not.</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b>&nbsp; The heats differ and the temperatures differ, but <i>Q</i>/<i>T</i> is the same on both sides.</div>
+<p>Read that slowly, because it is the hinge of the whole note.&nbsp; The engine takes in one amount of heat and gives out a smaller one; those two numbers are not equal and never will be.&nbsp; But <b>divide each by the temperature it crossed at, and the two results are identical</b>.&nbsp; Something has gone in and come out again unchanged, and it is not the energy.</p>
+<h2>A quantity that comes back to where it started</h2>
+<p>Go round a complete cycle and add up every <i>Q</i>/<i>T</i>, counting heat in as positive and heat out as negative.&nbsp; For a reversible cycle the two cancel exactly, so the sum is zero:</p>
+<span class="disp">&#8750; d<i>Q</i><sub>rev</sub>/<i>T</i> = 0</span>
+<p>That is a strong statement about a quantity.&nbsp; <b>Anything whose total change round every closed loop is zero depends only on where you are, not on how you got there</b> &mdash; it is a <b>state function</b>, like pressure or volume or internal energy, and unlike heat and work, which depend entirely on the route.</p>
+<p>So <i>Q</i>/<i>T</i> is measuring some property the system <i>has</i>.&nbsp; Give it a name and a symbol:</p>
+<div class="punch"><span class="label">Entropy</span><span class="big">&#916;<i>S</i> = <i>Q</i><sub>rev</sub> / <i>T</i></span></div>
+<p>measured in <b>joules per kelvin</b>.&nbsp; It is not an energy and it is not conserved &mdash; and that lack of conservation is the entire point.</p>
+<h2>Why it only ever goes up</h2>
+<p>Take the simplest irreversible thing in the world: a hot body and a cold one in contact, with heat running from one to the other, exactly as in Note&nbsp;10.&nbsp; Each body is large enough that its own temperature barely moves, so each entropy change is just <i>Q</i>/<i>T</i>.</p>
+<div class="fig"><svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The entropy change of each reservoir when heat crosses between them"><defs><marker id="nbK" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1d2b23"/></marker><marker id="nbR" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#b3261e"/></marker><marker id="nbB" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#1f4e8c"/></marker><marker id="nbG" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#1e6b3c"/></marker></defs><rect x="60" y="60" width="200" height="110" rx="8" fill="#fbeceb" stroke="#b3261e" stroke-width="2"/><text x="160" y="108" text-anchor="middle" font-size="16">hot reservoir</text><text x="160" y="136" text-anchor="middle" font-size="16" font-style="italic" fill="#b3261e">T = 500 K</text><rect x="440" y="60" width="200" height="110" rx="8" fill="#eaf0f7" stroke="#1f4e8c" stroke-width="2"/><text x="540" y="108" text-anchor="middle" font-size="16">cold reservoir</text><text x="540" y="136" text-anchor="middle" font-size="16" font-style="italic" fill="#1f4e8c">T = 300 K</text><line x1="266" y1="115" x2="430" y2="115" stroke="#1d2b23" stroke-width="3.4" marker-end="url(#nbK)"/><text x="350" y="100" text-anchor="middle" font-size="15" font-style="italic">Q = 1000 J</text><text x="160" y="212" text-anchor="middle" font-size="16" fill="#b3261e" font-weight="bold">&#916;S = -2.00 J/K</text><text x="540" y="212" text-anchor="middle" font-size="16" fill="#1f4e8c" font-weight="bold">&#916;S = +3.33 J/K</text><text x="160" y="234" text-anchor="middle" font-size="12" fill="#5c6b62">&minus;1000 / 500</text><text x="540" y="234" text-anchor="middle" font-size="12" fill="#5c6b62">+1000 / 300</text><rect x="196" y="258" width="308" height="52" rx="10" fill="#f2f6f3" stroke="#1e6b3c" stroke-width="2"/><text x="350" y="291" text-anchor="middle" font-size="18" fill="#1e6b3c" font-weight="bold">total &#916;S = +1.33 J/K</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b>&nbsp; The hot side loses less than the cold side gains.</div>
+<p>The hot body loses <i>Q</i>/<i>T</i><sub>h</sub>; the cold body gains <i>Q</i>/<i>T</i><sub>c</sub>.&nbsp; And because <i>T</i><sub>c</sub> is the <i>smaller</i> temperature, <b>the gain is always bigger than the loss</b>.&nbsp; The same joule of energy is worth more entropy the colder the place you put it.</p>
+<div class="punch"><span class="label">The whole note, in one line</span><span class="big">&#916;<i>S</i><sub>universe</sub> &#8805; 0</span></div>
+<p>with equality only for a reversible process &mdash; which, as Note&nbsp;10 said, is an idealisation no real machine reaches.&nbsp; <b>Every actual thing that happens increases the total.</b></p>
+<h2>And now the assertion becomes a theorem</h2>
+<p>Note&nbsp;10 opened by stating flatly that heat never flows from cold to hot.&nbsp; It was true, and it was taken on trust.&nbsp; Run the ledger backwards and we no longer have to.</p>
+<div class="fig"><svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The entropy change of each reservoir when heat crosses between them"><defs><marker id="nbK" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><polygon points="0,0 12,4.5 0,9" fill="#1d2b23"/></marker><marker id="nbR" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#b3261e"/></marker><marker id="nbB" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#1f4e8c"/></marker><marker id="nbG" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="11" refX="13" refY="5.5" orient="auto"><polygon points="0,0 14,5.5 0,11" fill="#1e6b3c"/></marker></defs><rect x="60" y="60" width="200" height="110" rx="8" fill="#fbeceb" stroke="#b3261e" stroke-width="2"/><text x="160" y="108" text-anchor="middle" font-size="16">hot reservoir</text><text x="160" y="136" text-anchor="middle" font-size="16" font-style="italic" fill="#b3261e">T = 500 K</text><rect x="440" y="60" width="200" height="110" rx="8" fill="#eaf0f7" stroke="#1f4e8c" stroke-width="2"/><text x="540" y="108" text-anchor="middle" font-size="16">cold reservoir</text><text x="540" y="136" text-anchor="middle" font-size="16" font-style="italic" fill="#1f4e8c">T = 300 K</text><line x1="434" y1="115" x2="270" y2="115" stroke="#1d2b23" stroke-width="3.4" marker-end="url(#nbK)"/><text x="350" y="100" text-anchor="middle" font-size="15" font-style="italic">Q = 1000 J</text><text x="160" y="212" text-anchor="middle" font-size="16" fill="#b3261e" font-weight="bold">&#916;S = +2.00 J/K</text><text x="540" y="212" text-anchor="middle" font-size="16" fill="#1f4e8c" font-weight="bold">&#916;S = -3.33 J/K</text><text x="160" y="234" text-anchor="middle" font-size="12" fill="#5c6b62">+1000 / 500</text><text x="540" y="234" text-anchor="middle" font-size="12" fill="#5c6b62">&minus;1000 / 300</text><rect x="196" y="258" width="308" height="52" rx="10" fill="#fdf5f4" stroke="#b3261e" stroke-width="2"/><text x="350" y="291" text-anchor="middle" font-size="18" fill="#b3261e" font-weight="bold">total &#916;S = -1.33 J/K</text><text x="524" y="291" font-size="13" fill="#b3261e" font-weight="bold">&mdash; so it cannot happen</text></svg></div>
+<div class="fig-note"><b>Figure 3.</b>&nbsp; The same heat, the same reservoirs, the other direction &mdash; and a negative total.</div>
+<p>Nothing is wrong with the energy: the cold body loses exactly what the hot body gains, and the first law is satisfied to the joule.&nbsp; What fails is the entropy.&nbsp; The total comes out <b>negative</b>, and &#916;<i>S</i><sub>universe</sub> &#8805; 0 forbids it.</p>
+<div class="ahead"><span class="label">What has actually been achieved</span><p>The second law arrived in Note&nbsp;10 as an observation &mdash; something everyone knows, written down.&nbsp; It leaves this note as a <b>consequence of arithmetic</b>: given that <i>Q</i>/<i>T</i> is a state function, the direction of every heat flow in the universe follows.&nbsp; That is a considerable return on one rearranged line.</p></div>
+<h2>A worked example</h2>
+<p><b>1000&nbsp;J</b> of heat flows from a reservoir at <b>500&nbsp;K</b> into one at <b>300&nbsp;K</b>.</p><p><b>(a)</b> Find the entropy change of each reservoir, and the total.<br><b>(b)</b> Now suppose the same 1000&nbsp;J went the other way.&nbsp; What would the total be, and what does that tell you?</p><div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show the solution">Show the solution</button><div class="rbody" id="r1" hidden><p><b>(a)</b> Each reservoir is big enough that its own temperature does not move, so each change is just <i>Q</i>/<i>T</i>.&nbsp; The hot one <b>loses</b> the heat:</p><span class="disp">&#916;<i>S</i><sub>hot</sub> = &minus;1000/500 = <b>&minus;2.00&nbsp;J/K</b></span><span class="disp">&#916;<i>S</i><sub>cold</sub> = +1000/300 = <b>+3.33&nbsp;J/K</b></span><span class="disp">&#916;<i>S</i><sub>total</sub> = &minus;2.00 + 3.33 = <b>+1.33&nbsp;J/K</b></span><p>Positive, as it must be.&nbsp; Notice <i>why</i>: <b>the same amount of energy buys more entropy at a low temperature than at a high one</b>, because you are dividing by a smaller number.&nbsp; The cold reservoir gains more than the hot one loses, every time.</p><p><b>(b)</b> Reverse it and every sign flips:</p><span class="disp">&#916;<i>S</i><sub>total</sub> = +2.00 &minus; 3.33 = <b>&minus;1.33&nbsp;J/K</b></span><p>Energy is still perfectly conserved &mdash; the first law has no complaint at all.&nbsp; But the total entropy would <b>fall</b>, and that is forbidden.&nbsp; <b>So heat cannot flow from cold to hot, and now we have not merely said so: we have shown it.</b></p></div></div>
+<div class="callback"><span class="label">Back to the film</span><p><b>From the engine equation, by way of a ratio.</b>&nbsp; Entropy turned out to be a property of a <i>state</i>, not of a machine, so it applies to a falling cup as readily as to a turbine &mdash; nothing in <i>Q</i>/<i>T</i> mentions pistons.&nbsp; And it is the only quantity in this course that can tell the two films apart.&nbsp; In the forward version the cup&rsquo;s organised falling energy ends up as a little warmth spread through the floor, the air and the fragments &mdash; heat delivered at room temperature, so &#916;<i>S</i> &gt; 0.&nbsp; The backward version would need that warmth to gather itself up and reassemble the cup, and &#916;<i>S</i> &lt; 0.</p><p>Nothing in the first law objects to the second film.&nbsp; Nothing in Newton&rsquo;s laws objects either &mdash; run every molecular collision backwards and each one is still legal.&nbsp; <b>The second law is the only reason the backward film looks absurd</b>, and entropy is how it says so with a number.</p></div>
+<div class="pe lp"><span class="label">Performance expectations</span>
+<ol>
+<li><b>Get</b> <i>Q</i><sub>h</sub>/<i>T</i><sub>h</sub> = <i>Q</i><sub>c</sub>/<i>T</i><sub>c</sub> out of the efficiency chain from Note&nbsp;10.</li>
+<li><b>Say</b> what a state function is, and why <i>Q</i>/<i>T</i> turns out to be one.</li>
+<li><b>Calculate</b> &#916;<i>S</i> = <i>Q</i>/<i>T</i> for a process at a fixed temperature, with the right sign.</li>
+<li><b>Add</b> the entropy changes of two bodies to get the change for the universe.</li>
+<li><b>State</b> the second law as &#916;<i>S</i><sub>universe</sub> &#8805; 0, and say when the equality holds.</li>
+<li><b>Show</b> that heat flowing from cold to hot would lower the total entropy.</li>
+<li><b>Explain</b> why entropy, and not energy, is what distinguishes past from future.</li>
+</ol></div>
+<h2>Check yourself</h2>
+<div class="ticket" id="ticket">
+<div id="card-q1"><p class="qtext">1.&nbsp; <b>600&nbsp;J</b> flows from a reservoir at <b>400&nbsp;K</b> to one at <b>300&nbsp;K</b>.&nbsp; What is the total entropy change?</p>
+<div class="qnum"><input type="number" id="q1input" step="any" inputmode="decimal" aria-label="answer for question 1"><span class="unit">J/K</span></div>
+<div class="qfb"></div></div>
+<div id="card-q2"><p class="qtext">2.&nbsp; Why can heat not flow from a cold body to a hot one on its own?</p>
+<label><input type="radio" name="q2" value="a"> Because it would violate conservation of energy.</label>
+<label><input type="radio" name="q2" value="b"> Because cold bodies have no heat to give.</label>
+<label><input type="radio" name="q2" value="c"> Because the total entropy change would be negative, and that is forbidden.</label>
+<label><input type="radio" name="q2" value="d"> Because heat is a fluid and fluids only run downhill.</label>
+<div class="qfb"></div></div>
+<div id="card-q3"><p class="qtext">3.&nbsp; What are the units of entropy?</p>
+<label><input type="radio" name="q3" value="a"> Joules, the same as energy.</label>
+<label><input type="radio" name="q3" value="b"> Joules per kelvin.</label>
+<label><input type="radio" name="q3" value="c"> Joules per kilogram.</label>
+<label><input type="radio" name="q3" value="d"> It has no units &mdash; it is a ratio.</label>
+<div class="qfb"></div></div>
+<div id="card-q4"><p class="qtext">4.&nbsp; <b>0.500&nbsp;kg</b> of ice melts at <b>273&nbsp;K</b>.&nbsp; What is its entropy change?&nbsp; (<i>L</i><sub>f</sub> = 334&nbsp;kJ/kg.)</p>
+<div class="qnum"><input type="number" id="q4input" step="any" inputmode="decimal" aria-label="answer for question 4"><span class="unit">J/K</span></div>
+<div class="qfb"></div></div>
+<div style="margin-top:.6rem"><button class="btn primary" id="ticketCheck">Check</button><button class="btn" id="ticketReset">Clear</button></div><div class="score" id="ticketScore" role="status"></div></div>
+<h2>Where the module has got to</h2>
+<p>Eleven notes ago, temperature was whatever a thermometer reads.&nbsp; Since then it has become the average translational kinetic energy of a molecule; heat has become energy in transit rather than a substance; the gas laws have been derived from Newton rather than measured; and the direction of time itself has turned out to be a statement about a ratio of heat to temperature.</p><p>What stays is the bookkeeping, and it is worth carrying out of the module intact: <b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b> says how much, and <b>&#916;<i>S</i><sub>universe</sub> &#8805; 0</b> says which way.</p>
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+Recording to come.&nbsp; Print the guided notes (link just below) and fill them in as it goes.
+</div>
+<h2>Your notes</h2>
+<div class="downloads">
+<a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/M6_N11_Entropy_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Print and fill in</span><span class="name">Guided notes (PDF)</span><span class="hint">the version we write on together</span></a>
+<div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes</span></div>
+</div>
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<script>
+/* Check-yourself ticket, M6 Note 11.  Four items; independent feedback; no score is stored. */
+(function(){
+  var KEY={"q2": "c", "q3": "b"}, NUM={"q1": [0.5, 0.06], "q4": [611, 20]}, WHY={"q1": "&minus;600/400 + 600/300 = &minus;1.50 + 2.00 = <b>+0.50 J/K</b>.&nbsp; Positive, because the same energy is worth more entropy at the lower temperature.", "q2": "Energy is conserved either way &mdash; the first law permits it.&nbsp; What rules it out is that the hot body would gain <i>Q</i>/<i>T</i><sub>h</sub> while the cold one lost the larger <i>Q</i>/<i>T</i><sub>c</sub>, so the total would <b>fall</b>.&nbsp; &#916;<i>S</i><sub>universe</sub> &#8805; 0 is the whole reason.", "q3": "&#916;<i>S</i> = <i>Q</i>/<i>T</i>, so energy divided by temperature: <b>J/K</b>.&nbsp; It is not an energy, and it is not conserved &mdash; which is exactly what makes it useful.", "q4": "The melting happens at one fixed temperature, so &#916;<i>S</i> = <i>Q</i>/<i>T</i> with <i>Q</i> = <i>mL</i><sub>f</sub> = (0.500)(334&thinsp;000) = 167&thinsp;000&nbsp;J.&nbsp; &#916;<i>S</i> = 167&thinsp;000/273 = <b>+611 J/K</b>.&nbsp; Positive, and it is the clearest case of the idea: the water molecules end up with far more ways to be arranged than they had in the crystal."};
+  function fb(c,ok,m){var d=c.querySelector('.qfb');d.className='qfb '+(ok?'good':'bad');d.innerHTML=(ok?'\u2713 ':'\u2717 ')+m;}
+  function num(id){var e=document.getElementById(id);return e&&e.value.trim()!==''?parseFloat(e.value):null;}
+  var btn=document.getElementById('ticketCheck'); if(!btn) return;
+  var total=Object.keys(WHY).length;
+  btn.addEventListener('click',function(){
+    var n=0;
+    Object.keys(NUM).forEach(function(q){
+      var v=num(q+'input'), ok=v!==null&&isFinite(v)&&Math.abs(v-NUM[q][0])<=NUM[q][1];
+      fb(document.getElementById('card-'+q),ok,WHY[q]); if(ok)n++;});
+    Object.keys(KEY).forEach(function(q){
+      var s=document.querySelector('input[name="'+q+'"]:checked');
+      var ok=!!s&&s.value===KEY[q]; fb(document.getElementById('card-'+q),ok,WHY[q]); if(ok)n++;});
+    document.getElementById('ticketScore').textContent=n+' of '+total+'.';
+  });
+  document.getElementById('ticketReset').addEventListener('click',function(){
+    Object.keys(NUM).forEach(function(q){var e=document.getElementById(q+'input'); if(e)e.value='';});
+    Object.keys(KEY).forEach(function(q){Array.prototype.forEach.call(
+      document.querySelectorAll('input[name="'+q+'"]'),function(r){r.checked=false;});});
+    Array.prototype.forEach.call(document.querySelectorAll('.qfb'),function(d){d.className='qfb';d.innerHTML='';});
+    document.getElementById('ticketScore').textContent='';
+  });
+})();
+</script>
+
+<footer>Copyright &copy; 2026 by Dr. Byungmoon Cho &middot; FLCC Physics &middot; PHY 152</footer>
+</div>
+
+<!-- ==========================================================================
+FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+Module 6 Note 11, "Entropy"   (the last note of the module)
+
+F1.  From the Note 10 efficiency chain, 1 - Q_c/Q_h = 1 - T_c/T_h, so
+     Q_c/Q_h = T_c/T_h, so Q_h/T_h = Q_c/T_c.  The HEATS differ and the
+     TEMPERATURES differ, but the RATIO Q/T does not.
+F2.  Round a reversible cycle the Q/T taken in cancels the Q/T given out:
+     the closed-loop integral of dQ_rev / T is ZERO.
+F3.  A quantity whose change round every closed loop is zero is a STATE
+     FUNCTION - it depends on the state, not the route.  Heat and work are not
+     state functions; Q/T is.
+F4.  ENTROPY: delta_S = Q_rev / T, measured in JOULES PER KELVIN.  It is not an
+     energy and it is NOT conserved.
+F5.  Heat Q crossing from T_h to T_c: the hot body changes by -Q/T_h, the cold
+     body by +Q/T_c.  Because T_c < T_h the GAIN EXCEEDS THE LOSS.
+     The same energy is worth MORE entropy at a LOWER temperature.
+F6.  SECOND LAW, quantitative form: delta_S_universe >= 0, with equality only
+     for a reversible process.  Every real process increases the total.
+F7.  Therefore heat CANNOT flow from cold to hot by itself: that direction
+     gives a negative total, even though energy is conserved either way.  The
+     Note 10 assertion is now a THEOREM.
+F8.  Worked: 1000 J from 500 K to 300 K gives -2.00 + 3.33 = +1.33 J/K.  The
+     reverse would give -1.33 J/K, and is forbidden.
+F9.  A phase change happens at one fixed temperature, so delta_S = mL / T.
+     0.500 kg of ice melting at 273 K: +611 J/K.
+F10. Entropy is the only quantity in this course that distinguishes past from
+     future.  Energy conservation and Newton's laws are both time-symmetric.
+========================================================================== -->
+</body>
+</html>

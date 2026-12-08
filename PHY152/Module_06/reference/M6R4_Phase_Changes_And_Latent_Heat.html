@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6R4 &mdash; Phase Changes and Latent Heat</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 6.  Tier B reference page, M6R4 of ten.
+     SOURCE: d-Phase Changes.pptx, 7 slides.
+
+     ⚠⚠ ERRATUM CORRECTED ON THE PAGE (triage §5 finding 5).  s3's latent-heat
+     table labels its last TWO columns L_f.  They sit under a BOILING POINT and
+     they are L_v - Helium 20.9, Hydrogen 452, Nitrogen 201 are plainly
+     vaporization values.  Fixed here and flagged.  The slide also carries a
+     DUPLICATED HEADER ROW from a pasted raster behind the live table.
+     ⚠ Ammonia's L_f (kJ/kg) cell is BLANK in his table; the page says so and
+     gives the value its own kcal column implies, nothing more.
+     ⚠ L_f for water is 334 kJ/kg here and 335 in the Entropy deck
+     (triage finding 12).  The set uses 335 on M6R10 and 334 here, each as its
+     own source gives it; the difference never matters at this precision and
+     both pages say so.
+     ⚠ s4 carries a stray "Final Answer." box across the sentence beneath it
+     (finding 11) - reorganised away.
+
+     ★ F7 IS SHARED WITH M6R5 (d s2 = e s2 verbatim), drawn once in
+     figs_m6r45.py.  Its segment widths are TO SCALE for 1 kg of water, which
+     makes the point his own sketch cannot: boiling is 7.3x the melting step.
+     All three worked examples are recomputed and asserted.
+     ==================================================================
+     */
+
+  
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 6 &middot; Thermodynamics</span>
+    <span>Chapter 1 (University Physics Vol.&nbsp;2) &middot; Deck: d-Phase Changes</span>
+  </div>
+
+<h1>Phase Changes and Latent Heat</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>At a phase change the heat keeps going in and the temperature stops moving, because the energy is breaking bonds rather than speeding molecules up. Drawn to scale, boiling water turns out to cost seven times what melting the ice did.</div>
+
+<div class="tip"><span class="label">&#9888; Read this before anything else on the page</span><p>this page is written in <b>the convention PHY&nbsp;152 uses throughout</b>:</p><div class="mathblock"><div class="mathline"><b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b>&#160;&#160;&#160;&#160;<span style="font-size:.86em"><i>W</i> = work done <u>on</u> the system&#160;&#8901;&#160;<i>Q</i> = heat added <u>to</u> it&#160;&#8901;&#160;<b>both positive when energy comes in</b></span></div></div><p>This is the <b>chemistry and physical-chemistry convention</b>, and it is the one your course notes use. <b>The original slides this page is built from use the opposite one</b> &mdash; <i>&#916;E</i><sub>int</sub> = <i>Q</i> &minus; <i>W</i>, with <i>W</i> meaning the work done <u>by</u> the gas. <b>Every sign on this page has been flipped into ours.</b> If you open the original deck, expect <i>W</i> to carry the opposite sign; the translation is <i>W</i><sub>theirs</sub> = &minus;<i>W</i><sub>ours</sub>.</p><p><b>Why engineers and most physics textbooks flip it.</b> Those books are on their way to <b>heat engines</b>, where the quantity you are paying for is the work the gas <i>delivers</i>. Making that the positive one lets efficiency come out as <i>e</i> = <i>W</i>/<i>Q</i><sub>H</sub> &mdash; a ratio of two positive numbers with no minus sign to carry through every problem. We are studying the gas rather than the engine, so we count what goes <i>into</i> it, and the law reads as a plain sum. <b>Neither is more correct. It is bookkeeping.</b></p></div>
+
+<h2>1.&nbsp; Heat that does not change the temperature</h2>
+
+<p>Warm a block of ice steadily and the temperature climbs &mdash; until it reaches 0&nbsp;&deg;C,
+   where it <b>stops</b>, even though you are still adding heat at the same rate. It stays stopped
+   until every last piece has melted, and only then starts climbing again.</p>
+
+<figure><svg viewBox="0 0 470 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Temperature against heat added for water, drawn to scale: warming as ice, a flat melting step, warming as water, a much longer flat boiling step, then warming as steam.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <line x1="80" y1="200" x2="418" y2="200" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <line x1="80" y1="200" x2="80" y2="30" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <text x="242" y="234" text-anchor="middle" font-size="12.5">heat added <tspan font-style="italic">Q</tspan> (J)</text>
+  <text x="52" y="122" text-anchor="middle" font-size="12.5" font-style="italic" transform="rotate(-90 52 122)">T</text>
+  <line x1="80" y1="171.6" x2="404" y2="171.6" stroke="#d7e2da" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="72" y="175.6" text-anchor="end" font-size="12" font-style="italic">T<tspan font-size="9" dy="3">f</tspan></text>
+  <line x1="80" y1="77.1" x2="404" y2="77.1" stroke="#d7e2da" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="72" y="81.1" text-anchor="end" font-size="12" font-style="italic">T<tspan font-size="9" dy="3">v</tspan></text>
+  <line x1="80.0" y1="190.5" x2="84.1" y2="171.6" stroke="#5b8dd6" stroke-width="2.8"/>
+  <line x1="84.1" y1="171.6" x2="117.3" y2="171.6" stroke="#1e6b3c" stroke-width="2.8"/>
+  <line x1="230" y1="128.14545454545453" x2="103.7" y2="167.6" stroke="#1e6b3c" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="236" y="128.14545454545453" font-size="11.5" fill="#1e6b3c" font-weight="bold">melting</text>
+  <text x="236" y="142.14545454545453" font-size="10.5" fill="#5c6b62">&#916;<tspan font-style="italic">T</tspan> = 0</text>
+  <line x1="117.3" y1="171.6" x2="158.8" y2="77.1" stroke="#2457b8" stroke-width="2.8"/>
+  <line x1="158.8" y1="77.1" x2="400.0" y2="77.1" stroke="#1e6b3c" stroke-width="2.8"/>
+  <text x="279.4" y="94.1" text-anchor="middle" font-size="11.5" fill="#1e6b3c" font-weight="bold">boiling</text>
+  <text x="279.4" y="108.1" text-anchor="middle" font-size="10.5" fill="#5c6b62">&#916;<tspan font-style="italic">T</tspan> = 0</text>
+  <line x1="400.0" y1="77.1" x2="404.0" y2="58.2" stroke="#d9534f" stroke-width="2.8"/>
+  <text x="235" y="252" text-anchor="middle" font-size="11.5" fill="#5c6b62">widths are to scale for 1 kg of water &#8212; boiling is 7.3&times; the melting step</text>
+</svg><figcaption>The flat regions are phase changes. They take heat and give no
+   temperature.</figcaption></figure>
+
+<div class="tip"><span class="label">Where that energy goes</span>During a phase change the added
+   energy is <b>breaking the bonds that hold the phase together</b>, not speeding the molecules up.
+   Temperature measures the speeding-up, so it does not move. The energy is not lost &mdash; run
+   the process backwards and you get every joule of it back, which is exactly what &sect;3 is
+   about.</div>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>Q</i><sub>melt</sub> = <i>mL</i><sub>f</sub>&#160;&#160;&#160;&#160;&#160;&#160;&#916;<i>Q</i><sub>boil</sub> = <i>mL</i><sub>v</sub></div>
+</div>
+
+<p><i>L</i><sub>f</sub> is the <b>heat of fusion</b> and <i>L</i><sub>v</sub> the <b>heat of
+   vaporization</b>. Note there is no &#916;<i>T</i> in either &mdash; and no <i>c</i>. These are
+   the only heat equations in the module that do not care about a temperature change, because there
+   isn't one.</p>
+
+<table class="grid">
+  <tr><th>Segment, for 1 kg of water</th><th>Joules</th><th>Share of the whole</th></tr>
+  <tr><td>warming as ice, &minus;20 &rarr; 0 &deg;C</td><td>41,800</td><td>1.3&nbsp;%</td></tr>
+  <tr><td>melting</td><td>334,000</td><td>10.2&nbsp;%</td></tr>
+  <tr><td>warming as water, 0 &rarr; 100 &deg;C</td><td>418,600</td><td>12.8&nbsp;%</td></tr>
+  <tr><td>boiling</td><td>2,430,000</td><td>74.4&nbsp;%</td></tr>
+  <tr><td>warming as steam, 100 &rarr; 120 &deg;C</td><td>40,400</td><td>1.2&nbsp;%</td></tr>
+  <tr><td><b>total, ice at &minus;20 &deg;C to steam at 120 &deg;C</b></td>
+      <td><b>3,264,800</b></td><td><b>100&nbsp;%</b></td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9733; Look at the widths in that figure</span>They are to
+   scale for one kilogram of water. <b>Boiling takes 7.3 times as much energy as
+   melting</b> &mdash; 2430 kJ/kg against 334 kJ/kg &mdash; and more than the entire journey
+   from ice at &minus;20&nbsp;&deg;C to water at 100&nbsp;&deg;C put together. That is why a pot
+   takes a few minutes to reach the boil and a long time to boil dry, and why steam burns are so
+   much worse than hot-water burns.</div>
+
+<h2>2.&nbsp; The table</h2>
+
+<table class="grid">
+  <tr><th>Substance</th><th>Melting point, &deg;C</th><th><i>L</i><sub>f</sub>, kJ/kg</th>
+      <th>Boiling point, &deg;C</th><th><i>L</i><sub>v</sub>, kJ/kg</th></tr>
+  <tr><td>Helium</td><td>-269.7</td><td>5.23</td><td>-268.9</td><td>20.9</td></tr>
+  <tr><td>Hydrogen</td><td>-259.3</td><td>58.6</td><td>-252.9</td><td>452</td></tr>
+  <tr><td>Nitrogen</td><td>-210</td><td>25.5</td><td>-195.8</td><td>201</td></tr>
+  <tr><td>Oxygen</td><td>-218.8</td><td>13.8</td><td>-183</td><td>213</td></tr>
+  <tr><td>Ethanol</td><td>-114</td><td>104</td><td>78.3</td><td>854</td></tr>
+  <tr><td>Ammonia</td><td>-75</td><td><i>blank in the original</i></td><td>-33.4</td><td>1370</td></tr>
+  <tr><td>Mercury</td><td>-38.9</td><td>11.8</td><td>357</td><td>272</td></tr>
+  <tr><td>Water</td><td>0</td><td>334</td><td>100</td><td>2430</td></tr>
+  <tr><td>Sulfur</td><td>119</td><td>38.1</td><td>444.6</td><td>326</td></tr>
+  <tr><td>Lead</td><td>327</td><td>24.5</td><td>1750</td><td>871</td></tr>
+  <tr><td>Aluminum</td><td>660</td><td>380</td><td>2450</td><td>11400</td></tr>
+  <tr><td>Silver</td><td>961</td><td>88.3</td><td>2193</td><td>2336</td></tr>
+  <tr><td>Gold</td><td>1063</td><td>64.5</td><td>2660</td><td>1578</td></tr>
+  <tr><td>Copper</td><td>1083</td><td>134</td><td>2595</td><td>5069</td></tr>
+  <tr><td>Uranium</td><td>1133</td><td>84</td><td>3900</td><td>1900</td></tr>
+  <tr><td>Tungsten</td><td>3410</td><td>184</td><td>5900</td><td>4810</td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9888; A correction to the original table</span>
+   <p>The slide's table labels <b>both</b> pairs of latent-heat columns
+   <i>L</i><sub>f</sub>. The second pair sits under a <b>boiling point</b> and is
+   <b><i>L</i><sub>v</sub></b> &mdash; helium at 20.9, hydrogen at 452 and nitrogen at 201 are
+   vaporization values, not fusion values. The headings above are corrected.</p>
+   <p>Ammonia's <i>L</i><sub>f</sub> in kJ/kg is <b>blank</b> in the original. Its own kcal column
+   reads 108, which converts to about 452&nbsp;kJ/kg; that is what the table implies, and the
+   page does not supply a value from anywhere else.</p></div>
+
+<p class="why">The slide footnotes two things worth keeping: the values are quoted at the
+   <b>normal</b> melting and boiling points, at one atmosphere; and water's
+   <i>L</i><sub>v</sub> is given at 37&nbsp;&deg;C (body temperature), which is why it reads
+   2430&nbsp;kJ/kg rather than the ~2260 you may see quoted at 100&nbsp;&deg;C. <b>Watch the
+   units</b> &mdash; these are kJ/kg, and every other heat equation in this module is in joules.</p>
+
+<h2>3.&nbsp; Freezing gives the heat back</h2>
+
+<p>You can protect plants from a frost by standing bottles of water among them. How much heat is
+   released as <b>6.0&nbsp;L of water freezes</b>?</p>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>Q</i> = <i>mL</i><sub>f</sub> = (6.0 kg)(334 &times; 10<sup>3</sup> J/kg) = <b>2,004,000 J</b> &asymp; 2.0 &times; 10<sup>6</sup> J</div>
+</div>
+
+<div class="tip"><span class="label">Two megajoules, from water doing nothing</span>The heat is
+   <b>released</b> as the molecules slow and lock into the lattice &mdash; the same
+   <i>L</i><sub>f</sub>, with the sign the other way. And as long as liquid and ice coexist the
+   bottle sits at 0&nbsp;&deg;C, so it holds the air around it near freezing rather than letting it
+   plunge. <b>More would be released still as the ice then cools below zero</b>, which is a
+   <i>c</i>&#916;<i>T</i> term and not part of this calculation.</div>
+
+<h2>4.&nbsp; Crossing a phase change in one calculation</h2>
+
+<p>When a problem takes a substance through a phase change, the total is a <b>sum of pieces</b>,
+   one per segment of the curve in &sect;1:</p>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>Q</i><sub>tot</sub> = <i>mc</i><sub>solid</sub>&#916;<i>T</i><sub>1</sub> + <i>mL</i><sub>f</sub> + <i>mc</i><sub>liquid</sub>&#916;<i>T</i><sub>2</sub> + <i>mL</i><sub>v</sub> + <i>mc</i><sub>gas</sub>&#916;<i>T</i><sub>3</sub></div>
+</div>
+
+<p><b>Example.</b> A 20.0&nbsp;kg block of ice is taken from a freezer at
+   &minus;10.0&nbsp;&deg;C and allowed to melt and reach room temperature, 20.0&nbsp;&deg;C.</p>
+
+<table class="grid">
+  <tr><th>Segment</th><th>Term</th><th>Joules</th></tr>
+  <tr><td>warming the ice, &minus;10 &rarr; 0&nbsp;&deg;C</td>
+      <td><i>mc</i><sub>ice</sub>&#916;<i>T</i></td><td>418,000</td></tr>
+  <tr><td>melting it, all at 0&nbsp;&deg;C</td><td><i>mL</i><sub>f</sub></td><td>6,680,000</td></tr>
+  <tr><td>warming the water, 0 &rarr; 20&nbsp;&deg;C</td>
+      <td><i>mc</i><sub>water</sub>&#916;<i>T</i></td><td>1,674,400</td></tr>
+  <tr><td><b>total</b></td><td>&nbsp;</td><td><b>8,772,400 J = 8.77 MJ</b></td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9733; Which term is the big one</span>Melting is
+   <b>76&nbsp;%</b> of the whole answer. The two warming steps together are a small correction
+   to it. <b>If you forget the latent-heat term you do not get a slightly wrong answer &mdash; you
+   get an answer that is wrong by a factor of several.</b></div>
+
+<h2>5.&nbsp; Four rules the slide gives, and they are good ones</h2>
+
+<table class="defs">
+  <tr><td class="term">1</td><td>With a mixture, <b>keep the masses separate</b>. And watch the
+      units: grams in one place and kilograms in another is the commonest slip.</td><td>&mdash;</td></tr>
+  <tr><td class="term">2</td><td>Get the <b>sign</b> right. &#916;<i>T</i> = <i>T</i><sub>f</sub>
+      &minus; <i>T</i><sub>i</sub>, and some objects warm while others cool. <b>Do not fix the
+      same sign twice.</b></td><td>&mdash;</td></tr>
+  <tr><td class="term">3</td><td>At a phase change, use the <b>right &ldquo;heat of&rdquo;</b>
+      &mdash; fusion or vaporization.</td><td>&mdash;</td></tr>
+  <tr><td class="term">4</td><td>Once you are in a new phase, <b>change the specific
+      heat</b>. Ice is 2090 and water is 4186; they are not interchangeable.</td><td>&mdash;</td></tr>
+</table>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term"><i>Q</i> = <i>mL</i></td><td>No &#916;<i>T</i>, no <i>c</i>. Temperature
+      does not move.</td><td>J</td></tr>
+  <tr><td class="term">water</td><td><i>L</i><sub>f</sub> = 334 kJ/kg&#8201;&#8901;&#8201;<i>L</i><sub>v</sub>
+      = 2430 kJ/kg &mdash; 7.3&times; larger.</td><td>kJ/kg</td></tr>
+  <tr><td class="term">freezing</td><td>Releases <i>L</i><sub>f</sub>. Same number, other
+      sign.</td><td>J</td></tr>
+  <tr><td class="term">crossing a change</td><td>Sum the segments. Change <i>c</i> at every
+      boundary.</td><td>J</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>d-Phase Changes</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>

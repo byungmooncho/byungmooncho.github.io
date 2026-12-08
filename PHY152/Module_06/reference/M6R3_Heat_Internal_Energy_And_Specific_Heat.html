@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6R3 &mdash; Heat, Internal Energy and Specific Heat</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 6.  Tier B reference page, M6R3 of ten.
+     SOURCE: c-Heat Transfer for a Single Object.pptx, 9 slides.
+
+     ⚠⚠⚠ ERRATUM CORRECTED ON THE PAGE - STUDENT-VISIBLE ARITHMETIC
+     (triage §5 finding 1, confirmed at 150 dpi and recomputed here).
+     s7 states 472 mL of water, writes m = 472 g = 0.472 kg, c = 4186,
+     dT = 32.0 C, and then prints dQ = 99,392.384 J = 23.7 Calories.
+     But 0.472 x 4186 x 32.0 = 63,225.344 J = 15.10 Calories.
+     99,392.384 is EXACTLY 0.742 x 4186 x 32.0 - a 472 -> 742 digit
+     transposition.  Both numbers are computed in figs_m6r3.py and asserted.
+     The page carries the correct value and says what happened.
+
+     ★ s6's Excel chart prints its own fitted slope, 0.000238891543239369
+     degC/J.  1/slope = 4186.0 = c*m, so the chart is EXACTLY 1.0000 kg of
+     water - which the slide never says, and which is the answer to its own
+     warning that "the mass affects how much heat is absorbed".  F6 is drawn
+     from that, not traced.
+
+     F5 is OUR drawing of the paddle-wheel apparatus, not a trace of his raster.
+     NOT REPRODUCED: his pasted raster of the symbol/variable/units table (s4),
+     which is doubled behind the live one, and the Excel chart image (s6).
+     ⚠ s4 notes "this should include a Delta with the Q, but many textbooks
+     drop it" - kept, it is a good point.
+     ==================================================================
+     */
+
+  
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 6 &middot; Thermodynamics</span>
+    <span>Chapter 1 (University Physics Vol.&nbsp;2) &middot; Deck: c-Heat Transfer for a Single Object</span>
+  </div>
+
+<h1>Heat, Internal Energy and Specific Heat</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>Heat is not something a body <i>has</i> &mdash; it is energy on the move between two bodies at different temperatures. How much of it a kilogram of something takes to warm by a degree is the specific heat, and water's is the largest on the list by a long way.</div>
+
+<div class="tip"><span class="label">&#9888; Read this before anything else on the page</span><p>this page is written in <b>the convention PHY&nbsp;152 uses throughout</b>:</p><div class="mathblock"><div class="mathline"><b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b>&#160;&#160;&#160;&#160;<span style="font-size:.86em"><i>W</i> = work done <u>on</u> the system&#160;&#8901;&#160;<i>Q</i> = heat added <u>to</u> it&#160;&#8901;&#160;<b>both positive when energy comes in</b></span></div></div><p>This is the <b>chemistry and physical-chemistry convention</b>, and it is the one your course notes use. <b>The original slides this page is built from use the opposite one</b> &mdash; <i>&#916;E</i><sub>int</sub> = <i>Q</i> &minus; <i>W</i>, with <i>W</i> meaning the work done <u>by</u> the gas. <b>Every sign on this page has been flipped into ours.</b> If you open the original deck, expect <i>W</i> to carry the opposite sign; the translation is <i>W</i><sub>theirs</sub> = &minus;<i>W</i><sub>ours</sub>.</p><p><b>Why engineers and most physics textbooks flip it.</b> Those books are on their way to <b>heat engines</b>, where the quantity you are paying for is the work the gas <i>delivers</i>. Making that the positive one lets efficiency come out as <i>e</i> = <i>W</i>/<i>Q</i><sub>H</sub> &mdash; a ratio of two positive numbers with no minus sign to carry through every problem. We are studying the gas rather than the engine, so we count what goes <i>into</i> it, and the law reads as a plain sum. <b>Neither is more correct. It is bookkeeping.</b></p></div>
+
+<h2>1.&nbsp; Two words that are not synonyms</h2>
+
+<table class="defs">
+  <tr><td class="term">internal energy</td><td>The total mechanical energy &mdash; kinetic and
+      elastic potential &mdash; of the particles <b>inside</b> a system. Also called thermal
+      energy. A system <b>has</b> it.</td><td>J</td></tr>
+  <tr><td class="term">heat</td><td>Energy <b>exchanged between</b> two objects because they are at
+      different temperatures. A system does not have it; heat is something that
+      <b>happens</b>.</td><td>J</td></tr>
+</table>
+
+<div class="tip"><span class="label">Why the distinction is worth the trouble</span>&ldquo;This
+   water contains a lot of heat&rdquo; is a sentence that cannot be made true. The water contains
+   internal energy. <b>Heat is the transfer</b>, and it exists only while there is a temperature
+   difference driving it. The same distinction is why the first law writes &#916; on <i>U</i> but
+   not on <i>Q</i>.</div>
+
+<h2>2.&nbsp; Joule, and why the calorie is a historical accident</h2>
+
+<figure><svg viewBox="0 0 470 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A paddle-wheel apparatus: a falling weight turns paddles in an insulated vessel of water, and a thermometer records the temperature rise.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <rect x="150" y="118" width="150" height="96" fill="#dceaf6" stroke="#1d2b23" stroke-width="1.6"/>
+  <rect x="143" y="113" width="164" height="108" fill="none" stroke="#5c6b62" stroke-width="5" opacity="0.45"/>
+  <text x="225.0" y="240" text-anchor="middle" font-size="11.5" fill="#5c6b62">insulated, known volume of water</text>
+  <line x1="225.0" y1="74" x2="225.0" y2="172" stroke="#1d2b23" stroke-width="2"/>
+  <line x1="191.0" y1="152" x2="259.0" y2="152" stroke="#1d2b23" stroke-width="2.4"/>
+  <line x1="191.0" y1="168" x2="259.0" y2="168" stroke="#1d2b23" stroke-width="2.4"/>
+  <text x="225.0" y="196" text-anchor="middle" font-size="11.5" fill="#5c6b62">paddles</text>
+  <circle cx="88" cy="74" r="7" fill="none" stroke="#1d2b23" stroke-width="1.6"/>
+  <line x1="225.0" y1="74" x2="88" y2="74" stroke="#1d2b23" stroke-width="1.4"/>
+  <line x1="88" y1="81" x2="88" y2="154" stroke="#1d2b23" stroke-width="1.2"/>
+  <rect x="74" y="154" width="28" height="20" fill="#9aa5ad" stroke="#1d2b23" stroke-width="1.2"/>
+  <text x="88" y="168" text-anchor="middle" font-size="11" font-style="italic">m</text>
+  <line x1="46" y1="81" x2="46" y2="154" stroke="#2457b8" stroke-width="1.3" marker-start="url(#a9)" marker-end="url(#a9)"/>
+  <text x="38" y="122" text-anchor="end" font-size="11.5" fill="#2457b8">h</text>
+  <rect x="316" y="112" width="9" height="74" rx="4" fill="#fff" stroke="#1d2b23" stroke-width="1.3"/>
+  <circle cx="320.5" cy="190" r="7" fill="#c0392b" stroke="#1d2b23" stroke-width="1.2"/>
+  <text x="334" y="148" font-size="11.5" fill="#5c6b62">thermometer</text>
+  <text x="235" y="42" text-anchor="middle" font-size="12.5" font-weight="bold">the weight falls, the paddles turn, the water warms</text>
+  <text x="235" y="62" text-anchor="middle" font-size="12" fill="#1e6b3c"><tspan font-style="italic">mgh</tspan> of work in &#8594; a measured rise in temperature out</text>
+</svg><figcaption>Work goes in by a measured amount; temperature comes out by a measured
+   amount. The experiment that made &ldquo;heat is energy&rdquo; a measurement rather than an
+   opinion.</figcaption></figure>
+
+<p>The calorie was defined before anyone knew heat was energy &mdash; it is simply <b>the heat
+   needed to raise one gram of water by one degree Celsius</b>. Joule's experiment is what put a
+   conversion factor on it:</p>
+
+<div class="mathblock">
+  <div class="mathline">1 calorie = 4.186 J&#160;&#160;&#8901;&#160;&#160;1 kcal = 1 Calorie = 4186 J</div>
+</div>
+
+<div class="tip"><span class="label">&#9888; calorie, Calorie, kcal</span>The capital letter is
+   doing a thousand-fold job. <b>The &ldquo;calories&rdquo; on food packaging are
+   Calories</b> &mdash; kilocalories &mdash; so a 200-Calorie snack is 200,000 of the small ones,
+   or about 837,000 J. Getting this wrong is a factor of a thousand, not a rounding error.</div>
+
+<h2>3.&nbsp; Specific heat</h2>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>Q</i> = <i>mc</i>&#916;<i>T</i>&#160;&#160;&#160;&#160;<span style="font-size:.84em"><i>c</i> = specific heat, J/(kg&#8901;C&deg;)</span></div>
+</div>
+
+<p>The slide separates two quantities that are easy to run together:</p>
+
+<table class="grid">
+  <tr><th>Quantity</th><th>Definition</th><th>Depends on</th></tr>
+  <tr><td><b>heat capacity</b> <i>C</i></td><td><i>C</i> = <i>Q</i>/&#916;<i>T</i></td>
+      <td>the <b>object</b> &mdash; a big pot has more than a small one</td></tr>
+  <tr><td><b>specific heat</b> <i>c</i></td><td><i>c</i> = <i>C</i>/<i>m</i> = <i>Q</i>/(<i>m</i>&#916;<i>T</i>)</td>
+      <td>the <b>substance</b> only &mdash; which is why it can be tabulated</td></tr>
+</table>
+
+<table class="grid">
+  <tr><th>Substance</th><th>Specific heat, J/(kg&#8901;C&deg;)</th></tr>
+  <tr><td>Water</td><td>4186</td></tr>
+  <tr><td>Ice</td><td>2090</td></tr>
+  <tr><td>Steam (const. volume)</td><td>1520</td></tr>
+  <tr><td>Steam (const. pressure)</td><td>2020</td></tr>
+  <tr><td>Aluminum</td><td>900</td></tr>
+  <tr><td>Asbestos</td><td>800</td></tr>
+  <tr><td>Copper</td><td>387</td></tr>
+  <tr><td>Gold</td><td>129</td></tr>
+  <tr><td>Wood</td><td>1700</td></tr>
+  <tr><td>Human body</td><td>3500</td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9733; Water is the outlier, and it runs the planet</span>
+   At 4186, water takes <b>more than four times</b> as much energy per kilogram per degree as
+   aluminium and <b>thirty-two times</b> as much as gold. That single number is why coastal
+   climates are mild, why your car has a water-cooled engine, and why a potato burns your mouth
+   long after the plate has cooled. <b>Note also that ice is 2090, half of liquid water</b> &mdash;
+   the same substance, and the specific heat changes with the phase.</div>
+
+<h2>4.&nbsp; Reading a heating graph</h2>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Temperature against heat added for one kilogram of water: a straight line whose slope is one over c times m.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <line x1="92" y1="196" x2="416" y2="196" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <line x1="92" y1="196" x2="92" y2="28" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#a9)"/>
+  <line x1="88" y1="167.6" x2="92" y2="167.6" stroke="#1d2b23" stroke-width="1"/>
+  <text x="83" y="171.6" text-anchor="end" font-size="10.5" fill="#5c6b62">20</text>
+  <line x1="88" y1="139.3" x2="92" y2="139.3" stroke="#1d2b23" stroke-width="1"/>
+  <text x="83" y="143.3" text-anchor="end" font-size="10.5" fill="#5c6b62">40</text>
+  <line x1="88" y1="110.9" x2="92" y2="110.9" stroke="#1d2b23" stroke-width="1"/>
+  <text x="83" y="114.9" text-anchor="end" font-size="10.5" fill="#5c6b62">60</text>
+  <line x1="88" y1="82.5" x2="92" y2="82.5" stroke="#1d2b23" stroke-width="1"/>
+  <text x="83" y="86.5" text-anchor="end" font-size="10.5" fill="#5c6b62">80</text>
+  <line x1="88" y1="54.2" x2="92" y2="54.2" stroke="#1d2b23" stroke-width="1"/>
+  <text x="83" y="58.2" text-anchor="end" font-size="10.5" fill="#5c6b62">100</text>
+  <line x1="154.4" y1="196" x2="154.4" y2="200" stroke="#1d2b23" stroke-width="1"/>
+  <text x="154.4" y="214" text-anchor="middle" font-size="10" fill="#5c6b62">100k</text>
+  <line x1="216.8" y1="196" x2="216.8" y2="200" stroke="#1d2b23" stroke-width="1"/>
+  <text x="216.8" y="214" text-anchor="middle" font-size="10" fill="#5c6b62">200k</text>
+  <line x1="279.2" y1="196" x2="279.2" y2="200" stroke="#1d2b23" stroke-width="1"/>
+  <text x="279.2" y="214" text-anchor="middle" font-size="10" fill="#5c6b62">300k</text>
+  <line x1="341.6" y1="196" x2="341.6" y2="200" stroke="#1d2b23" stroke-width="1"/>
+  <text x="341.6" y="214" text-anchor="middle" font-size="10" fill="#5c6b62">400k</text>
+  <line x1="404.0" y1="196" x2="404.0" y2="200" stroke="#1d2b23" stroke-width="1"/>
+  <text x="404.0" y="214" text-anchor="middle" font-size="10" fill="#5c6b62">500k</text>
+  <text x="248" y="234" text-anchor="middle" font-size="12">heat added (J)</text>
+  <text x="56" y="118" text-anchor="middle" font-size="12" transform="rotate(-90 56 118)">temperature (&deg;C)</text>
+  <line x1="92.0" y1="196.0" x2="353.2" y2="54.2" stroke="#2457b8" stroke-width="2.4"/>
+  <circle cx="118.1" cy="181.8" r="2.8" fill="#2457b8"/>
+  <circle cx="144.2" cy="167.6" r="2.8" fill="#2457b8"/>
+  <circle cx="170.4" cy="153.5" r="2.8" fill="#2457b8"/>
+  <circle cx="196.5" cy="139.3" r="2.8" fill="#2457b8"/>
+  <circle cx="222.6" cy="125.1" r="2.8" fill="#2457b8"/>
+  <circle cx="248.7" cy="110.9" r="2.8" fill="#2457b8"/>
+  <circle cx="274.8" cy="96.7" r="2.8" fill="#2457b8"/>
+  <circle cx="301.0" cy="82.5" r="2.8" fill="#2457b8"/>
+  <circle cx="327.1" cy="68.4" r="2.8" fill="#2457b8"/>
+  <circle cx="353.2" cy="54.2" r="2.8" fill="#2457b8"/>
+  <text x="129" y="74" font-size="12" fill="#1d2b23">slope = 1/<tspan font-style="italic">cm</tspan></text>
+  <text x="129" y="91" font-size="11.5" fill="#5c6b62">so this line is exactly 1.00 kg of water</text>
+</svg><figcaption>Temperature against heat added. The slope is
+   1/<i>cm</i>, so a <i>steeper</i> line means <i>less</i> stuff or a smaller
+   specific heat.</figcaption></figure>
+
+<div class="tip"><span class="label">&#9733; What his own chart is, if you work it out</span>
+   <p>The slide warns, rightly, that &ldquo;the mass affects how much heat is absorbed&rdquo; and
+   that the axes are not what you might expect &mdash; but it never says what the plotted line
+   actually is. Its own fitted slope is <b>0.000238892&nbsp;&deg;C/J</b>, and</p>
+   <div class="mathblock"><div class="mathline">1/slope = <i>cm</i> = 4186 J/&deg;C&#160;&#160;&#8594;&#160;&#160;<i>m</i> = <b>1.00 kg</b> of water</div></div>
+   <p>So the chart is exactly <b>one kilogram</b>. Half a kilogram would climb twice as fast on the
+   same axes.</p></div>
+
+<p class="why">A word on the symbol. The slide notes that this &ldquo;should include a &#916; with
+   the <i>Q</i>, but many textbooks drop it&rdquo;. It is a fair point and the reason is in
+   &sect;1: <i>Q</i> is already a transfer, so &#916;<i>Q</i> is in a sense a change in a change.
+   Both notations are in use and neither will confuse anyone.</p>
+
+<h2>5.&nbsp; A worked example &mdash; and a correction</h2>
+
+<p>How much heat does it take to raise <b>472&nbsp;mL of water</b> from 5.0&nbsp;&deg;C to
+   37.0&nbsp;&deg;C? (This is what drinking a cold glass of water costs your body.) One millilitre
+   of water has a mass of one gram, so <i>m</i> = 0.472&nbsp;kg.</p>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>Q</i> = <i>mc</i>&#916;<i>T</i> = (0.472 kg)(4186 J/kg&#8901;C&deg;)(32.0 C&deg;) = <b>63,225 J</b></div>
+  <div class="mathline">= 63,225 J &times; <span class="frac"><span class="top">1 Calorie</span><span class="bot">4186 J</span></span> = <b>15.1 Calories</b></div>
+</div>
+
+<div class="tip"><span class="label">&#9888; This differs from the original slide, and the original is wrong</span>
+   <p>The slide states 472&nbsp;mL and writes <i>m</i> = 472&nbsp;g throughout, then prints
+   <b>&#916;<i>Q</i> = 99,392.384 J = 23.7 Calories</b>.</p>
+   <p>That number does not follow from those inputs. It is <b>exactly</b> what you get from
+   <b>0.742&nbsp;kg</b> &mdash; a <b>472&nbsp;&rarr;&nbsp;742 digit transposition</b> carried
+   into the arithmetic. With the stated mass the answer is <b>63,225 J</b>, which is
+   <b>15.1 Calories</b>, not 23.7.</p>
+   <p>The slide's closing remark survives the correction and is in fact strengthened: <b>this would
+   not be an effective way to lose weight.</b> Fifteen Calories is a bite of an apple.</p></div>
+
+<h2>6.&nbsp; Signs</h2>
+
+<p>&#916;<i>T</i> is final minus initial, and it carries the sign of the whole answer.</p>
+
+<table class="defs">
+  <tr><td class="term">&#916;<i>T</i> &gt; 0</td><td>warming &mdash; heat was <b>added</b>,
+      <i>Q</i> &gt; 0</td><td>J</td></tr>
+  <tr><td class="term">&#916;<i>T</i> &lt; 0</td><td>cooling &mdash; heat was <b>removed</b>,
+      <i>Q</i> &lt; 0</td><td>J</td></tr>
+</table>
+
+<p class="why">And read the question. &ldquo;How much heat must be removed&rdquo; wants a positive
+   number for an amount removed; &#916;<i>Q</i> will come out negative. The sign is information,
+   not an error to suppress.</p>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term">internal energy</td><td>A system <b>has</b> it.</td><td>J</td></tr>
+  <tr><td class="term">heat</td><td>A transfer, driven by a temperature difference.</td><td>J</td></tr>
+  <tr><td class="term"><i>Q</i> = <i>mc</i>&#916;<i>T</i></td><td>&#916;<i>T</i> in C&deg; or K
+      &mdash; it is a difference.</td><td>J</td></tr>
+  <tr><td class="term"><i>c</i> vs <i>C</i></td><td>Specific heat is per kilogram; heat capacity is
+      for the whole object.</td><td>&mdash;</td></tr>
+  <tr><td class="term">water = 4186</td><td>The largest on the list, by a long way.</td><td>J/kg&#8901;C&deg;</td></tr>
+  <tr><td class="term">1 Calorie</td><td>= 1 kcal = 4186 J. The food one.</td><td>J</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>c-Heat Transfer for a Single Object</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>

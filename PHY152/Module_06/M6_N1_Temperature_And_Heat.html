@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6 N1 &mdash; Temperature And Heat</title>
+<style>
+  
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+</style>
+</head>
+<body>
+<div class="note-wrap">
+<div class="eyebrow"><span><strong>FLCC Physics</strong></span><span>Module 6 &middot; Thermodynamics</span><span>Note 1</span></div>
+<h1>Temperature And Heat</h1>
+<div class="synopsis"><span class="label">Synopsis</span>Heat and temperature are both about energy, but they are not the same thing: a body holds internal energy, and heat is that energy on the move from hot to cold, until the temperature is the same everywhere.&nbsp; This note is about what those two words mean, how they are tied together, and the scale we measure temperature on.</div>
+<div class="hook"><span class="label">Before you start &mdash; predict</span><p>A mug of hot coffee is left on the desk and goes cold.&nbsp; Write down two things: <b>what the mug actually holds</b>, and <b>what the word &ldquo;heat&rdquo; names</b>.&nbsp; Most people answer the second one the way we talk at breakfast rather than the way physics uses it, and the difference is what this note is for.</p></div>
+<h2>Temperature And Heat &ndash; What are they?</h2>
+<div class="fig"><svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A thermometer reads the same on block B and on block C"><defs><marker id="ahg" markerWidth="10" markerHeight="8" refX="9.5" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#1e6b3c"/></marker><marker id="ahk" markerWidth="11" markerHeight="9" refX="10.5" refY="4.5" orient="auto"><polygon points="0,0 11,4.5 0,9" fill="#1d2b23"/></marker><marker id="ahm" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto"><polygon points="0,0 20,8 0,16" fill="#9aa79f"/></marker></defs><text x="350" y="30" text-anchor="middle" font-size="14.5" fill="#1d2b23">Same temperature reading</text><polygon points="60,180 80,164 176,164 156,180" fill="#fbf3e2" stroke="#8a7a56" stroke-width="1.4"/><polygon points="156,180 176,164 176,226 156,242" fill="#e8d4ae" stroke="#8a7a56" stroke-width="1.4"/><rect x="60" y="180" width="96" height="62" fill="#f6e7c8" stroke="#8a7a56" stroke-width="1.4"/><text x="86.88" y="228.36" text-anchor="middle" font-size="17" font-style="italic" fill="#5c4a22">B</text><polygon points="166,180 186,164 282,164 262,180" fill="#fbf3e2" stroke="#8a7a56" stroke-width="1.4"/><polygon points="262,180 282,164 282,226 262,242" fill="#e8d4ae" stroke="#8a7a56" stroke-width="1.4"/><rect x="166" y="180" width="96" height="62" fill="#f6e7c8" stroke="#8a7a56" stroke-width="1.4"/><text x="192.88" y="228.36" text-anchor="middle" font-size="17" font-style="italic" fill="#5c4a22">C</text><rect x="119" y="96" width="10" height="116" rx="5" fill="#fff" stroke="#55606a" stroke-width="1.6"/><circle cx="124" cy="212" r="8" fill="#c0392b" stroke="#55606a" stroke-width="1.6"/><rect x="121.5" y="182" width="5" height="30" fill="#c0392b"/><line x1="129" y1="108" x2="133" y2="108" stroke="#55606a" stroke-width="1"/><line x1="129" y1="119" x2="133" y2="119" stroke="#55606a" stroke-width="1"/><line x1="129" y1="130" x2="133" y2="130" stroke="#55606a" stroke-width="1"/><line x1="129" y1="141" x2="133" y2="141" stroke="#55606a" stroke-width="1"/><line x1="129" y1="152" x2="133" y2="152" stroke="#55606a" stroke-width="1"/><text x="144" y="104" font-size="16" font-style="italic" fill="#1d2b23">A</text><path d="M 350 38 Q 124 44 124 84" fill="none" stroke="#1d2b23" stroke-width="1.3" marker-end="url(#ahk)"/><polygon points="410,180 430,164 526,164 506,180" fill="#fbf3e2" stroke="#8a7a56" stroke-width="1.4"/><polygon points="506,180 526,164 526,226 506,242" fill="#e8d4ae" stroke="#8a7a56" stroke-width="1.4"/><rect x="410" y="180" width="96" height="62" fill="#f6e7c8" stroke="#8a7a56" stroke-width="1.4"/><text x="436.88" y="228.36" text-anchor="middle" font-size="17" font-style="italic" fill="#5c4a22">B</text><polygon points="516,180 536,164 632,164 612,180" fill="#fbf3e2" stroke="#8a7a56" stroke-width="1.4"/><polygon points="612,180 632,164 632,226 612,242" fill="#e8d4ae" stroke="#8a7a56" stroke-width="1.4"/><rect x="516" y="180" width="96" height="62" fill="#f6e7c8" stroke="#8a7a56" stroke-width="1.4"/><text x="542.88" y="228.36" text-anchor="middle" font-size="17" font-style="italic" fill="#5c4a22">C</text><rect x="575" y="96" width="10" height="116" rx="5" fill="#fff" stroke="#55606a" stroke-width="1.6"/><circle cx="580" cy="212" r="8" fill="#c0392b" stroke="#55606a" stroke-width="1.6"/><rect x="577.5" y="182" width="5" height="30" fill="#c0392b"/><line x1="585" y1="108" x2="589" y2="108" stroke="#55606a" stroke-width="1"/><line x1="585" y1="119" x2="589" y2="119" stroke="#55606a" stroke-width="1"/><line x1="585" y1="130" x2="589" y2="130" stroke="#55606a" stroke-width="1"/><line x1="585" y1="141" x2="589" y2="141" stroke="#55606a" stroke-width="1"/><line x1="585" y1="152" x2="589" y2="152" stroke="#55606a" stroke-width="1"/><text x="600" y="104" font-size="16" font-style="italic" fill="#1d2b23">A</text><path d="M 350 38 Q 580 44 580 84" fill="none" stroke="#1d2b23" stroke-width="1.3" marker-end="url(#ahk)"/><line x1="320" y1="210" x2="368" y2="210" stroke="#9aa79f" stroke-width="6" marker-end="url(#ahm)"/><text x="352" y="248" text-anchor="middle" font-size="12.5" fill="#5c6b62">move A to C</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b>&nbsp; If thermometer <i>A</i> is in thermal equilibrium with object <i>B</i>, and <i>B</i> is in thermal equilibrium with <i>C</i>, then <i>A</i> is in thermal equilibrium with <i>C</i>. Therefore, the reading on <i>A</i> stays the same when <i>A</i> is moved over to make contact with <i>C</i>.</div>
+<p>Heat and T are both about the energy of a thing, but they are not the same thing.&nbsp; A body holds <b>internal energy</b>.&nbsp; <b>Heat</b> is that energy <i>on the move</i>, and it only moves because there is a temperature difference.</p>
+<div class="fig"><svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Energy flows from hot to cold"><defs><marker id="ahg" markerWidth="10" markerHeight="8" refX="9.5" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#1e6b3c"/></marker><marker id="ahk" markerWidth="11" markerHeight="9" refX="10.5" refY="4.5" orient="auto"><polygon points="0,0 11,4.5 0,9" fill="#1d2b23"/></marker><marker id="ahm" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto"><polygon points="0,0 20,8 0,16" fill="#9aa79f"/></marker></defs><text x="96" y="74" text-anchor="middle" font-size="30" fill="#b3261e">Hot</text><text x="606" y="74" text-anchor="middle" font-size="30" fill="#1e6b3c">Cold</text><line x1="168" y1="64" x2="520" y2="64" stroke="#1d2b23" stroke-width="2.6" marker-end="url(#ahk)"/><text x="344" y="48" text-anchor="middle" font-size="13.5" fill="#5c6b62">heat &#8212; energy on the move</text><text x="22" y="126" font-size="19" fill="#b3261e">&#8211;</text><text x="46" y="126" font-size="17" fill="#b3261e">More internal energy</text><text x="22" y="168" font-size="19" fill="#b3261e">&#8211;</text><text x="46" y="168" font-size="17" fill="#b3261e">high T</text><text x="532" y="126" font-size="19" fill="#1e6b3c">&#8211;</text><text x="556" y="126" font-size="17" fill="#1e6b3c">Less internal energy</text><text x="532" y="168" font-size="19" fill="#1e6b3c">&#8211;</text><text x="556" y="168" font-size="17" fill="#1e6b3c">low T</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b>&nbsp; Which way energy goes, and what is true at each end of the journey.</div>
+<p>Energy &ldquo;flows&rdquo; from hot to cold &mdash; from high T to low T &mdash; until T is the same everywhere.&nbsp; <b>Thermal equilibrium.</b></p>
+<div class="punch"><span class="label">And that is a law</span><span class="big">This is the zeroth law of thermodynamics</span></div>
+<div class="ahead"><span class="label">Two words people mix up</span><p>In ordinary speech we say a hot thing &ldquo;has a lot of heat.&rdquo; In physics it does not.&nbsp; What a body holds is <b>internal energy</b>; <b>heat</b> is the name for that energy only while it is crossing from one body to another because of a temperature difference.&nbsp; Keep the two apart now and the first law in Note&nbsp;3 reads cleanly, because there <i>Q</i> is a transfer, not a stock.</p><p>For the same reason the zeroth law is about <b>thermal</b> equilibrium &mdash; temperatures matching.&nbsp; <i>Thermodynamic</i> equilibrium is the stronger idea: it also wants mechanical and chemical equilibrium.</p></div>
+<div class="callback"><span class="label">Back to your prediction</span><p>If you wrote that the mug &ldquo;holds heat,&rdquo; you are in good company and the textbook disagrees with you.&nbsp; What it holds is <b>internal energy</b>.&nbsp; <b>Heat</b> is the name for that energy only on its way out of the mug and into the room, and it goes that way because the room is colder.&nbsp; When the mug and the room reach the same temperature the flow stops &mdash; thermal equilibrium &mdash; and the mug still has plenty of internal energy left.</p></div>
+<h3>Heat is related to T</h3>
+<span class="disp"><i>q</i> = <i>m</i>&thinsp;<i>c</i>&thinsp;&#916;<i>T</i></span>
+<table class="doc">
+<tr><th>symbol</th><th>what it is</th></tr>
+<tr><td><i>m</i></td><td>mass</td></tr>
+<tr><td><i>c</i></td><td>specific heat capacity &mdash; the heat it takes to raise one gram (or one kilogram) of the substance by one degree</td></tr>
+<tr><td>&#916;<i>T</i></td><td>temperature change</td></tr>
+</table>
+<h3>A worked example</h3>
+<p>A piece of unknown solid substance weighs 437.2&nbsp;g, and requires 8460&nbsp;J to increase its temperature from 19.3&nbsp;&deg;C to 68.9&nbsp;&deg;C.</p>
+<ol class="tasks"><li>What is the specific heat of the substance?</li><li>If it is one of the substances in the specific-heat table (Note&nbsp;3), what is its likely identity?</li></ol><div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show the solution">Show the solution</button><div class="rbody" id="r1" hidden><p><b>(a)</b>&nbsp; <i>q</i> = <i>mc</i>&#916;<i>T</i>, so</p><span class="disp"><i>c</i> = <i>q</i>&thinsp;/&thinsp;(<i>m</i>&#916;<i>T</i>) = 8460&nbsp;J &divide; [&thinsp;437.2&nbsp;g &times; (68.9 &minus; 19.3)&nbsp;&deg;C&thinsp;] = <b>0.390 J/(g&middot;&deg;C)</b></span><p><b>(b)</b>&nbsp; <b>Copper is a likely candidate.</b></p><p class="small">The specific heats to compare against are tabulated in Note&nbsp;3.</p></div></div>
+<h3>Temperature scales</h3>
+<p>Celsius: <b>0&nbsp;&deg;C</b> is where water freezes, <b>100&nbsp;&deg;C</b> is where water boils.&nbsp; <b>Forget F.</b>&nbsp; The absolute scale is <b>Kelvin, K</b> &mdash; we use this.</p>
+<span class="disp"><i>T</i><sub>Celsius</sub> = <i>T</i><sub>K</sub> &minus; 273.15</span>
+<p>When <i>T</i><sub>K</sub> = 0&nbsp;K &mdash; that is, <i>T</i><sub>C</sub> = &minus;273.15&nbsp;&deg;C &mdash; <b>NOTHING MOVES!!</b>&nbsp; This is <b>absolute zero</b>, and <u>nothing</u> can be colder than this.&nbsp; A step of <b>1&nbsp;K is a step of 1&nbsp;&deg;C</b>; only the zero is in a different place.</p>
+<p>This relates to the critical notion that <b>temperature is proportional to the average translational kinetic energy of the particles in the system</b> &mdash; the internal energy we have been talking about all along.&nbsp; Microscopically, <b>it&rsquo;s all about &ldquo;Movement&rdquo; of particles.</b>&nbsp; Note&nbsp;7 turns that proportionality into an equation.</p>
+<div class="fig"><svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Celsius and Kelvin scales side by side"><defs><marker id="ahg" markerWidth="10" markerHeight="8" refX="9.5" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#1e6b3c"/></marker><marker id="ahk" markerWidth="11" markerHeight="9" refX="10.5" refY="4.5" orient="auto"><polygon points="0,0 11,4.5 0,9" fill="#1d2b23"/></marker><marker id="ahm" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="16" refX="19" refY="8" orient="auto"><polygon points="0,0 20,8 0,16" fill="#9aa79f"/></marker></defs><line x1="250" y1="40" x2="250" y2="300" stroke="#1f4e8c" stroke-width="2.2"/><text x="250" y="326" text-anchor="middle" font-size="15" fill="#1f4e8c" font-weight="bold">Celsius (&deg;C)</text><line x1="450" y1="40" x2="450" y2="300" stroke="#1e6b3c" stroke-width="2.2"/><text x="450" y="326" text-anchor="middle" font-size="15" fill="#1e6b3c" font-weight="bold">Kelvin (K)</text><line x1="238" y1="50.0" x2="462" y2="50.0" stroke="#c9d6cd" stroke-width="1" stroke-dasharray="3 3"/><line x1="243" y1="50.0" x2="257" y2="50.0" stroke="#1f4e8c" stroke-width="2.2"/><line x1="443" y1="50.0" x2="457" y2="50.0" stroke="#1e6b3c" stroke-width="2.2"/><text x="236" y="55.0" text-anchor="end" font-size="16" fill="#1f4e8c">100</text><text x="466" y="55.0" font-size="16" fill="#1e6b3c">373.15</text><text x="118" y="55.0" text-anchor="end" font-size="13" fill="#5c6b62" font-style="italic">water boils</text><line x1="238" y1="114.3" x2="462" y2="114.3" stroke="#c9d6cd" stroke-width="1" stroke-dasharray="3 3"/><line x1="243" y1="114.3" x2="257" y2="114.3" stroke="#1f4e8c" stroke-width="2.2"/><line x1="443" y1="114.3" x2="457" y2="114.3" stroke="#1e6b3c" stroke-width="2.2"/><text x="236" y="119.3" text-anchor="end" font-size="16" fill="#1f4e8c">0</text><text x="466" y="119.3" font-size="16" fill="#1e6b3c">273.15</text><text x="118" y="119.3" text-anchor="end" font-size="13" fill="#5c6b62" font-style="italic">water freezes</text><line x1="238" y1="290.0" x2="462" y2="290.0" stroke="#c9d6cd" stroke-width="1" stroke-dasharray="3 3"/><line x1="243" y1="290.0" x2="257" y2="290.0" stroke="#1f4e8c" stroke-width="2.2"/><line x1="443" y1="290.0" x2="457" y2="290.0" stroke="#1e6b3c" stroke-width="2.2"/><text x="236" y="295.0" text-anchor="end" font-size="16" fill="#1f4e8c">&#8722;273.15</text><text x="466" y="295.0" font-size="16" fill="#1e6b3c">0</text><text x="118" y="295.0" text-anchor="end" font-size="13" fill="#5c6b62" font-style="italic">absolute zero</text><path d="M 600 114.3 L 614 114.3 L 614 88.6 L 600 88.6" fill="none" stroke="#5c6b62" stroke-width="1.4"/><text x="622" y="97.5" font-size="13" fill="#5c6b62">40 &deg;C</text><text x="622" y="114.5" font-size="13" fill="#5c6b62">= 40 K</text><text x="350" y="22" text-anchor="middle" font-size="13.5" fill="#5c6b62" font-style="italic">the same step &#8212; only the zero sits somewhere else</text></svg></div>
+<div class="fig-note"><b>Figure 3.</b>&nbsp; The two scales against each other.&nbsp; Only the zero moves.</div>
+<div class="pe lp"><span class="label">Performance expectations</span>
+<ol>
+<li><b>Tell apart</b> heat and internal energy, and say why a body does not &ldquo;contain heat&rdquo;.</li>
+<li><b>Say</b> what thermal equilibrium is, and state the zeroth law of thermodynamics.</li>
+<li><b>Say</b> which way energy flows between two objects at different temperatures, and what stops it.</li>
+<li><b>Use</b> <i>q</i> = <i>mc</i>&#916;<i>T</i>, and name what each symbol stands for.</li>
+<li><b>Convert</b> between Celsius and Kelvin, and say what is special about 0 K.</li>
+<li><b>Explain</b> what temperature is, microscopically.</li>
+</ol></div>
+<h2>Check yourself</h2>
+<div class="ticket" id="ticket">
+<div id="card-q1"><p class="qtext">1.&nbsp; If 14.5&nbsp;kJ of heat were added to 485&nbsp;g of liquid water, how much would its temperature increase?</p>
+<div class="qnum"><input type="number" id="q1input" step="any" inputmode="decimal" aria-label="answer for question 1"><span class="unit">&deg;C</span></div>
+<div class="qfb"></div></div>
+<div id="card-q2"><p class="qtext">2.&nbsp; A hot mug of coffee is sitting on the desk.&nbsp; Which statement is right?</p>
+<label><input type="radio" name="q2" value="a"> The mug contains a lot of heat, and it loses that heat to the room.</label>
+<label><input type="radio" name="q2" value="b"> The mug contains a lot of heat, but the room contains none.</label>
+<label><input type="radio" name="q2" value="c"> The mug holds internal energy; &ldquo;heat&rdquo; is that energy while it moves to the room.</label>
+<label><input type="radio" name="q2" value="d"> The mug holds heat and the room holds temperature.</label>
+<div class="qfb"></div></div>
+<div id="card-q3"><p class="qtext">3.&nbsp; A room is at 25.0&nbsp;&deg;C.&nbsp; What is that on the absolute scale?</p>
+<div class="qnum"><input type="number" id="q3input" step="any" inputmode="decimal" aria-label="answer for question 3"><span class="unit">K</span></div>
+<div class="qfb"></div></div>
+<div id="card-q4"><p class="qtext">4.&nbsp; Two blocks at different temperatures are put in contact and left alone.&nbsp; Energy stops flowing between them when&hellip;</p>
+<label><input type="radio" name="q4" value="a"> the hotter block has run out of heat.</label>
+<label><input type="radio" name="q4" value="b"> both blocks are at the same temperature.</label>
+<label><input type="radio" name="q4" value="c"> both blocks hold the same internal energy.</label>
+<label><input type="radio" name="q4" value="d"> the colder block cannot absorb any more.</label>
+<div class="qfb"></div></div>
+<div style="margin-top:.6rem"><button class="btn primary" id="ticketCheck">Check</button><button class="btn" id="ticketReset">Clear</button></div><div class="score" id="ticketScore" role="status"></div></div>
+<h2>Looking ahead</h2>
+<p>Everything here is about what temperature and heat <i>are</i>.&nbsp; <b>Note&nbsp;2</b> asks what happens to the <i>size</i> of a thing when its temperature changes, and <b>Note&nbsp;3</b> comes back to <i>q</i> = <i>mc</i>&#916;<i>T</i> and actually works with it.</p>
+<div class="ahead"><span class="label">Watch for</span><p>Hold on to the last line.&nbsp; &ldquo;Movement of particles&rdquo; is the sentence the whole module is built on &mdash; it is what Note&nbsp;7 turns into a number.</p></div>
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+Recording to come.&nbsp; Print the guided notes (link just below) and fill them in as it goes.
+</div>
+<h2>Your notes</h2>
+<div class="downloads">
+<a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/M6_N1_Temperature_And_Heat_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Print and fill in</span><span class="name">Guided notes (PDF)</span><span class="hint">the version we write on together</span></a>
+<div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes</span></div>
+</div>
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<script>
+/* Check-yourself ticket, M6 Note 1.  Four items; independent feedback; no score is stored. */
+(function(){
+  var KEY={"q2": "c", "q4": "b"}, NUM={"q1": [7.15, 0.15], "q3": [298.15, 0.3]}, WHY={"q1": "&#916;T = q/(mc) = 14&thinsp;500&nbsp;J &divide; [485&nbsp;g &times; 4.184&nbsp;J/(g&middot;&deg;C)] = 7.15&nbsp;&deg;C.", "q2": "The mug holds internal energy. Heat is the name for energy <i>in transit</i> because of a temperature difference &mdash; a body does not contain heat.", "q3": "T<sub>K</sub> = T<sub>C</sub> + 273.15 = 25.0 + 273.15 = 298.15&nbsp;K.", "q4": "Thermal equilibrium is about the <i>temperatures</i> matching. Two blocks at the same temperature can hold very different amounts of internal energy &mdash; a bathtub and a cup of water, both at 40&nbsp;&deg;C."};
+  function fb(c,ok,m){var d=c.querySelector('.qfb');d.className='qfb '+(ok?'good':'bad');d.innerHTML=(ok?'\u2713 ':'\u2717 ')+m;}
+  function num(id){var e=document.getElementById(id);return e&&e.value.trim()!==''?parseFloat(e.value):null;}
+  var btn=document.getElementById('ticketCheck'); if(!btn) return;
+  var total=Object.keys(WHY).length;
+  btn.addEventListener('click',function(){
+    var n=0;
+    Object.keys(NUM).forEach(function(q){
+      var v=num(q+'input'), ok=v!==null&&isFinite(v)&&Math.abs(v-NUM[q][0])<=NUM[q][1];
+      fb(document.getElementById('card-'+q),ok,WHY[q]); if(ok)n++;});
+    Object.keys(KEY).forEach(function(q){
+      var s=document.querySelector('input[name="'+q+'"]:checked');
+      var ok=!!s&&s.value===KEY[q]; fb(document.getElementById('card-'+q),ok,WHY[q]); if(ok)n++;});
+    document.getElementById('ticketScore').textContent=n+' of '+total+'.';
+  });
+  document.getElementById('ticketReset').addEventListener('click',function(){
+    Object.keys(NUM).forEach(function(q){var e=document.getElementById(q+'input'); if(e)e.value='';});
+    Object.keys(KEY).forEach(function(q){Array.prototype.forEach.call(
+      document.querySelectorAll('input[name="'+q+'"]'),function(r){r.checked=false;});});
+    Array.prototype.forEach.call(document.querySelectorAll('.qfb'),function(d){d.className='qfb';d.innerHTML='';});
+    document.getElementById('ticketScore').textContent='';
+  });
+})();
+</script>
+
+<footer>Copyright &copy; 2026 by Dr. Byungmoon Cho &middot; FLCC Physics &middot; PHY 152</footer>
+</div>
+
+<!-- ==========================================================================
+FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+Module 6 Note 1, "Temperature And Heat"
+F1. Heat and temperature are both about energy but are NOT the same thing.  A
+    body holds INTERNAL ENERGY.  HEAT is that energy only while it is being
+    transferred from one body to another because of a temperature difference -
+    a body does not "contain heat".
+F2. Energy flows from hot to cold - from high heat/T to low heat/T - and it
+    keeps flowing until T is the same everywhere.
+F3. When T is the same everywhere the flow stops: the bodies are in THERMAL
+    EQUILIBRIUM.  Equilibrium is about temperatures matching, not about heat
+    running out.  (THERMODYNAMIC equilibrium is stronger - it also requires
+    mechanical and chemical equilibrium.)
+F4. THE ZEROTH LAW: if A is in thermal equilibrium with B, and B with C, then
+    A is in thermal equilibrium with C.  That is what lets one thermometer
+    compare two objects it never touches at the same time.
+F5. Heat is tied to temperature change by q = mc(delta T), where m is mass,
+    delta T is the temperature change, and c is the SPECIFIC heat capacity -
+    the heat it takes to raise one gram (or one kilogram) by one degree.
+    Heat capacity C = mc belongs to the object; specific heat c belongs to the
+    substance.
+F6. Celsius is fixed by water: 0 C where it freezes, 100 C where it boils.
+F7. Kelvin is the ABSOLUTE scale and is the one this course uses.
+    T_Celsius = T_K - 273.15.
+F8. 0 K = -273.15 C is ABSOLUTE ZERO.  Nothing can be colder.
+F9. A step of 1 K is a step of 1 C - the scales differ only in where zero sits.
+F10. Microscopically, temperature is PROPORTIONAL TO the average
+    TRANSLATIONAL kinetic energy of the particles: it is all about MOVEMENT of
+    particles.  Note 7 turns the proportionality into an equation.
+========================================================================== -->
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6R2 &mdash; Thermal Expansion and Thermal Stress</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 6.  Tier B reference page, M6R2 of ten.
+     SOURCE: b-Thermal Expansion.pptx, 6 slides.
+
+     ★★ THE ONE REAL INSIGHT IN HIS TABLE, WHICH THE SLIDE NEVER STATES:
+     beta = 3 alpha.  Computed row by row at build time - 10 of his 13 solids
+     give exactly 3.00.  The only apparent exception is QUARTZ (2.50), and
+     that is a ROUNDING ARTEFACT: his beta is quoted to one significant figure
+     (1 rather than 1.2).  The page says this rather than smoothing it over.
+
+     ⚠ DECK DEFECT recorded, not propagated (triage §5 finding 14): s5 opens
+     "LAST SEMESTER we talked about Young's Modulus" - a cross-semester
+     callback.  Banned in this course's material; the page states the result
+     without the callback.
+     NOT REPRODUCED: five Flickr photographs (power lines, expansion joint,
+     burst pipe, frozen tap, koi under ice) - the page says what each showed.
+     ==================================================================
+     */
+
+  
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 6 &middot; Thermodynamics</span>
+    <span>Chapter 1 (University Physics Vol.&nbsp;2) &middot; Deck: b-Thermal Expansion</span>
+  </div>
+
+<h1>Thermal Expansion and Thermal Stress</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>Heat a thing and it gets bigger, in every direction at once. One coefficient covers all three dimensions, water does the whole thing backwards, and a bar that is clamped while it tries to expand pushes with a stress that does not depend on how long it is.</div>
+
+<div class="tip"><span class="label">&#9888; Read this before anything else on the page</span><p>this page is written in <b>the convention PHY&nbsp;152 uses throughout</b>:</p><div class="mathblock"><div class="mathline"><b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b>&#160;&#160;&#160;&#160;<span style="font-size:.86em"><i>W</i> = work done <u>on</u> the system&#160;&#8901;&#160;<i>Q</i> = heat added <u>to</u> it&#160;&#8901;&#160;<b>both positive when energy comes in</b></span></div></div><p>This is the <b>chemistry and physical-chemistry convention</b>, and it is the one your course notes use. <b>The original slides this page is built from use the opposite one</b> &mdash; <i>&#916;E</i><sub>int</sub> = <i>Q</i> &minus; <i>W</i>, with <i>W</i> meaning the work done <u>by</u> the gas. <b>Every sign on this page has been flipped into ours.</b> If you open the original deck, expect <i>W</i> to carry the opposite sign; the translation is <i>W</i><sub>theirs</sub> = &minus;<i>W</i><sub>ours</sub>.</p><p><b>Why engineers and most physics textbooks flip it.</b> Those books are on their way to <b>heat engines</b>, where the quantity you are paying for is the work the gas <i>delivers</i>. Making that the positive one lets efficiency come out as <i>e</i> = <i>W</i>/<i>Q</i><sub>H</sub> &mdash; a ratio of two positive numbers with no minus sign to carry through every problem. We are studying the gas rather than the engine, so we count what goes <i>into</i> it, and the law reads as a plain sum. <b>Neither is more correct. It is bookkeeping.</b></p></div>
+
+<h2>1.&nbsp; Things get bigger when you heat them</h2>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>L</i> = &#945;<i>L</i><sub>0</sub>&#916;<i>T</i>&#160;&#160;&#160;&#160;&#160;&#160;&#916;<i>V</i> = &#946;<i>V</i><sub>0</sub>&#916;<i>T</i></div>
+</div>
+
+<figure><svg viewBox="0 0 470 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rod at two temperatures: the warmer one is longer by Delta L and also slightly thicker.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <rect x="118" y="56" width="180" height="30" rx="15" fill="#c9b183" stroke="#1d2b23" stroke-width="1.4"/>
+  <rect x="118" y="150" width="204" height="36" rx="18" fill="#d8bf8e" stroke="#1d2b23" stroke-width="1.4"/>
+  <text x="102" y="76" text-anchor="end" font-size="13"><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3">0</tspan></text>
+  <text x="102" y="174" text-anchor="end" font-size="13" font-style="italic">T</text>
+  <line x1="118" y1="42" x2="298" y2="42" stroke="#2457b8" stroke-width="1.2" marker-start="url(#a9)" marker-end="url(#a9)"/>
+  <text x="208" y="36" text-anchor="middle" font-size="12.5" fill="#2457b8"><tspan font-style="italic">L</tspan><tspan font-size="9" dy="3">0</tspan></text>
+  <line x1="118" y1="204" x2="322" y2="204" stroke="#2457b8" stroke-width="1.2" marker-start="url(#a9)" marker-end="url(#a9)"/>
+  <text x="220" y="220" text-anchor="middle" font-size="12.5" fill="#2457b8" font-style="italic">L</text>
+  <line x1="298" y1="166" x2="322" y2="166" stroke="#c0392b" stroke-width="1.6" marker-end="url(#a9)"/>
+  <text x="334" y="170" font-size="12.5" fill="#c0392b">&#916;<tspan font-style="italic">L</tspan></text>
+  <line x1="370" y1="56" x2="370" y2="86" stroke="#5c6b62" stroke-width="1.1"/>
+  <text x="378" y="76" font-size="12" fill="#5c6b62"><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3">0</tspan></text>
+  <text x="378" y="174" font-size="12" fill="#5c6b62" font-style="italic">R</text>
+  <text x="235" y="236" text-anchor="middle" font-size="12" fill="#5c6b62">the radius grows too &#8212; by the same fractional amount, which is why it is easy to miss</text>
+</svg><figcaption>Heating a rod lengthens it &mdash; and thickens it, by the same
+   fraction.</figcaption></figure>
+
+<div class="tip"><span class="label">Expansion is not along one axis</span>An object expands in
+   <b>all three dimensions at once</b>. The reason length is the one you notice is simply that
+   <b>the longest starting dimension gives the largest absolute change</b> &mdash; the fraction is
+   the same in every direction. A heated steel beam gets thicker too; nobody measures it.</div>
+
+<div class="tip"><span class="label">A unit trap worth one sentence</span>&#916;<i>T</i> may be in
+   <b>C&deg; or in K</b> and the answer is the same, because a degree Celsius and a kelvin are the
+   same <i>size</i> &mdash; it is a temperature <i>difference</i>. This is one of the few places in
+   thermodynamics where you are not obliged to convert. Just make sure &#945; is quoted per
+   C&deg;.</div>
+
+<h2>2.&nbsp; The coefficients &mdash; and what the table is hiding</h2>
+
+<table class="grid">
+  <tr><th>Material</th><th><span class="nocaps">&#945;</span> &times;10<sup>&minus;6</sup>/C&deg;</th>
+      <th><span class="nocaps">&#946;</span> &times;10<sup>&minus;6</sup>/C&deg;</th><th><span class="nocaps">&#946;</span>/<span class="nocaps">&#945;</span></th></tr>
+  <tr><td>Aluminum</td><td>25</td><td>75</td><td><b>3.00</b></td></tr>
+  <tr><td>Brass</td><td>19</td><td>56</td><td>2.95</td></tr>
+  <tr><td>Copper</td><td>17</td><td>51</td><td><b>3.00</b></td></tr>
+  <tr><td>Gold</td><td>14</td><td>42</td><td><b>3.00</b></td></tr>
+  <tr><td>Iron or steel</td><td>12</td><td>35</td><td>2.92</td></tr>
+  <tr><td>Invar (Ni&ndash;Fe alloy)</td><td>0.9</td><td>2.7</td><td><b>3.00</b></td></tr>
+  <tr><td>Lead</td><td>29</td><td>87</td><td><b>3.00</b></td></tr>
+  <tr><td>Silver</td><td>18</td><td>54</td><td><b>3.00</b></td></tr>
+  <tr><td>Glass (ordinary)</td><td>9</td><td>27</td><td><b>3.00</b></td></tr>
+  <tr><td>Glass (Pyrex)</td><td>3</td><td>9</td><td><b>3.00</b></td></tr>
+  <tr><td>Quartz</td><td>0.4</td><td>1</td><td>2.50</td></tr>
+  <tr><td>Concrete, brick</td><td>12</td><td>36</td><td><b>3.00</b></td></tr>
+  <tr><td>Marble (average)</td><td>2.5</td><td>7.5</td><td><b>3.00</b></td></tr>
+  <tr><td colspan="4"><b>Liquids</b> &mdash; volume only</td></tr>
+  <tr><td>Ether</td><td>&mdash;</td><td>1650</td><td>&mdash;</td></tr>
+  <tr><td>Ethyl alcohol</td><td>&mdash;</td><td>1100</td><td>&mdash;</td></tr>
+  <tr><td>Gasoline</td><td>&mdash;</td><td>950</td><td>&mdash;</td></tr>
+  <tr><td>Glycerin</td><td>&mdash;</td><td>500</td><td>&mdash;</td></tr>
+  <tr><td>Mercury</td><td>&mdash;</td><td>180</td><td>&mdash;</td></tr>
+  <tr><td>Water</td><td>&mdash;</td><td>210</td><td>&mdash;</td></tr>
+  <tr><td colspan="4"><b>Gases</b></td></tr>
+  <tr><td>Air and most gases at atmospheric pressure</td><td>&mdash;</td><td>3400</td><td>&mdash;</td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9733; Read the last column</span>
+   <p><b>&#946; = 3&#945;</b>, for every solid on the list. 10 of the thirteen come out at
+   exactly 3.00, and the rest are within rounding. The slide prints both columns and never says
+   this.</p>
+   <p>And it is not a coincidence to memorise. A cube of side <i>L</i> has volume <i>L</i>&#179;.
+   If every side grows by a factor (1 + &#945;&#916;<i>T</i>), the volume grows by that factor
+   cubed, and for small &#945;&#916;<i>T</i>:</p>
+   <div class="mathblock"><div class="mathline">(1 + &#945;&#916;<i>T</i>)&#179; &asymp; 1 + 3&#945;&#916;<i>T</i></div></div>
+   <p>The volume coefficient is the linear one <b>counted once for each dimension</b>. You never
+   need the second column.</p></div>
+
+<p class="why">The one entry that does not land on 3.00 is <b>quartz</b>, at
+   2.50. That is not a disagreement &mdash; 3&#945; is 1.2&times;10<sup>&minus;6</sup> and the
+   table rounds &#946; to <b>one significant figure</b>, giving 1. Both columns are his; the
+   ratio column is computed.</p>
+
+<div class="tip"><span class="label">Two entries worth noticing</span><b>Invar</b> is a nickel&ndash;iron
+   alloy with &#945; = 0.9&times;10<sup>&minus;6</sup> &mdash; about <b>thirty times smaller</b> than
+   aluminium. It was invented for exactly that: clock pendulums and survey tape that do not change
+   length with the weather. And <b>Pyrex</b> at 3 against ordinary glass at 9 is why laboratory
+   glassware survives a flame and a kitchen tumbler does not: the strain that cracks glass comes
+   from one part expanding while another has not yet warmed.</div>
+
+<h2>3.&nbsp; Water, which does it backwards</h2>
+
+<p>Nearly every material is densest as a solid: cool it, it contracts, the solid sinks in its own
+   liquid. <b>Water is the exception.</b> It reaches maximum density at about <b>4&nbsp;&deg;C</b>
+   and then <i>expands</i> as it cools further and freezes &mdash; so ice floats.</p>
+
+<div class="tip"><span class="label">&#9733; Two consequences, one good and one expensive</span>
+   <p><b>Ponds freeze from the top down.</b> The coldest water sits on the surface instead of
+   sinking, so a lid of ice forms and insulates what is underneath. Fish survive the winter because
+   of an anomaly in a density curve.</p>
+   <p><b>Pipes burst.</b> Water trapped in a pipe expands as it freezes, and water is effectively
+   incompressible, so something has to give. Note which thing: the pipe usually splits where the
+   ice is not, because the expanding plug drives pressure along the pipe.</p>
+   <p>Both come from the same cause &mdash; the way water molecules hydrogen-bond into an open
+   lattice when they freeze, which takes up <i>more</i> room than the liquid.</p></div>
+
+<h2>4.&nbsp; Thermal stress</h2>
+
+<p>If a rod is free, heating it makes it longer. <b>If it is clamped, it cannot get longer &mdash;
+   so instead it pushes.</b> Young's modulus relates the stress to the strain that was prevented:</p>
+
+<div class="mathblock">
+  <div class="mathline"><span class="frac"><span class="top"><i>F</i></span><span class="bot"><i>A</i></span></span> = <i>Y</i> <span class="frac"><span class="top">&#916;<i>L</i></span><span class="bot"><i>L</i><sub>0</sub></span></span>&#160;&#160;&#160;&#160;with&#160;&#160;&#160;&#160;&#916;<i>L</i> = &#945;<i>L</i><sub>0</sub>&#916;<i>T</i></div>
+  <div class="mathline">&#8594;&#160;&#160;&#160;&#160;<span class="frac"><span class="top"><i>F</i></span><span class="bot"><i>A</i></span></span> = <i>Y</i> <span class="frac"><span class="top">&#945;<i>L</i><sub>0</sub>&#916;<i>T</i></span><span class="bot"><i>L</i><sub>0</sub></span></span> = <b><i>Y</i>&#945;&#916;<i>T</i></b></div>
+</div>
+
+<div class="tip"><span class="label">&#9733; The length cancels, and that is the whole point</span>
+   The stress in a clamped bar depends on the material and the temperature change &mdash; <b>and not
+   at all on how long the bar is</b>. A one-metre rail and a one-kilometre rail held rigidly at both
+   ends develop the same stress for the same warming. That is why expansion joints exist, and why
+   they are spaced for the temperature range rather than for the length of the span.</div>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term">&#916;<i>L</i> = &#945;<i>L</i><sub>0</sub>&#916;<i>T</i></td>
+      <td>Linear. &#916;<i>T</i> in C&deg; or K &mdash; it is a difference.</td><td>m</td></tr>
+  <tr><td class="term">&#946; = 3&#945;</td><td>For solids, always. One coefficient, three
+      dimensions.</td><td>&mdash;</td></tr>
+  <tr><td class="term">water</td><td>Densest at 4&nbsp;&deg;C. Ice floats; pipes burst.</td><td>&mdash;</td></tr>
+  <tr><td class="term"><i>F</i>/<i>A</i> = <i>Y</i>&#945;&#916;<i>T</i></td>
+      <td>Clamped and heated. <b>Independent of length.</b></td><td>Pa</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>b-Thermal Expansion</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>

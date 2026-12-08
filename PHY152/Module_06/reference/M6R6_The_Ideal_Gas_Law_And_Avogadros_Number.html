@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6R6 &mdash; The Ideal Gas Law and Avogadro&rsquo;s Number</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 6.  Tier B reference page, M6R6 of ten.
+     SOURCE: Kinetic Theory\Ideal Gas Law.pptx, 4 slides.
+
+     ⚠⚠ ERRATUM CORRECTED ON THE PAGE (triage §5 finding 4).  s3 writes
+     R = 8.314 J/K.  THE MOL IS MISSING - it is J/(mol.K).  k_b on the same
+     slide is right.  His OWN Kinetic Theory deck s2 writes 8.31 J/(mol.K)
+     correctly, which proves the slip.  Doubly worth fixing because his N6
+     makes a point of subscripting R by unit system.
+
+     ★ EVERYTHING COMPUTED: the mole cube's side is the cube root of 22.4 L
+     (28.19 cm = 11.10 in, his 28.2 / 11.1), and R is recovered as k_B N_A.
+     NOT REPRODUCED: the photograph of his classroom cube (s2) - F8 redraws it.
+     ⚠ s4 Review is empty but for the reference list (erratum 9).
+     ==================================================================
+     */
+
+  
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 6 &middot; Thermodynamics</span>
+    <span>Chapter 2 (University Physics Vol.&nbsp;2) &middot; Deck: Ideal Gas Law</span>
+  </div>
+
+<h1>The Ideal Gas Law and Avogadro&rsquo;s Number</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>A mole is a counting word, like a dozen. The ideal gas law comes in two forms &mdash; one counting molecules, one counting moles &mdash; and they are the same law, because <i>R</i> is just <i>k</i><sub>B</sub> multiplied by Avogadro's number.</div>
+
+<div class="tip"><span class="label">&#9888; Read this before anything else on the page</span><p>this page is written in <b>the convention PHY&nbsp;152 uses throughout</b>:</p><div class="mathblock"><div class="mathline"><b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b>&#160;&#160;&#160;&#160;<span style="font-size:.86em"><i>W</i> = work done <u>on</u> the system&#160;&#8901;&#160;<i>Q</i> = heat added <u>to</u> it&#160;&#8901;&#160;<b>both positive when energy comes in</b></span></div></div><p>This is the <b>chemistry and physical-chemistry convention</b>, and it is the one your course notes use. <b>The original slides this page is built from use the opposite one</b> &mdash; <i>&#916;E</i><sub>int</sub> = <i>Q</i> &minus; <i>W</i>, with <i>W</i> meaning the work done <u>by</u> the gas. <b>Every sign on this page has been flipped into ours.</b> If you open the original deck, expect <i>W</i> to carry the opposite sign; the translation is <i>W</i><sub>theirs</sub> = &minus;<i>W</i><sub>ours</sub>.</p><p><b>Why engineers and most physics textbooks flip it.</b> Those books are on their way to <b>heat engines</b>, where the quantity you are paying for is the work the gas <i>delivers</i>. Making that the positive one lets efficiency come out as <i>e</i> = <i>W</i>/<i>Q</i><sub>H</sub> &mdash; a ratio of two positive numbers with no minus sign to carry through every problem. We are studying the gas rather than the engine, so we count what goes <i>into</i> it, and the law reads as a plain sum. <b>Neither is more correct. It is bookkeeping.</b></p></div>
+
+<h2>1.&nbsp; A mole is a counting word</h2>
+
+<p>Nothing more mysterious than that. A dozen is twelve of something, a gross is 144 of something,
+   and a <b>mole</b> is 6.022 &times; 10<sup>23</sup> of something.</p>
+
+<div class="mathblock">
+  <div class="mathline"><i>N</i> = <i>n</i> &times; <i>N</i><sub>A</sub>&#160;&#160;&#160;&#160;<span style="font-size:.84em"><i>N</i> = molecules&#160;&#8901;&#160;<i>n</i> = moles</span></div>
+</div>
+
+<figure><svg viewBox="0 0 470 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cube holding one mole of gas at standard conditions: 22.4 litres, about 28 centimetres on a side, with the molar masses of four common gases beside it.">
+  <defs><marker id="a9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="a9h" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#d9534f"/></marker><marker id="a9c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#5b8dd6"/></marker><marker id="a9s" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#e8a33d"/></marker><marker id="a9g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker></defs>
+  <polygon points="150,56 286,56 330,12 194,12" fill="#eef3ee" stroke="#1d2b23" stroke-width="1.5"/>
+  <polygon points="286,56 330,12 330,148 286,192" fill="#e2eae3" stroke="#1d2b23" stroke-width="1.5"/>
+  <rect x="150" y="56" width="136" height="136" fill="#f7faf7" stroke="#1d2b23" stroke-width="1.6"/>
+  <text x="218.0" y="114.0" text-anchor="middle" font-size="15" font-weight="bold">1 MOLE</text>
+  <text x="218.0" y="136.0" text-anchor="middle" font-size="12.5">22.4 L at STP</text>
+  <text x="218.0" y="154.0" text-anchor="middle" font-size="11.5" fill="#5c6b62">6.022 &times; 10<tspan font-size="8" dy="-5">23</tspan><tspan dy="5"> molecules</tspan></text>
+  <line x1="150" y1="208" x2="286" y2="208" stroke="#2457b8" stroke-width="1.3" marker-start="url(#a9)" marker-end="url(#a9)"/>
+  <text x="218.0" y="226" text-anchor="middle" font-size="12.5" fill="#2457b8">28.2 cm&#160;&#160;(11.1 in)</text>
+  <text x="352" y="62" font-size="12.5">O&#8322; &#8201;=&#8201; 32.0 g</text>
+  <text x="352" y="83" font-size="12.5">N&#8322; &#8201;=&#8201; 28.0 g</text>
+  <text x="352" y="104" font-size="12.5">H&#8322; &#8201;=&#8201; 2.0 g</text>
+  <text x="352" y="125" font-size="12.5">He &#8201;=&#8201; 4.0 g</text>
+  <text x="235" y="250" text-anchor="middle" font-size="11.5" fill="#5c6b62">the side is not a measurement &#8212; it is the cube root of 22.4 L</text>
+</svg><figcaption>One mole of any gas at standard conditions occupies
+   22.4&nbsp;L &mdash; a cube about 28.2&nbsp;cm on a side.</figcaption></figure>
+
+<div class="tip"><span class="label">What that cube is for</span>It makes the number physical. A
+   box you could pick up holds 6.022 &times; 10<sup>23</sup> molecules of air &mdash; and if it held oxygen instead of
+   helium, the <b>count would be identical and the mass would be eight times larger</b>. That is
+   the whole of Avogadro's hypothesis in one object.</div>
+
+<table class="defs">
+  <tr><td class="term">O&#8322;</td><td>32.0 g</td><td>per mole</td></tr>
+  <tr><td class="term">N&#8322;</td><td>28.0 g</td><td>per mole</td></tr>
+  <tr><td class="term">H&#8322;</td><td>2.0 g</td><td>per mole</td></tr>
+  <tr><td class="term">He</td><td>4.0 g</td><td>per mole</td></tr>
+</table>
+
+<p class="why">The side length above is not a measurement. It is the cube root of 22.4&nbsp;L,
+   worked out at build time: 28.2&nbsp;cm, which is 11.1&nbsp;in.</p>
+
+<h2>2.&nbsp; Two forms of the same law</h2>
+
+<p>The slide calls them the physicist's and the chemist's versions. They are the same equation
+   counted two different ways &mdash; molecules, or moles.</p>
+
+<table class="grid">
+  <tr><th>Version</th><th>Law</th><th>Counts</th><th>Constant</th></tr>
+  <tr><td>physicist's</td><td><b><i>PV</i> = <i>Nk</i><sub>B</sub><i>T</i></b></td>
+      <td><i>N</i>, molecules</td>
+      <td><i>k</i><sub>B</sub> = 1.38 &times; 10<sup>&minus;23</sup> J/K</td></tr>
+  <tr><td>chemist's</td><td><b><i>PV</i> = <i>nRT</i></b></td>
+      <td><i>n</i>, moles</td>
+      <td><i>R</i> = 8.314 J/(mol&#8901;K)</td></tr>
+</table>
+
+<div class="tip"><span class="label">&#9888; A correction to the original slide</span>
+   <p>The slide writes the gas constant as <b><i>R</i> = 8.314 J/K</b>. <b>The mol is
+   missing</b> &mdash; it is <b>J/(mol&#8901;K)</b>, as written in the table above.</p>
+   <p>This is a slip rather than a belief: <i>k</i><sub>B</sub> on the same slide carries its units
+   correctly, and his own <i>Kinetic Theory</i> deck writes
+   <i>R</i> = 8.31 J/(mol&#8901;K) correctly. But the units are not decoration here &mdash;
+   <b>they are how you tell which of the two laws you are holding.</b> If <i>R</i> were really
+   J/K it would be interchangeable with <i>k</i><sub>B</sub>, and it is not.</p></div>
+
+<div class="tip"><span class="label">&#9733; The two constants are the same constant</span>
+   <p>Per molecule or per mole &mdash; the difference is exactly Avogadro's number:</p>
+   <div class="mathblock"><div class="mathline"><i>R</i> = <i>k</i><sub>B</sub> <i>N</i><sub>A</sub> = (1.38 &times; 10<sup>&minus;23</sup> J/K)(6.022 &times; 10<sup>23</sup> /mol) = <b>8.310 J/(mol&#8901;K)</b></div></div>
+   <p>which is 8.314 to the precision these values are quoted to. <b>So there is only one gas law.</b>
+   Pick whichever form matches what you were given: a mass and a molar mass means moles; a particle
+   count means molecules.</p></div>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term"><i>N</i><sub>A</sub></td><td>6.022 &times; 10<sup>23</sup> per mole. A counting word.</td><td>/mol</td></tr>
+  <tr><td class="term"><i>PV</i> = <i>nRT</i></td><td>Moles. <i>R</i> = 8.314 J/(mol&#8901;K).</td><td>&mdash;</td></tr>
+  <tr><td class="term"><i>PV</i> = <i>Nk</i><sub>B</sub><i>T</i></td><td>Molecules.
+      <i>k</i><sub>B</sub> = 1.38 &times; 10<sup>&minus;23</sup> J/K.</td><td>&mdash;</td></tr>
+  <tr><td class="term"><i>R</i> = <i>k</i><sub>B</sub><i>N</i><sub>A</sub></td>
+      <td>Why there is only one law.</td><td>&mdash;</td></tr>
+  <tr><td class="term"><i>T</i></td><td><b>Kelvin, always.</b> Both forms divide by
+      it.</td><td>K</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>Ideal Gas Law</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>

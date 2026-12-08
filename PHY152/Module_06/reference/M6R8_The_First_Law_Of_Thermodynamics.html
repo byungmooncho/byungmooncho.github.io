@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6R8 &mdash; The First Law of Thermodynamics</title>
+<style>
+  /* ==================================================================
+     FLCC Physics - PHY 152 - Module 6 (Thermodynamics)
+     Trevor deck conversion, Tier B reference page.  M6R8 of ten.
+
+     SOURCE: Thermodynamics\First Law of Thermodynamics.pptx, 10 slides.
+
+     ⚠⚠⚠ SIGN CONVENTION - THE WHOLE POINT OF THIS BUILD.
+     Cho's ruling, 2026-12-05: "Don't use Trevor's convention, use mine.
+     When you see these flipped sign convention, just flip them back and make
+     the thing my convention.  And mention somewhere it's visible and obvious
+     that the engineers use different convention."
+
+     Trevor's deck is built end to end on  dE_int = Q - W,  W = work done BY.
+     THIS PAGE IS WRITTEN IN  dU = W + Q,  W = work done ON, matching N9-N11
+     and his own ink.  W_Trevor = -W_Cho.  Every sign on s4, s6, s7, s8 and
+     s9 was flipped.  The earlier triage proposal (carry Trevor's convention
+     and mark the boundary) is SUPERSEDED by that ruling.
+
+     ★★ THE FLIP IMPROVES HIS OWN FIGURE, which is why F14 is the centrepiece.
+     On s7 Trevor's four-corner box has the HEAT corners agreeing with
+     "energy added / removed" and the WORK corners CROSSED - work done ON is
+     W < 0.  He calls his own signs "goofy" on that slide, in those words, and
+     notes that "some folks write dE_int = Q + W".  Those folks are us.  In
+     dU = W + Q nothing is crossed: in is +, out is -, on both sides.  F14 is
+     drawn so that reads straight off the page.
+
+     The engineering/physics convention is stated prominently near the TOP of
+     the page, with the reason (heat engines: make the delivered work the
+     positive one and efficiency is a ratio of positives).
+
+     ⚠ DECK DEFECTS recorded, not propagated (triage §5):
+       - s5: the Simple-English-Wikipedia screenshot is layered ON TOP of the
+         slide's own text and obscures it.  The text is recoverable from s6.
+       - s1 objectives are real; three other decks in this module ship "1. To".
+     NOT REPRODUCED: the Wikipedia screenshot (s5) and the OpenStax Carnot
+     four-step raster (s10) - the page says in words what each showed, and
+     the Carnot cycle belongs to M6R9 where it is drawn fresh.
+
+     REFERENCES ARE LEAVES (playbook Step 5a) - no link to any note page.
+     Never framed, so no wrapper.
+     ================================================================== */
+
+  
+  :root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --blue:#2457b8; --red:#c0392b; --violet:#6b4ea8;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.25; margin:1rem 0 .25rem; font-weight:700; }
+  .byline{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; color:var(--muted); margin:0 0 1rem; }
+  .byline a{ color:var(--green); }
+  h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+  h3{ font-size:1.08rem; margin:1.4rem 0 .4rem; font-weight:700; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; color:var(--green-deep); }
+  a{ color:var(--green); }
+
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green); padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.25rem;
+  }
+
+  .tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+  .tip .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+
+  .known{ background:#f4f8f5; border:1px dashed var(--green); border-radius:8px; padding:.75rem 1rem; margin:1.3rem 0; font-size:.98rem; }
+  .known .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green-deep); font-weight:700; display:block; margin-bottom:.2rem; }
+
+  .check{ border:1px solid var(--rule); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.5rem 0; background:#f7f9fd; }
+  .check .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; display:block; margin-bottom:.25rem; }
+  .check .q{ font-weight:700; margin:0 0 .5rem; }
+  .check .ans{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.9rem; color:var(--green-deep); border-top:1px solid var(--rule); padding-top:.5rem; margin-top:.2rem; }
+  .check .ans b{ color:var(--green-deep); }
+
+  table.defs{ border-collapse:collapse; margin:1rem 0; width:100%; }
+  table.defs td{ padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.defs td.term{ font-weight:700; white-space:nowrap; text-align:right; width:9.5rem; color:var(--green-deep); }
+  table.defs td.eq{ width:1.5rem; text-align:center; color:var(--muted); }
+  table.defs em{ color:var(--muted); }
+
+  table.grid{ border-collapse:collapse; width:100%; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  table.grid th, table.grid td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* math */
+  .m{ font-family:"Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-style:italic; }
+  .m .up{ font-style:normal; }
+  .up{ font-size:.72em; line-height:0; vertical-align:super; font-style:normal; }
+  table.grid th .m, table.grid th .up, table.grid th .nocaps,
+  table.defs .term .m, .mathblock .head .m{ text-transform:none; }
+  sub{ font-size:.72em; line-height:0; }
+  .mathblock{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.4rem 0; }
+  .mathblock .head{ background:var(--green-soft); color:var(--green-deep); padding:.55rem 1.1rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-weight:600; font-size:.95rem; }
+  .mathblock .body{ padding:.8rem 1.1rem 1rem; overflow-x:auto; }
+  .mathline{ font-size:1.12rem; line-height:2.1; }
+  .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); margin:.3rem 0 0; }
+  .frac{ display:inline-block; vertical-align:middle; text-align:center; margin:0 .25em; line-height:1.15; }
+  .frac .top{ display:block; padding:0 .3em .1em; border-bottom:1.5px solid currentColor; }
+  .frac .bot{ display:block; padding:.1em .3em 0; }
+
+  /* figures */
+  figure{ margin:1.2rem 0; }
+  figure svg{ display:block; width:100%; height:auto; max-width:640px; margin:0 auto; }
+  figure svg.sq{ max-width:340px; }
+  figcaption{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); text-align:center; margin-top:.4rem; }
+  svg text{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:13px; fill:var(--ink); }
+  svg text.lbl{ font-family:"Cambria Math", Cambria, "Times New Roman", serif; font-style:italic; font-size:15px; }
+  svg text.sm{ font-size:11px; fill:var(--muted); }
+
+  .refs{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.88rem; color:var(--muted); }
+  .refs li{ margin:.3rem 0; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<div class="note-wrap">
+
+<div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>Module 6 &middot; Thermodynamics</span>
+    <span>Chapter 3 (University Physics Vol.&nbsp;2) &middot; Deck: First Law of Thermodynamics</span>
+  </div>
+
+<h1>The First Law of Thermodynamics</h1>
+
+<p class="byline">Web version of the lecture slides by Dr. H. Trevor Johnson-Steigelman
+     (<a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">Physics This Week</a>),
+     adapted for PHY&nbsp;152.</p>
+
+<div class="synopsis"><span class="label">The idea</span>Conservation of energy, with every way of moving energy switched off but two: heat it, or do work on it. The whole page is bookkeeping &mdash; and the sign box at the centre of it reads cleanly only in one of the two conventions in circulation.</div>
+
+<div class="tip"><span class="label">&#9888; Read this before anything else on the page</span><p>this page is written in <b>the convention PHY&nbsp;152 uses throughout</b>:</p><div class="mathblock"><div class="mathline"><b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b>&#160;&#160;&#160;&#160;<span style="font-size:.86em"><i>W</i> = work done <u>on</u> the system&#160;&#8901;&#160;<i>Q</i> = heat added <u>to</u> it&#160;&#8901;&#160;<b>both positive when energy comes in</b></span></div></div><p>This is the <b>chemistry and physical-chemistry convention</b>, and it is the one your course notes use. <b>The original slides this page is built from use the opposite one</b> &mdash; <i>&#916;E</i><sub>int</sub> = <i>Q</i> &minus; <i>W</i>, with <i>W</i> meaning the work done <u>by</u> the gas. <b>Every sign on this page has been flipped into ours.</b> If you open the original deck, expect <i>W</i> to carry the opposite sign; the translation is <i>W</i><sub>theirs</sub> = &minus;<i>W</i><sub>ours</sub>.</p><p><b>Why engineers and most physics textbooks flip it.</b> Those books are on their way to <b>heat engines</b>, where the quantity you are paying for is the work the gas <i>delivers</i>. Making that the positive one lets efficiency come out as <i>e</i> = <i>W</i>/<i>Q</i><sub>H</sub> &mdash; a ratio of two positive numbers with no minus sign to carry through every problem. We are studying the gas rather than the engine, so we count what goes <i>into</i> it, and the law reads as a plain sum. <b>Neither is more correct. It is bookkeeping.</b></p></div>
+
+<h2>1.&nbsp; Two bodies in contact</h2>
+
+<p>Put two things at different temperatures together and energy moves from the hotter to the cooler
+   until both sit at one temperature. Nothing in that is surprising; what matters is <b>where</b>
+   the common temperature lands.</p>
+
+<figure><svg viewBox="0 0 470 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bodies at different temperatures brought into contact settle at a common final temperature lying between the two.">
+  <defs><marker id="ah" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="ahg" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker><marker id="ahr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#c0392b"/></marker></defs>
+  <rect x="34" y="40" width="78" height="86" fill="#e8a0a0" stroke="#1d2b23" stroke-width="1.4"/>
+  <rect x="112" y="40" width="78" height="86" fill="#9fb8e0" stroke="#1d2b23" stroke-width="1.4"/>
+  <text x="73" y="90" text-anchor="middle" font-size="17" font-style="italic">T<tspan font-size="11" dy="4">1</tspan></text>
+  <text x="151" y="90" text-anchor="middle" font-size="17" font-style="italic">T<tspan font-size="11" dy="4">2</tspan></text>
+  <text x="112" y="146" text-anchor="middle" font-size="13"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3"> &gt; </tspan><tspan font-style="italic">T</tspan><tspan font-size="10" dy="3">2</tspan></text>
+  <line x1="206" y1="83" x2="256" y2="83" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="231" y="74" text-anchor="middle" font-size="11.5" fill="#5c6b62">in contact</text>
+  <rect x="274" y="40" width="156" height="86" fill="#c6a8d4" stroke="#1d2b23" stroke-width="1.4"/>
+  <text x="352" y="90" text-anchor="middle" font-size="17" font-style="italic">T<tspan font-size="11" dy="4">f</tspan></text>
+  <text x="352" y="146" text-anchor="middle" font-size="13"><tspan font-style="italic">T</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3"> &gt; </tspan><tspan font-style="italic">T</tspan><tspan font-size="10" dy="3">f</tspan><tspan dy="-3"> &gt; </tspan><tspan font-style="italic">T</tspan><tspan font-size="10" dy="3">2</tspan></text>
+</svg><figcaption>The final temperature is not the average. It depends on both specific
+   heats and both masses &mdash; which is the whole content of a calorimetry problem.</figcaption></figure>
+
+<p class="why">The deck opens with the <b>zeroth law</b> &mdash; if A and B are each in equilibrium
+   with C, then A and B are in equilibrium with each other &mdash; which is what makes
+   &ldquo;temperature&rdquo; a well-defined thing to measure. It is drawn and discussed on
+   <b>M6R1</b>, so this page does not repeat it.</p>
+
+<h2>2.&nbsp; Where the first law comes from</h2>
+
+<p>Trevor's best slide in this deck is the one that does not look like a first-law slide at all. He
+   writes the <b>whole</b> energy budget of a system and then strikes out everything that is not
+   moving:</p>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>E</i> = &#916;<i>U</i><sub>grav</sub> + &#916;<i>K</i> + &#916;<i>U</i><sub>sound</sub> + &#916;<i>U</i><sub>chem</sub> + &#916;<i>E</i><sub>em</sub> + &#916;<i>E</i><sub>thermal</sub></div>
+</div>
+
+<p>For a sealed cylinder of gas sitting on a bench, the first five are all zero: it is not being
+   raised, not being accelerated, not ringing, not reacting, not being irradiated. One term is left,
+   and <b>the first law is simply that term's budget</b>:</p>
+
+<div class="mathblock">
+  <div class="mathline">&#916;<i>U</i> = <i>W</i> + <i>Q</i></div>
+</div>
+
+<div class="tip"><span class="label">Why that framing is worth keeping</span>The first law can look
+   like a new principle you have to accept. It is not. It is <b>conservation of energy</b>, already
+   familiar, with every channel but the thermal one switched off &mdash; and with the two surviving
+   ways in named: <b>do work on it, or heat it</b>.</div>
+
+<h2>3.&nbsp; &#9733; The signs, and why ours are not goofy</h2>
+
+<p>This is the slide the deck is built around, and it is where the two conventions part company.</p>
+
+<figure><svg viewBox="0 0 470 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A four-corner sign box around Delta U equals W plus Q. Heat added and work done on the gas are both positive and drawn as arrows in at the top; heat removed and work done by the gas are both negative and drawn as arrows out at the bottom.">
+  <defs><marker id="ah" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="ahg" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker><marker id="ahr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#c0392b"/></marker></defs>
+  <rect x="150" y="74" width="172" height="74" rx="6" fill="#f3f8f4" stroke="#1d2b23" stroke-width="2"/>
+  <text x="236.0" y="120" text-anchor="middle" font-size="21" font-weight="bold">&#916;<tspan font-style="italic">U</tspan> = <tspan font-style="italic">W</tspan> + <tspan font-style="italic">Q</tspan></text>
+  <line x1="104" y1="56" x2="142" y2="82" stroke="#1e6b3c" stroke-width="2.6" marker-end="url(#ahg)"/>
+  <line x1="366" y1="56" x2="330" y2="82" stroke="#1e6b3c" stroke-width="2.6" marker-end="url(#ahg)"/>
+  <line x1="142" y1="140" x2="104" y2="188" stroke="#c0392b" stroke-width="2.6" marker-end="url(#ahr)"/>
+  <line x1="330" y1="140" x2="366" y2="188" stroke="#c0392b" stroke-width="2.6" marker-end="url(#ahr)"/>
+  <text x="66" y="28" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1e6b3c">heat added TO the gas</text><text x="66" y="46" text-anchor="start" font-size="15" fill="#1e6b3c"><tspan font-style="italic">Q</tspan> &gt; 0</text>
+  <text x="404" y="28" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1e6b3c">work done ON the gas</text><text x="404" y="46" text-anchor="end" font-size="15" fill="#1e6b3c"><tspan font-style="italic">W</tspan> &gt; 0</text>
+  <text x="66" y="206" text-anchor="start" font-size="12.5" font-weight="bold" fill="#c0392b">heat removed FROM it</text><text x="66" y="224" text-anchor="start" font-size="15" fill="#c0392b"><tspan font-style="italic">Q</tspan> &lt; 0</text>
+  <text x="404" y="206" text-anchor="end" font-size="12.5" font-weight="bold" fill="#c0392b">work done BY the gas</text><text x="404" y="224" text-anchor="end" font-size="15" fill="#c0392b"><tspan font-style="italic">W</tspan> &lt; 0</text>
+  <text x="235" y="246" text-anchor="middle" font-size="12.5" fill="#1e6b3c" font-weight="bold">energy IN at the top, energy OUT at the bottom &#8212; nothing is crossed</text>
+</svg><figcaption>The four ways energy crosses the boundary, with the sign each one carries
+   in <b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b>.</figcaption></figure>
+
+<div class="tip"><span class="label">&#9733;&#9733; What the flip actually buys you</span>
+   <p>On the original slide the heat corners behave &mdash; added is positive, removed is negative
+   &mdash; but <b>the work corners are crossed</b>: work done <i>on</i> the gas is
+   <i>W</i>&nbsp;&lt;&nbsp;0, work done <i>by</i> it is <i>W</i>&nbsp;&gt;&nbsp;0. Trevor says so
+   himself on the slide, in his own word: the work signs are
+   <b>&ldquo;goofy&rdquo;</b>. They have to be, because the minus sign in
+   <i>Q</i>&nbsp;&minus;&nbsp;<i>W</i> flips them back again on the way into the law.</p>
+   <p><b>In our convention nothing is crossed.</b> Every arrow pointing <i>in</i> is positive, every
+   arrow pointing <i>out</i> is negative, on both sides of the box, and the law adds them up. That
+   is the one practical reason to prefer it while you are learning: <b>you can read the sign off the
+   direction of the arrow and never think about it again.</b></p></div>
+
+<table class="grid">
+  <tr><th>What is happening</th><th>Term</th><th>Sign here</th><th>Sign in the original deck</th></tr>
+  <tr><td>heat added <u>to</u> the gas</td><td><i>Q</i></td><td><b>+</b></td><td>+</td></tr>
+  <tr><td>heat removed <u>from</u> the gas</td><td><i>Q</i></td><td><b>&minus;</b></td><td>&minus;</td></tr>
+  <tr><td>work done <u>on</u> the gas (compression)</td><td><i>W</i></td><td><b>+</b></td><td>&minus;</td></tr>
+  <tr><td>work done <u>by</u> the gas (expansion)</td><td><i>W</i></td><td><b>&minus;</b></td><td>+</td></tr>
+</table>
+
+<p class="why">Only the two work rows move. <i>Q</i> means the same thing in both conventions, which
+   is why heat problems never feel ambiguous and work problems do.</p>
+
+<h2>4.&nbsp; Work done on, work done by</h2>
+
+<p>Work on a gas is ordinary mechanical work, <i>W</i> = <i>F</i><i>d</i>&#8201;cos&#8201;&#952; done
+   at the piston face. The only question is which way the piston moved relative to the force.</p>
+
+<figure><svg viewBox="0 0 470 174" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two cylinders. On the left an external force pushes the piston in, compressing the gas, and the work done on the gas is positive. On the right the gas pushes the piston out and the work is negative.">
+  <defs><marker id="ah" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1d2b23"/></marker><marker id="ahg" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#1e6b3c"/></marker><marker id="ahr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 9,3.5 0,7" fill="#c0392b"/></marker></defs>
+  <rect x="14" y="20" width="150" height="72" fill="#dfe9f5" stroke="#1d2b23" stroke-width="1.6"/>
+  <rect x="120" y="23" width="12" height="66" fill="#9aa5ad" stroke="#1d2b23" stroke-width="1.2"/>
+  <rect x="132" y="49.0" width="78" height="14" fill="#b9c3cb" stroke="#1d2b23" stroke-width="1.2"/>
+  <line x1="178" y1="40" x2="136" y2="40" stroke="#c0392b" stroke-width="2.4" marker-end="url(#ahr)"/>
+  <text x="148" y="33" text-anchor="middle" font-size="13" font-weight="bold" font-style="italic" fill="#c0392b">F</text>
+  <line x1="130" y1="76" x2="94" y2="76" stroke="#2457b8" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="112" y="70" text-anchor="middle" font-size="12" font-style="italic" fill="#2457b8">d</text>
+  <text x="14" y="114" font-size="12.5" font-weight="bold">compression: you push the piston in</text>
+  <text x="14" y="132" font-size="13" fill="#1e6b3c"><tspan font-style="italic">W</tspan> &gt; 0</text>
+  <rect x="252" y="20" width="150" height="72" fill="#dfe9f5" stroke="#1d2b23" stroke-width="1.6"/>
+  <rect x="324" y="23" width="12" height="66" fill="#9aa5ad" stroke="#1d2b23" stroke-width="1.2"/>
+  <rect x="336" y="49.0" width="112" height="14" fill="#b9c3cb" stroke="#1d2b23" stroke-width="1.2"/>
+  <line x1="320" y1="40" x2="364" y2="40" stroke="#c0392b" stroke-width="2.4" marker-end="url(#ahr)"/>
+  <text x="352" y="33" text-anchor="middle" font-size="13" font-weight="bold" font-style="italic" fill="#c0392b">F</text>
+  <line x1="298" y1="76" x2="334" y2="76" stroke="#2457b8" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="316" y="70" text-anchor="middle" font-size="12" font-style="italic" fill="#2457b8">d</text>
+  <text x="252" y="114" font-size="12.5" font-weight="bold">expansion: the gas pushes it out</text>
+  <text x="252" y="132" font-size="13" fill="#c0392b"><tspan font-style="italic">W</tspan> &lt; 0</text>
+  <text x="235" y="160" text-anchor="middle" font-size="12.5"><tspan font-style="italic">W</tspan> = &minus;<tspan font-style="italic">P</tspan>&#916;<tspan font-style="italic">V</tspan>&#160;&#160;&#160;&#160;<tspan fill="#5c6b62">&#8212; the volume falls when you compress, so &#916;<tspan font-style="italic">V</tspan> &lt; 0 and </tspan><tspan font-style="italic">W</tspan><tspan fill="#5c6b62"> &gt; 0</tspan></text>
+</svg><figcaption>Push the piston in and you are adding energy; let the gas push it out and
+   it is spending its own.</figcaption></figure>
+
+<div class="tip"><span class="label">The sanity check that always works</span>Forget the formula for
+   a second and ask: <b>did the gas gain energy or lose it?</b> Compressing it with no heat flow
+   makes it hotter, so <i>W</i> must be positive. A gas expanding against a piston with no heat flow
+   cools, so <i>W</i> must be negative. <b>The physics tells you the sign; the formula only has to
+   agree with it.</b></div>
+
+<div class="tip"><span class="label">&#9888; One place the original reads strangely</span>The deck
+   says, correctly in its own convention, that &ldquo;the work done on a system is negative &mdash;
+   however, since the sign in front of <i>W</i> in the first law is negative, doing work on the
+   system <i>increases</i> the energy of the system.&rdquo; Two minus signs cancelling to say
+   something obvious is exactly the friction this page removes: <b>here, doing work on the system
+   increases its energy because <i>W</i> is positive and the law is a sum.</b></div>
+
+<h2>5.&nbsp; The law, stated</h2>
+
+<div class="mathblock">
+  <div class="mathline"><b>&#916;<i>U</i> = <i>W</i> + <i>Q</i></b></div>
+</div>
+
+<table class="defs">
+  <tr><td class="term">&#916;<i>U</i></td><td>Change in the internal energy of the system. For an
+      ideal gas this is a change in temperature and nothing else.</td><td>J</td></tr>
+  <tr><td class="term"><i>W</i></td><td>Work done <u>on</u> the system. Positive when you compress
+      it.</td><td>J</td></tr>
+  <tr><td class="term"><i>Q</i></td><td>Heat added <u>to</u> the system. Positive when you heat
+      it.</td><td>J</td></tr>
+</table>
+
+<p class="why">The deck adds a parenthetical worth passing on: <b>&#916;</b> belongs on <i>U</i> but
+   not on <i>Q</i> and <i>W</i>. Internal energy is a property the system <i>has</i>, so it can
+   change by an amount. Heat and work are not things a system has &mdash; they are energy
+   <i>in transit</i>, and a transfer has a size, not a change.</p>
+
+<p class="why">Trevor's s5 shows a Simple&nbsp;English&nbsp;Wikipedia screenshot of the first-law
+   article, and opens with the joke that &ldquo;the first law of thermodynamics is that you do not
+   talk about thermodynamics.&rdquo; The screenshot is third-party and is not reproduced; the
+   statement it quoted is the one in the box above, written the other way round.</p>
+
+<h2>What to carry out of this page</h2>
+
+<table class="defs">
+  <tr><td class="term">&#916;<i>U</i> = <i>W</i> + <i>Q</i></td><td>The first law in
+      <b>this course's convention</b>. Both terms positive when energy comes in.</td><td>J</td></tr>
+  <tr><td class="term">signs</td><td>Arrow in, positive. Arrow out, negative. On both sides.</td><td>&mdash;</td></tr>
+  <tr><td class="term"><i>W</i> = &minus;<i>P</i>&#916;<i>V</i></td><td>At constant pressure.
+      Compression lowers <i>V</i>, so <i>W</i> &gt; 0.</td><td>J</td></tr>
+  <tr><td class="term">other books</td><td><i>&#916;E</i><sub>int</sub> = <i>Q</i> &minus; <i>W</i>
+      with <i>W</i> done <u>by</u> &mdash; most physics texts, all engineering thermo, and the
+      original of this deck. <b><i>W</i><sub>theirs</sub> = &minus;<i>W</i><sub>ours</sub></b>.</td><td>&mdash;</td></tr>
+</table>
+
+<footer>
+    This page is adapted from the presentation <em>First Law of Thermodynamics</em> by
+    <a href="https://www.physicsthisweek.com/" target="_blank" rel="noopener">H. Trevor Johnson-Steigelman</a>,
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+    <b>The sign convention has been converted to the one used throughout PHY 152.</b>
+    This adaptation is likewise shared under CC BY-NC-SA 4.0 &middot;
+    Adapted for PHY 152 by Dr. Byungmoon Cho &middot; FLCC Physics
+  </footer>
+
+</div>
+
+<script>
+/* Reports this page's height to a Brightspace wrapper so the iframe auto-fits (V4 reporter).
+   This page is reached by link, not framed, so the reporter is inert here - it is kept so the
+   page behaves if it is ever embedded. */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+</body>
+</html>
