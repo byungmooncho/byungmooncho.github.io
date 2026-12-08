@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 N5 &mdash; Springs and Simple Pendulums</title>
+<style>
+  /* FLCC Physics note page — Module 1, Oscillations, Waves and Sound, Note 5
+     "Springs, Simple Pendulums, and Damped Oscillations – Examples of Oscillatory Motion".
+
+     PROVENANCE AND COURSE NAMES LIVE IN THE LOG ENTRY, NOT HERE.
+     Build record: Logs\LOG_ENTRY_2026-10-21d_M1_N5_Built.md.
+
+     *** NO CALC FENCE ON THIS PAGE, AND THAT IS A DEFERRED DECISION, NOT AN OVERSIGHT. ***
+     This note is calculus end to end: three second-order differential equations, each
+     solved rather than asserted.  Deleting the calculus would leave the three results
+     and none of the arguments, which is the case the standing rule says to write a
+     separate single-course note for — except that the mirror has NO per-note exclusion:
+     it takes every M*_N*.html in the directory that is not a wrapper, handout or key.
+     Cho's call 2026-10-21 was to build unfenced and settle the partner course when it
+     is actually started.
+
+     SO THERE IS A LIVE TRAP HERE.  Running the mirror over this module before that is
+     settled produces a partner-course page full of calculus.  Until the decision is
+     made, run the mirror on named files, not on the directory.  This is recorded in the
+     log entry and in project memory.
+
+     SOURCE.  Dr. Cho's own guided note, 2025 Spring.  THREE pages, Mode B: the printed
+     master carries the header, the title, a one-line synopsis and three section labels
+     ("Spring Oscillation:", "Simple Pendulum", "Damped Oscillation") and NOTHING else.
+     332/175/178 printed chars per page against 1133 live strokes.  Every equation,
+     every figure and every annotation on this page is a transcription of that ink.
+
+     THE .docx IS A DIFFERENT LESSON.  The Word master of this same note carries 726
+     pen strokes which are NOT this derivation — they are a worked 500 g block example,
+     inked the same evening on the same printed sheet.  That is Note 6, split off
+     2026-10-21.  Do not merge them.
+
+     THE THREE FIGURES EXIST ONLY IN THE INK — the master prints none.  See figs_m1n2a.py
+     for what was read off the drawing and what the skeleton variants keep.
+
+     HIS SYNOPSIS SAYS "Springs, and simple pendulums" AND DOES NOT MENTION DAMPING,
+     although the note covers it.  Left as he wrote it.
+
+     NO HTML TAGS INSIDE <text>: bold inside a figure is <tspan font-weight="700">.
+     ================================================================== */
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.75rem; line-height:1.22; margin:1rem 0 .25rem; font-weight:700; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.05rem; margin:1.4rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{
+    background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0;
+  }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem;
+  }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; display:block; margin-bottom:.4rem; }
+
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+
+  .disp{ display:block; margin:.6rem 0 .8rem; text-align:center; font-size:1.08rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ol.tasks{ list-style:decimal; } ol.tasks > li{ margin:.6rem 0; }
+
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .eq .why{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; color:var(--muted); margin-left:.6rem; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600; padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+
+  .ahead{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; border-top:1px solid var(--rule); padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  .callback{ border:1.5px dashed var(--green); border-radius:8px; background:#fbfdfc; padding:.9rem 1.1rem; margin:1.6rem 0; }
+  .callback .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .callback p{ margin:0; }
+
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none; color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; }
+  .pe.lp li{ margin:.32rem 0; }
+  .pe.lp b{ color:var(--green); }
+  .btn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem; border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer; margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule); border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.ok{ color:var(--green-deep); } .ticket .qfb.no{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+</style>
+</head>
+<body>
+<div class="note-wrap">
+
+<div class="eyebrow"><span><strong>FLCC Physics</strong></span><span>Module 1 &middot; Oscillations, Waves and Sound</span><span>Note 5</span></div>
+<h1>Springs and Simple Pendulums &mdash; Examples of Oscillatory Motion</h1>
+
+<div class="synopsis"><span class="label">Synopsis</span>We explore a few examples of oscillatory motions: Springs, and simple
+pendulums.</div>
+
+<div class="hook"><span class="label">Before you read on &mdash; predict</span><p>A pendulum clock keeps time by swinging a bob on a
+string.&nbsp; Three things you could change: <b>use a heavier bob</b>, <b>use a longer string</b>, <b>take it up a mountain</b>.&nbsp; Which
+of those change how long a swing takes?&nbsp; Write down your three answers before you read on.&nbsp; One of them catches almost
+everybody.</p></div>
+
+<div class="pe lp"><span class="label">Performance expectations</span>
+<ol>
+<li><b>Solve</b> the spring equation of motion and obtain &omega; = &radic;(<i>k</i>/<i>m</i>).</li>
+<li><b>Show</b> that a pendulum at small angles is simple harmonic, with &omega; = &radic;(<i>g</i>/<i>L</i>).</li>
+<li><b>State</b> the small-angle approximation and say at what angle it stops being safe.</li>
+<li><b>Explain</b> why a pendulum&rsquo;s period does not depend on the mass of the bob where a spring&rsquo;s does.</li>
+</ol></div>
+
+<h2>Spring Oscillation</h2>
+<p>Note 4 got as far as <i>ma</i> = &minus;<i>kx</i>: the force is proportional to the displacement.&nbsp; That is a statement about the
+system, and it is not yet a statement about <i>time</i> &mdash; nothing in it says how long a swing takes.&nbsp; Getting the period out
+means treating the acceleration as what it is, the second derivative of position, and then <b>solving</b> the result rather than
+describing it.</p>
+
+<ol class="items tasks">
+  <li>Write the acceleration as a derivative of position, in two steps, and so turn <i>a</i> = &minus;(<i>k</i>/<i>m</i>)<i>x</i> into an
+  equation of motion.&nbsp; What kind of equation is it?</li>
+  <li>Guess a solution of the form <i>x</i>(<i>t</i>) = <i>A</i> cos(&omega;<i>t</i> + &phi;<sub>0</sub>), where <i>A</i>, &omega; and
+  &phi;<sub>0</sub> are constants.&nbsp; Differentiate it once to get <i>v</i>, and again to get <i>a</i>.</li>
+  <li>Put your expression for <i>a</i> back into the equation of motion and cancel what you can.&nbsp; What does &omega; have to be?</li>
+  <li>Turn &omega; into a frequency.&nbsp; What happens to <i>f</i> if the spring is stiffer?&nbsp; If the mass is larger?</li>
+</ol>
+<div class="rev"><button class="rbtn" aria-expanded="false" aria-controls="rev1" data-label="Show the working">Show the working</button><div class="rbody" id="rev1" hidden><div class="eq">
+  <span class="step">1)&nbsp; <i>v</i> = d<i>x</i>/d<i>t</i>, so <i>a</i> = d<i>v</i>/d<i>t</i> = (d/d<i>t</i>)(d<i>x</i>/d<i>t</i>) =
+  <b>d&sup2;<i>x</i>/d<i>t</i>&sup2;</b>.&nbsp; So</span>
+  <span class="step" style="text-align:center;font-size:1.12rem"><b>d&sup2;<i>x</i>/d<i>t</i>&sup2; =
+  &minus;(<i>k</i>/<i>m</i>)<i>x</i></b></span>
+  <span class="step">which is the <b>equation of motion</b> &mdash; a <b>second-order differential equation</b>: it relates a function to
+  its own second derivative.</span>
+  <span class="step">2)&nbsp; <b>Guess a solution!</b>&nbsp; With <i>x</i>(<i>t</i>) = <i>A</i> cos(&omega;<i>t</i> + &phi;<sub>0</sub>):</span>
+  <span class="step">d<i>x</i>/d<i>t</i> = <i>v</i> = &minus;<i>A</i>&omega; sin(&omega;<i>t</i> + &phi;<sub>0</sub>)</span>
+  <span class="step">d&sup2;<i>x</i>/d<i>t</i>&sup2; = d<i>v</i>/d<i>t</i> = <i>a</i> = <b>&minus;<i>A</i>&omega;&sup2;
+  cos(&omega;<i>t</i> + &phi;<sub>0</sub>)</b> <span class="why">&mdash; which is &minus;&omega;&sup2; times the <i>x</i> you started with.
+  That is the whole reason the guess works.</span></span>
+  <span class="step">3)&nbsp; Since <i>a</i> = &minus;(<i>k</i>/<i>m</i>)<i>x</i>:</span>
+  <span class="step">&minus;<i>A</i>&omega;&sup2; cos(&omega;<i>t</i>+&phi;<sub>0</sub>) =
+  &minus;(<i>k</i>/<i>m</i>)&thinsp;<i>A</i> cos(&omega;<i>t</i>+&phi;<sub>0</sub>)</span>
+  <span class="step">The amplitude and the cosine are the same on both sides and cancel, leaving &omega;&sup2; = <i>k</i>/<i>m</i>:</span>
+  <span class="step" style="text-align:center;font-size:1.12rem"><b>&omega; = &radic;(<i>k</i>/<i>m</i>)</b></span>
+  <span class="step">4)&nbsp; &omega; = 2&pi;<i>f</i>, so <b><i>f</i> = (1/2&pi;)&radic;(<i>k</i>/<i>m</i>)</b>.&nbsp; <b>Stiffer spring,
+  <i>f</i> high.&nbsp; Larger mass, <i>f</i> low.</b>&nbsp; <span class="why">&mdash; and notice what is missing: no amplitude. How far
+  you pull it does not change how often it oscillates.</span></span>
+</div></div></div>
+
+<h2>Simple Pendulum</h2>
+<p>The same question for a different restoring force.&nbsp; A bob on a string of length <i>L</i>, pulled aside through an angle &theta;:
+there is no spring here, so what pulls it back?&nbsp; Gravity does &mdash; but only the part of it that lies <i>along the arc</i>.&nbsp; The
+string takes care of the rest.</p>
+
+<div class="fig">
+<svg viewBox="0 0 700 400" role="img" aria-label="A simple pendulum: a bob on a string of length L hanging from a ceiling, displaced through an angle theta from the vertical.">
+<defs><marker id="n2a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1636c8"/></marker><marker id="n2a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="n2a-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f8ea8"/></marker><marker id="n2a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker></defs>
+<line x1="150" y1="40" x2="450" y2="40" stroke="#1d2b23" stroke-width="3"/>
+<line x1="150" y1="40" x2="142" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="170" y1="40" x2="162" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="190" y1="40" x2="182" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="210" y1="40" x2="202" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="230" y1="40" x2="222" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="250" y1="40" x2="242" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="270" y1="40" x2="262" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="290" y1="40" x2="282" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="310" y1="40" x2="302" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="330" y1="40" x2="322" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="350" y1="40" x2="342" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="370" y1="40" x2="362" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="390" y1="40" x2="382" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="410" y1="40" x2="402" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="430" y1="40" x2="422" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="450" y1="40" x2="442" y2="31" stroke="#1d2b23" stroke-width="1.2"/>
+<line x1="300" y1="40" x2="300" y2="296" stroke="#1636c8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<line x1="300" y1="40" x2="428.6" y2="230.7" stroke="#1636c8" stroke-width="2.2"/>
+<circle cx="428.6" cy="230.7" r="17" fill="#fff" stroke="#1636c8" stroke-width="2.4"/>
+<path d="M 300 270 A 230 230 0 0 0 428.6 230.7" fill="none" stroke="#0f8ea8" stroke-width="2"/>
+<path d="M 300 102 A 62 62 0 0 0 334.7 91.4" fill="none" stroke="#1636c8" stroke-width="2"/>
+<text x="314" y="118" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="17" fill="#1636c8" font-style="italic">&theta;</text>
+<text x="380.3071838991359" y="129.3393208438298" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="17" fill="#1636c8" font-style="italic">L</text>
+<text x="150" y="150" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="16" fill="#1636c8"><tspan font-style='italic'>s</tspan> = &theta;<tspan font-style='italic'>L</tspan></text>
+<text x="150" y="192" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="16" fill="#1636c8">&theta; = <tspan font-style='italic'>s</tspan>/<tspan font-style='italic'>L</tspan></text>
+<text x="214" y="278" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="14" fill="#0f8ea8">d<tspan font-style='italic'>s</tspan></text>
+<text x="280" y="314" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="16" fill="#0f8ea8"><tspan font-style='italic'>s</tspan></text>
+<line x1="428.6" y1="230.7" x2="389.5" y2="172.6" stroke="#b3261e" stroke-width="2.4" marker-end="url(#n2a-red)"/>
+<text x="397.4708645553195" y="176.64601160880665" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="16" fill="#b3261e" font-style="italic">T</text>
+<line x1="428.6" y1="230.7" x2="428.6" y2="304.7" stroke="#b3261e" stroke-width="2.4" marker-end="url(#n2a-red)"/>
+<text x="440.6143677982718" y="282.6786416876596" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="16" fill="#b3261e" font-style="italic">F<tspan font-size='11' baseline-shift='-4'>g</tspan></text>
+<line x1="428.6" y1="230.7" x2="463.3" y2="282.1" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#n2a-red)"/>
+<text x="473.2843278134581" y="284.0789711860721" text-anchor="start" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="15" fill="#b3261e">(F<tspan font-size='11' baseline-shift='-4'>g</tspan>)<tspan font-size='11' baseline-shift='-4'>r</tspan></text>
+<marker id="n2a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker>
+<line x1="428.6" y1="230.7" x2="363.9" y2="274.3" stroke="#c77b1f" stroke-width="2.6" marker-end="url(#n2a-amber)"/>
+<ellipse cx="333.9" cy="318.3" rx="106" ry="27" fill="#fffbe9" stroke="#c77b1f" stroke-width="2"/>
+<text x="333.94943713897857" y="324.2956881583778" text-anchor="middle" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="15" fill="#1d2b23">(F<tspan font-size='11' baseline-shift='-4'>g</tspan>)<tspan font-size='11' baseline-shift='-4'>t</tspan> = &minus;F<tspan font-size='11' baseline-shift='-4'>g</tspan> sin&thinsp;&theta;</text>
+<text x="690" y="30" text-anchor="end" font-family="Calibri, Carlito, Segoe UI, Arial, sans-serif" font-size="15" fill="#1636c8">Tangential motion only!</text>
+</svg>
+  <div class="fig-note">The bob moves along the arc, so only the tangential component of the weight does anything &mdash;
+  <b>tangential motion only</b>.&nbsp; The radial component is balanced by the tension.&nbsp; The arc length is
+  <i>s</i> = &theta;<i>L</i>, so &theta; = <i>s</i>/<i>L</i>.</div>
+</div>
+
+<ol class="items tasks" start="5">
+  <li>Write Newton&rsquo;s second law for the tangential direction only.&nbsp; Which forces appear, and which do not?</li>
+  <li>Resolve the weight and put it in.&nbsp; Then cancel the mass.&nbsp; What is <i>a</i><sub>t</sub>?</li>
+  <li>For a small swing, replace sin&thinsp;&theta; with &theta;, and then replace &theta; using the arc length.&nbsp; What equation of
+  motion do you get?</li>
+  <li>Compare it with the spring&rsquo;s equation of motion.&nbsp; Write down &omega; without doing any more work.</li>
+</ol>
+<div class="rev"><button class="rbtn" aria-expanded="false" aria-controls="rev2" data-label="Show the working">Show the working</button><div class="rbody" id="rev2" hidden><div class="eq">
+  <span class="step">5)&nbsp; <b>(<i>F</i><sub>net</sub>)<sub>t</sub> = &Sigma;<i>F</i><sub>t</sub> =
+  (<i>F</i><sub>g</sub>)<sub>t</sub> = <i>ma</i><sub>t</sub></b>.&nbsp; The tension is entirely radial, so it does not appear at all; nor
+  does the radial part of the weight.&nbsp; <span class="why">&mdash; that is what "tangential motion only" buys you: a one-dimensional
+  problem along a curved line</span></span>
+  <span class="step">6)&nbsp; (<i>F</i><sub>g</sub>)<sub>t</sub> = &minus;<i>F</i><sub>g</sub> sin&thinsp;&theta; =
+  &minus;<i>mg</i> sin&thinsp;&theta;, so <i>ma</i><sub>t</sub> = &minus;<i>mg</i> sin&thinsp;&theta; and
+  <b><i>a</i><sub>t</sub> = &minus;<i>g</i> sin&thinsp;&theta;</b>.&nbsp; <span class="why">&mdash; the mass cancels, and that is the
+  answer to one third of the prediction above</span></span>
+  <span class="step">7)&nbsp; For small &theta; <b>in radians</b>, <b>sin&thinsp;&theta; &asymp; &theta;</b> &mdash; within 1% out to about <b>15&deg;</b>, where the period is off by just 0.4%; past roughly 15&deg; it stops being safe &mdash; so <i>a</i><sub>t</sub> =
+  &minus;<i>g</i>&theta;.&nbsp; And &theta; = <i>s</i>/<i>L</i>, while <i>a</i><sub>t</sub> is the second derivative of the arc length, so</span>
+  <span class="step" style="text-align:center;font-size:1.12rem"><b>d&sup2;<i>s</i>/d<i>t</i>&sup2; = &minus;<i>g</i>(<i>s</i>/<i>L</i>)
+  = &minus;(<i>g</i>/<i>L</i>)<i>s</i></b></span>
+  <span class="step">8)&nbsp; That is the spring equation with <i>s</i> for <i>x</i> and <i>g</i>/<i>L</i> for <i>k</i>/<i>m</i>.&nbsp; So
+  the solution is <i>s</i>(<i>t</i>) = <i>A</i> cos(&omega;<i>t</i> + &phi;<sub>0</sub>) with</span>
+  <span class="step" style="text-align:center;font-size:1.12rem"><b>&omega; = &radic;(<i>g</i>/<i>L</i>)</b></span>
+  <span class="step"><span class="why">&mdash; no second derivation needed. Once two systems have the same equation of motion they have
+  the same behaviour, whatever they are made of. That is most of what "simple harmonic motion" is for.</span></span>
+</div></div></div>
+
+<div class="punch"><span class="label">The punchline</span>
+<span class="big">&omega; = &radic;(<i>k</i>/<i>m</i>)&nbsp;&nbsp;&nbsp;&nbsp;&omega; = &radic;(<i>g</i>/<i>L</i>)</span>
+<p>Two completely different systems, one equation of motion, one solution.&nbsp; <b>Neither frequency contains the amplitude</b>, and the
+pendulum&rsquo;s does not contain the <b>mass</b>.&nbsp; A heavy bob and a light bob on the same string keep the same time, which is exactly
+why a pendulum makes a usable clock.</p></div>
+
+<h2>Looking ahead</h2>
+<p>Two systems, one method: write the net force, turn it into an equation of motion, solve it.&nbsp; You now have a frequency for a
+spring and for a pendulum, and the same argument delivered both.&nbsp; <b>Note 6</b> turns all of this on an actual
+problem &mdash; a block on a spring with real numbers, where you have to work backwards from a graph to find &omega; and then to a
+force.</p>
+
+<div class="ahead"><b>Where this sits.</b> Both of these are Newton's second law with a different force law put into it.
+Nothing about oscillation came from anywhere else &mdash; it is all in the minus sign, which is what sends the system back toward where it
+started.</div>
+
+<div class="callback"><span class="label">Back to your prediction</span><p><b>A heavier bob: no change.</b>&nbsp; The mass cancels in step
+6, so it is not in &omega; = &radic;(<i>g</i>/<i>L</i>) at all.&nbsp; <b>A longer string: slower.</b>&nbsp; <i>L</i> is in the
+denominator.&nbsp; <b>Up a mountain: slower.</b>&nbsp; <i>g</i> is a little smaller up there and
+<i>g</i> is on top, so &omega; falls, the swings take longer, and a pendulum clock carried up a mountain loses time.&nbsp; The heavy-bob
+one is what catches people &mdash; the same instinct that says heavy things fall faster.</p></div>
+
+<h2>Check yourself</h2>
+<div class="ticket" id="ticket">
+  <div id="card-q1"><p class="qtext">1.&nbsp; A 2.0&nbsp;kg mass on a spring of <i>k</i> = 800&nbsp;N/m.&nbsp; What is &omega;, in rad/s?</p>
+    <div class="qnum"><input type="number" id="q1input" step="any" inputmode="decimal" aria-label="angular frequency in radians per second"><span class="unit">rad/s</span></div><div class="qfb"></div></div>
+  <div id="card-q2"><p class="qtext">2.&nbsp; You double the mass of a simple pendulum's bob.&nbsp; Its period</p>
+    <label><input type="radio" name="q2" value="a"> doubles</label>
+    <label><input type="radio" name="q2" value="b"> is unchanged</label>
+    <label><input type="radio" name="q2" value="c"> halves</label>
+    <label><input type="radio" name="q2" value="d"> increases by &radic;2</label>
+    <div class="qfb"></div></div>
+  <div id="card-q3"><p class="qtext">3.&nbsp; A simple pendulum of length 1.00&nbsp;m, with <i>g</i> = 9.8&nbsp;m/s&sup2;.&nbsp; What is &omega;, in rad/s?</p>
+    <div class="qnum"><input type="number" id="q3input" step="any" inputmode="decimal" aria-label="angular frequency in radians per second"><span class="unit">rad/s</span></div><div class="qfb"></div></div>
+  <div style="margin-top:.6rem"><button class="btn primary" id="ticketCheck">Check</button><button class="btn" id="ticketReset">Clear</button></div>
+  <div class="score" id="ticketScore" role="status"></div>
+</div>
+
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+  <!-- When the recording is posted, replace the line below with:
+       <div class="frame"><iframe src="YOUR_EMBED_URL" allowfullscreen title="M1 N5 — Dr. Cho works through the note"></iframe></div>
+       (adds about 420 px to the page; re-measure and re-declare the wrapper height) -->
+  Recording to come.&nbsp; Print the guided notes (link just below) and fill in the three derivations as they go.
+</div>
+
+<h2>Your notes</h2>
+<div class="downloads">
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY119/handouts/M1_N5_Springs_Pendulums_Damped_Oscillations_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Before class</span><span class="name">Guided notes &mdash; blank (PDF)</span><span class="hint">print it; the three figures are there as frames and the derivations are blank, to fill in as we work them.</span></a>
+  <div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when Module 1 closes.</span></div>
+</div>
+
+<footer>Copyright &copy; 2026 by Dr. Byungmoon Cho &middot; FLCC Physics &middot; PHY 119</footer>
+
+</div>
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+<!-- ==========================================================================
+     FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+     Module 1 Note 5, "Springs and Simple Pendulums"
+
+     The contract rungs 2 and 3 are written against.  An item needing something
+     that is not on this list goes back to the note, or gets cut.
+
+     F1. omega = sqrt(k/m) for a mass on a spring, so a stiffer spring or a lighter mass oscillates faster.
+     F2. T = 2 pi sqrt(m/k).
+     F3. A pendulum at small angles is simple harmonic with omega = sqrt(g/L).
+     F4. A pendulum's period does NOT depend on the mass of the bob. A spring's does.
+     F5. The small-angle approximation sin(theta) ~ theta, theta in RADIANS, is what makes the pendulum SHM. It holds to about 1% out to 15 degrees, where the period error is 0.4%; past roughly 15 degrees it stops being safe.
+
+     Damped and driven oscillation left this note on 2026-12-07 and is now a note of its own.
+
+     ========================================================================== -->
+
+<script>
+/* Check-yourself ticket, Note 5.  Three items; independent feedback; no score is stored. */
+(function(){
+  var KEY={q2:'b'};
+  var WHY={q1:'&omega; = &radic;(k/m) = &radic;(800/2.0) = &radic;400 = 20 rad/s.',q2:'Unchanged.&nbsp; &omega; = &radic;(g/L) carries no mass &mdash; unlike a spring, where the mass is in the formula.',q3:'&omega; = &radic;(g/L) = &radic;(9.8/1.00) = 3.13 rad/s.'};
+  function set(card,ok,msg){ var el=card.querySelector('.qfb'); el.className='qfb '+(ok?'ok':'no'); el.textContent=(ok?'Correct. ':'Not quite. ')+msg; }
+  function grade(){ var n=0;
+    var v_q1=parseFloat(document.getElementById('q1input').value); var ok_q1=isFinite(v_q1)&&Math.abs(v_q1-(20.0))<=0.1; if(ok_q1)n++; set(document.getElementById('card-q1'),ok_q1,WHY.q1);
+    var v_q3=parseFloat(document.getElementById('q3input').value); var ok_q3=isFinite(v_q3)&&Math.abs(v_q3-(3.13))<=0.03; if(ok_q3)n++; set(document.getElementById('card-q3'),ok_q3,WHY.q3);
+    ['q2'].forEach(function(q){ var sel=document.querySelector('input[name="'+q+'"]:checked'); var ok=!!(sel&&sel.value===KEY[q]); if(ok)n++; set(document.getElementById('card-'+q),ok,WHY[q]); });
+    document.getElementById('ticketScore').textContent=n+' of 3.'; }
+  function clear(){ document.querySelectorAll('.qfb').forEach(function(e){e.textContent='';e.className='qfb';}); document.querySelectorAll('#ticket input[type=radio]').forEach(function(e){e.checked=false;}); document.getElementById('q1input').value='';document.getElementById('q3input').value=''; document.getElementById('ticketScore').textContent=''; }
+  document.getElementById('ticketCheck').addEventListener('click',grade); document.getElementById('ticketReset').addEventListener('click',clear);
+})();
+</script>
+
+</body>
+</html>
