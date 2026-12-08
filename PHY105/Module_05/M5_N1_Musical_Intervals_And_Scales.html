@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 N1 &mdash; Musical Intervals And Scales</title>
+<style>/* PHY 105 M3 N4. CSS carried unchanged from M3 N3 (itself from M3 N2) so the module is uniform. */
+:root{ --ink:#1d2b23; --paper:#fff; --green:#1e6b3c; --green-soft:#eaf3ed;
+  --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62; --line:#b7c6bc; }
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; background:var(--paper); color:var(--ink);
+  font-family:Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
+  font-size:1.06rem; line-height:1.65; }
+.note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+.eyebrow{ font-family:"Segoe UI",system-ui,Arial,sans-serif; font-size:.78rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:flex;
+  flex-wrap:wrap; gap:.4em 1.2em; border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+.eyebrow strong{ color:var(--green); font-weight:600; }
+h1{ font-size:1.85rem; line-height:1.22; margin:1rem 0 .25rem; font-weight:700; }
+h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+.synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+  padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+.synopsis .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.75rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:600;
+  display:block; margin-bottom:.25rem; }
+.figure{ border:1px solid var(--rule); border-radius:10px; padding:1rem; margin:1.4rem 0;
+  text-align:center; }
+.figure svg{ max-width:100%; height:auto; display:block; margin:0 auto; }
+.figure figcaption{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.85rem;
+  color:var(--muted); margin-top:.5rem; text-align:left; }
+.figure figcaption b{ color:var(--green-deep); }
+.steps{ counter-reset:step; margin:1rem 0; padding:0; }
+.qitem{ counter-increment:step; position:relative; padding:0 0 1.1rem 2.6rem;
+  border-left:2px solid var(--rule); margin-left:.9rem; }
+.qitem:last-child{ border-left-color:transparent; }
+.qitem::before{ content:counter(step); position:absolute; left:-0.95rem; top:-0.1rem;
+  width:1.8rem; height:1.8rem; border-radius:50%; background:var(--green); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Segoe UI",system-ui,sans-serif; font-size:.85rem; font-weight:600; }
+.tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0;
+  border-radius:0 6px 6px 0; font-size:.98rem; }
+.tip .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+table.logtab{ border-collapse:collapse; width:100%; margin:.9rem 0; font-size:.97rem; }
+table.logtab th, table.logtab td{ border:1px solid var(--ink); padding:.3rem .55rem;
+  text-align:left; }
+table.logtab th{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.85rem;
+  background:var(--green-soft); }
+table.logtab td.blank{ height:1.5rem; }
+.eq{ text-align:center; font-size:1.12rem; margin:1rem 0; padding:.6rem;
+  background:var(--green-soft); border-radius:6px; }
+footer{ margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule);
+  font-family:"Segoe UI",system-ui,sans-serif; font-size:.8rem; color:var(--muted); }
+/* downloads */
+.downloads{ display:grid; gap:.8rem; margin:1.2rem 0; grid-template-columns:1fr 1fr; }
+.dl-card{ display:block; border:1px solid var(--rule); border-radius:10px;
+  padding:.8rem .95rem; text-decoration:none; color:var(--ink);
+  background:#fff; transition:border-color .15s, box-shadow .15s; }
+.dl-card:hover{ border-color:var(--green); box-shadow:0 2px 8px rgba(30,107,60,.12); }
+.dl-card .kind{ display:block; font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:.72rem; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--green); font-weight:700; }
+.dl-card .name{ display:block; font-weight:700; margin:.15rem 0; }
+.dl-card .hint{ display:block; font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:.83rem; color:var(--muted); }
+@media (max-width:520px){ .downloads{ grid-template-columns:1fr; } }
+.reveal{ margin:.5rem 0 .2rem; }
+.reveal > button{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.82rem; font-weight:600;
+  color:var(--green-deep); background:var(--green-soft); border:1px solid var(--rule);
+  border-radius:999px; padding:.3rem .85rem .3rem .55rem; cursor:pointer;
+  display:inline-flex; align-items:center; gap:.45em; }
+.reveal > button:hover{ border-color:var(--green); }
+.reveal > button .rv-mark{ display:inline-flex; align-items:center; justify-content:center;
+  width:1.15rem; height:1.15rem; border-radius:50%; background:var(--green); color:#fff;
+  font-size:.72rem; font-weight:700; }
+.rv-panel{ border-left:3px solid var(--green); background:var(--green-soft);
+  padding:.6rem .85rem; margin:.5rem 0 0; border-radius:0 5px 5px 0; font-size:.98rem; }
+.videoslot{ border:1px dashed var(--line); border-radius:10px; background:#fafcfb;
+  padding:.8rem 1rem; margin:1.4rem 0; }
+.videoslot .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700;
+  display:block; margin-bottom:.2rem; }
+.videoslot p{ margin:0; color:var(--muted); font-size:.95rem; }
+@media print{ .reveal > button{ display:none; } .videoslot{ display:none; } }
+
+.tryit{ border:1px solid var(--rule); border-left:4px solid #3a6ea5; background:#f6f9fc;
+  padding:.85rem 1.05rem; margin:1.4rem 0; border-radius:0 7px 7px 0; }
+.tryit .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#3a6ea5; font-weight:700;
+  display:block; margin-bottom:.3rem; }
+.tryit p{ margin:.3rem 0; }
+.tryit a{ color:#2a5584; font-weight:600; }
+.widget{ border:1px solid var(--rule); border-radius:10px; padding:.9rem 1rem 1.1rem;
+  margin:1.4rem 0; background:#fff; }
+.widget .wlabel{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:700;
+  display:block; margin-bottom:.5rem; }
+.wctl{ display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1.1rem;
+  font-family:"Segoe UI",system-ui,sans-serif; font-size:.92rem; margin:.5rem 0 .2rem; }
+.wctl input[type=range]{ width:190px; accent-color:var(--green); }
+.wbtn{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.88rem; font-weight:600;
+  border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+  padding:.3rem .9rem; cursor:pointer; }
+.wbtn[aria-pressed="true"]{ background:var(--green); border-color:var(--green); color:#fff; }
+.wout{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.95rem; margin-top:.6rem;
+  padding:.5rem .75rem; background:var(--green-soft); border-radius:6px; color:var(--green-deep); }
+.wout b{ color:var(--green-deep); }
+.wout.bad{ background:#fdf1f0; color:#7a1a16; }
+.wout.bad b{ color:#7a1a16; }
+@media print{ .widget .wctl{ display:none; } .widget{ break-inside:avoid; } }
+
+.worked{ border:1px solid var(--rule); border-left:4px solid var(--green);
+  background:#f7fbf8; padding:.8rem 1.05rem; margin:1.3rem 0; border-radius:0 7px 7px 0; }
+.worked .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:700;
+  display:block; margin-bottom:.3rem; }
+.worked p{ margin:0 0 .5rem; }
+.worked-a{ color:#7a1a16; }
+.worked-a b{ color:#7a1a16; }
+.deckref{ background:#eef3f8; border-left:4px solid #3a6ea5; padding:.7rem 1rem;
+  margin:1.1rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+.deckref .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#3a6ea5; font-weight:700;
+  display:block; margin-bottom:.15rem; }
+.demo{ background:#f4eef8; border-left:4px solid #6b4a8f; padding:.75rem 1rem;
+  margin:1.3rem 0; border-radius:0 6px 6px 0; }
+.demo .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#6b4a8f; font-weight:700;
+  display:block; margin-bottom:.15rem; }
+.writein{ border-left:3px solid var(--rule); background:#fcfdfc; margin:.5rem 0 .2rem;
+  padding:.35rem .85rem .1rem; }
+.writein .rule{ display:block; border-bottom:1px solid var(--line); height:1.55rem; }
+.answer{ border-left:3px solid #b3261e; background:#fdf1f0; padding:.6rem .85rem;
+  margin:.5rem 0 .2rem; border-radius:0 5px 5px 0; font-size:.98rem; color:#7a1a16; }
+.answer .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; font-weight:700; display:block;
+  margin-bottom:.15rem; color:#b3261e; }
+.answer b{ color:#7a1a16; }
+.kbanner{ background:#b3261e; color:#fff; font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:.8rem; letter-spacing:.09em; text-transform:uppercase; font-weight:700;
+  padding:.45rem .9rem; border-radius:6px; margin:0 0 1rem; }
+
+ol.abcd{ margin:.4rem 0 .2rem; padding-left:1.4rem; }
+ol.abcd li{ margin:.15rem 0; }
+table.scaletab{ border-collapse:collapse; width:100%; margin:.9rem 0; font-size:.93rem; }
+table.scaletab th, table.scaletab td{ border:1px solid var(--ink); padding:.3rem .4rem;
+  text-align:center; }
+table.scaletab th{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.8rem;
+  background:var(--green-soft); }
+table.scaletab td.rowlab, table.scaletab th.rowlab{ text-align:left; white-space:nowrap;
+  font-family:"Segoe UI",system-ui,sans-serif; font-size:.78rem; background:var(--green-soft); }
+table.scaletab td.blank{ height:1.7rem; background:#fcfdfc; }
+table.scaletab td.fill{ color:#7a1a16; font-weight:700; }
+.watch{ border:1px solid #c77b1f; border-left:4px solid #c77b1f; background:#fdf6ec;
+  padding:.7rem 1rem; margin:1rem 0; border-radius:0 6px 6px 0; font-size:.95rem; }
+.watch .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#8a5410; font-weight:700;
+  display:block; margin-bottom:.15rem; }
+
+.note-wrap{ counter-reset:step 0; }
+.steps{ counter-reset:none; }
+</style>
+</head>
+<body>
+<div class="note-wrap">
+<div class="eyebrow"><span><strong>FLCC Physics</strong></span><span>Module 5: Musical Sounds</span><span>Note 1: Musical Intervals And Scales</span></div>
+<h1>Musical Intervals And Scales</h1>
+<div class="synopsis"><span class="label">Synopsis</span>Sounds are waves described mathematically using the equation
+<i>v</i>&nbsp;=&nbsp;<i>f&lambda;</i>, where <i>v</i> is the speed of the wave (m/s),
+<i>f</i> is the frequency of the wave (Hz), and <i>&lambda;</i> is the wavelength of the
+wave (m). Longitudinal waves form in the air in repeat patterns of high and low air
+pressure regions that travel at ~340&nbsp;m/s. Frequencies are perceived as pitches;
+higher frequencies are perceived as high-pitch sounds. Because the wave speed in the air
+is fixed, frequency and wavelength are encoded as just pitch. So, shorter wavelength waves
+are high-frequency, and longer wavelength waves are low-frequency sounds.
+<p>The sound volume is not explicitly encoded in the above equation. Instead, it&rsquo;s in
+the equation of the wave itself as the amplitude of the wave. For example, a pure tone at
+264&nbsp;Hz (middle C) is <i>A</i>(<i>t</i>)&nbsp;=&nbsp;<i>A</i><sub>0</sub>&nbsp;Sin&nbsp;{2&pi;(264&nbsp;Hz)<i>t</i>},
+where <i>A</i>(<i>t</i>) is the time-varying amplitude of the wave, <i>A</i><sub>0</sub> is
+the max amplitude of the wave, and <i>t</i> is the time (s). 2&pi; is just a constant to
+make the math work. The loudness of the sound is related to <i>A</i><sub>0</sub><sup>2</sup>,
+i.e., the amplitude squared, which is the intensity of the sound, <i>I</i>.</p>
+<p>We learned how sound intensity interval (decibel, dB) is related to the sound intensity,
+<i>I</i>. We also learned that we can create waveforms of complex sounds by mixing
+(interfering) different frequencies (such as harmonics). We can generate special waveforms
+such as square, triangle, or sawtooth waveforms by controlling the amplitudes and phases.</p>
+<p>We understand all features of waveforms. The decibel meter tells you how loud a waveform
+is, and a spectrum tells you the frequencies in the waveform.</p>
+<p>This module is about the mathematical underpinning of sounds we perceive as
+&ldquo;pleasing,&rdquo; i.e., what is the relationship between frequencies that, when sounded
+together, we hear as being harmonious?</p>
+<p>The ancient Greeks were the first to discover that it had to do with the ratios of small
+integers. Specifically, the length of the string or resonator that is related to the
+fundamental frequency, <i>f</i><sub>0</sub>. They discovered that the frequency doubles when
+the length is halved, resulting in 2<i>f</i><sub>0</sub>. We recognize that an octave interval
+separates <i>f</i><sub>0</sub> and 2<i>f</i><sub>0</sub>, and this interval has a 2:1 ratio in
+frequency; when played together, the sound is harmonious. Further, if <i>f</i><sub>0</sub> is a
+middle C, a G note happens to be (3/2)<i>f</i><sub>0</sub>, i.e., a 3:2 ratio in frequency.
+This 3:2 ratio is also harmonious, known as the &ldquo;fifth&rdquo; interval. Similarly, an F
+note is (4/3)<i>f</i><sub>0</sub>, a 4:3 ratio, and is known as a &ldquo;fourth.&rdquo;</p>
+<p>These ratios, in turn, are related to the Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8,
+13,&hellip; The next one in the sequence is the sum of two previous numbers. As the numbers
+get larger, the ratio of two consecutive numbers approaches a golden ratio of 1.618,
+universally perceived as pleasing, known since antiquity.</p>
+<p>In the following, answer questions based on the textbook <i>Physics And Music</i> by
+White and White.</p></div>
+<div class="synopsis"><span class="label">Performance Expectations</span>Be able to construct and rationalize the musical scales. (The comparison with the equal-tempered scale is Note&nbsp;2.)</div>
+<div class="deckref"><span class="label">Where this comes from</span><p style="margin:.1rem 0 .4rem">Every question in this note comes out of <b>Chapter&nbsp;14, <i>Musical Intervals and Scales</i></b>, of White &amp; White, <i>Physics and Music</i> &mdash; the chapter posted with this module in Brightspace. Read <b>&sect;14.1 Frequency and pitch</b> and <b>&sect;14.2 The Pythagorean scale</b>; <b>&sect;14.3 Pitch nomenclature</b> is where the note names come from. The chapter builds the scale on A&nbsp;=&nbsp;440&nbsp;Hz and this note builds it on C&nbsp;=&nbsp;261&nbsp;Hz &mdash; same construction, different starting note.</p><p style="margin:.1rem 0 0">The <b>Musical Notes Frequencies</b> chart posted beside it gives every note on the keyboard. Keep it open.</p></div>
+<h2>Instructions And Questions</h2>
+<h3>What the Greeks heard</h3>
+<div class="steps">
+<div class="qitem"><p>What did Pythagoras discover about harmony and consonance?</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>That <b>consonance and harmony go with the ratios of small whole numbers</b>. The frequency <b>doubles when the string length is halved</b> &mdash; that is one octave higher. So pitch is set by the length of the string, and the intervals we hear as pleasing are the ones whose lengths stand in <b>ratios of the smallest integers</b>.</div></div></div>
+<div class="qitem"><p>When divided into specific length ratios and plucked together, string lengths generate pleasing sound (harmony). What were the ratios of the lengths, and what is special about the ratios?</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><b>2:1 the octave &middot; 3:2 the fifth &middot; 4:3 the fourth.</b> What is special is that they are built from the <b>smallest whole numbers</b> &mdash; and 1,&nbsp;2,&nbsp;3,&nbsp;5,&nbsp;8 are the <b>Fibonacci sequence</b>, whose consecutive ratios approach the golden ratio 1.618.</div></div></div>
+</div>
+<figure class="figure"><svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A string fixed at both ends vibrating in its fundamental mode">
+  <rect x="81" y="55" width="9" height="80" fill="#5c6b62"/>
+  <rect x="610" y="55" width="9" height="80" fill="#5c6b62"/>
+  <line x1="90" y1="95" x2="610" y2="95" stroke="#b7c6bc" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <path d="M 90 95 Q 350.0 -1 610 95" fill="none" stroke="#1e6b3c" stroke-width="2.6"/>
+  <text x="350.0" y="39" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#1e6b3c">half a wave</text>
+  <path d="M 90 156 L 90 170 M 90 163 L 610 163 M 610 156 L 610 170" fill="none" stroke="#5c6b62" stroke-width="1.6"/>
+  <text x="350.0" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-style="italic" fill="#1d2b23">L</text>
+  <text x="350.0" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#c75b1f" font-weight="700">λ = 2L</text>
+</svg><figcaption><b>Figure 1.</b> A string fixed at both ends, vibrating in its fundamental mode. Only half a wave fits between the two fixed ends, so <i>&lambda;</i>&nbsp;=&nbsp;2<i>L</i>: shorten the string and you shorten the wavelength, which raises the frequency.</figcaption></figure>
+<div class="steps">
+<div class="qitem"><p>How is the string length related to the frequency of the sound? Give equation.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>The longest wave that fits on a string fixed at both ends has <b><i>&lambda;</i>&nbsp;=&nbsp;2<i>L</i></b>, so from <i>v</i>&nbsp;=&nbsp;<i>f&lambda;</i>:<div class="eq"><i>f</i><sub>1</sub> = <i>v</i>&thinsp;/&thinsp;2<i>L</i> = (1&thinsp;/&thinsp;2<i>L</i>)&radic;(<i>T</i>&thinsp;/&thinsp;<i>&mu;</i>)</div>and the harmonics above it are <i>f</i><sub>2</sub>&nbsp;=&nbsp;(2/2<i>L</i>)&radic;(<i>T</i>/<i>&mu;</i>), <i>f</i><sub>3</sub>&nbsp;=&nbsp;(3/2<i>L</i>)&radic;(<i>T</i>/<i>&mu;</i>). <b>Frequency is inversely proportional to length</b>: halve <i>L</i> and you double <i>f</i>, which is exactly the octave Pythagoras found. <span style="color:#5c6b62">(This is M4&nbsp;N2 &mdash; Standing Waves On A String &mdash; used here, not re-derived.)</span></div></div></div>
+</div>
+<h3>Naming the intervals</h3>
+<figure class="figure"><svg viewBox="0 0 700 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The eight notes of an octave with the octave, fifth and fourth marked from C">
+  <text x="60.0" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">C</text>
+  <text x="142.9" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="none" stroke="#9aa9a0" stroke-width="1.1" stroke-dasharray="4 3">D</text>
+  <text x="225.7" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="none" stroke="#9aa9a0" stroke-width="1.1" stroke-dasharray="4 3">E</text>
+  <text x="308.6" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">F</text>
+  <text x="391.4" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">G</text>
+  <text x="474.3" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="none" stroke="#9aa9a0" stroke-width="1.1" stroke-dasharray="4 3">A</text>
+  <text x="557.1" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="none" stroke="#9aa9a0" stroke-width="1.1" stroke-dasharray="4 3">B</text>
+  <text x="640.0" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">C′</text>
+  <line x1="38" y1="60" x2="662" y2="60" stroke="#d7e2da" stroke-width="1.5"/>
+  <path d="M 60.0 78.0 L 60.0 104.0 L 640.0 104.0 L 640.0 78.0" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 60.0 78.0 l -5 8 M 60.0 78.0 l 5 8" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round"/><path d="M 640.0 78.0 l -5 8 M 640.0 78.0 l 5 8" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round"/><text x="350.0" y="128.0" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#c75b1f">1 : 2</text>
+  <path d="M 60.0 142.0 L 60.0 168.0 L 391.4 168.0 L 391.4 142.0" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 60.0 142.0 l -5 8 M 60.0 142.0 l 5 8" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round"/><path d="M 391.4 142.0 l -5 8 M 391.4 142.0 l 5 8" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round"/><text x="225.7" y="192.0" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#c75b1f">2 : 3</text>
+  <path d="M 60.0 206.0 L 60.0 232.0 L 308.6 232.0 L 308.6 206.0" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 60.0 206.0 l -5 8 M 60.0 206.0 l 5 8" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round"/><path d="M 308.6 206.0 l -5 8 M 308.6 206.0 l 5 8" fill="none" stroke="#c75b1f" stroke-width="2.4" stroke-linecap="round"/><text x="184.3" y="256.0" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#c75b1f">3 : 4</text>
+</svg><figcaption><b>Figure 2.</b> The eight notes of an octave. <b>C, F, G and C&prime; are solid</b> &mdash; those are the four the Pythagorean ratios fix straight away. <b>D, E, A and B are still hollow</b>: nothing so far has told us where they go. The rest of this note fills them in.</figcaption></figure>
+<div class="steps">
+<div class="qitem"><p>Pythagorean intervals form the basis of musical notes, i.e., C, F, G, C&rsquo; where C&rsquo; has an octave interval from C. If a given frequency is C, what frequency ratios do the following intervals have with C? Give frequency ratios. The first is shown for you.<ol class="abcd"><li>Unison &mdash; 1:1</li><li>Octave (C&rsquo;) &mdash;</li><li>Fifth (G) &mdash;</li><li>Fourth (F) &mdash;</li></ol></p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><b>a) Unison 1:1</b> (C, C) &middot; <b>b) Octave 1:2</b> (C, C&prime;) &middot; <b>c) Fifth 2:3</b> (C, G) &middot; <b>d) Fourth 3:4</b> (C, F).</div></div></div>
+</div>
+<div class="tip"><span class="label">Watch which way up the ratio is written</span>In the Synopsis the octave is written <b>2:1</b> and the fifth <b>3:2</b> &mdash; high note first. In Question&nbsp;4 the same intervals are written <b>1:2</b> and <b>2:3</b> &mdash; low note first. Both are the same interval. That is exactly why the next question asks you which way up to use it.</div>
+
+<div class="widget" id="w-int">
+  <span class="wlabel">Interactive &middot; stack the intervals yourself</span>
+  <div class="wctl">
+    <button class="wbtn" id="w-int-5up">&times; 3/2 &nbsp;up a fifth</button>
+    <button class="wbtn" id="w-int-4up">&times; 4/3 &nbsp;up a fourth</button>
+    <button class="wbtn" id="w-int-4dn">&times; 3/4 &nbsp;down a fourth</button>
+    <button class="wbtn" id="w-int-8up">&times; 2 &nbsp;up an octave</button>
+    <button class="wbtn" id="w-int-rst">reset to C = 261 Hz</button>
+  </div>
+  <div class="wout" id="w-int-out"></div>
+</div>
+<script>
+(function(){
+  var out=document.getElementById('w-int-out'); if(!out) return;
+  var f=261, path=['C'];
+  var NAMES=[['C',1],['D',9/8],['E',81/64],['F',4/3],['G',3/2],['A',27/16],['B',243/128]];
+  function name(x){
+    var oct=0, r=x/261;
+    while(r>=2-1e-9){ r/=2; oct++; }
+    while(r<1-1e-9){ r*=2; oct--; }
+    var best=null, bd=1e9;
+    NAMES.forEach(function(p){ var d=Math.abs(Math.log(r/p[1])); if(d<bd){bd=d;best=p[0];} });
+    return (bd<0.004? best : '~'+best) + (oct? (oct>0?"'".repeat(oct):','.repeat(-oct)) : '');
+  }
+  function draw(){
+    out.innerHTML='<b>'+f.toFixed(1)+' Hz</b> &nbsp;&mdash;&nbsp; nearest Pythagorean note <b>'
+      + name(f) + '</b><br><span style="font-size:.88em">path: ' + path.join(' &rarr; ')
+      + '</span>';
+    window.dispatchEvent(new Event('resize'));
+  }
+  function step(r,lab){ f=f*r; path.push(lab); if(path.length>7) path.splice(1,1); draw(); }
+  document.getElementById('w-int-5up').onclick=function(){ step(3/2,'&times;3/2'); };
+  document.getElementById('w-int-4up').onclick=function(){ step(4/3,'&times;4/3'); };
+  document.getElementById('w-int-4dn').onclick=function(){ step(3/4,'&times;3/4'); };
+  document.getElementById('w-int-8up').onclick=function(){ step(2,'&times;2'); };
+  document.getElementById('w-int-rst').onclick=function(){ f=261; path=['C']; draw(); };
+  draw();
+})();
+</script>
+<div class="steps">
+<div class="qitem"><p>To add an interval (to go to a higher note), you multiply the ratio to increase the frequency. For example, to go from middle C (261&nbsp;Hz) to a G (up a fifth, 392&nbsp;Hz), you use the fifth interval ratio 2:3. Should you multiply by 2/3 or 3/2? Try both and show that you need to multiply by 3/2.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>Try the wrong one first: 261&nbsp;Hz&nbsp;&times;&nbsp;2/3 = <b>174&nbsp;Hz</b>, which is <i>lower</i> than C &mdash; so 2/3 cannot be right for going up.<div class="eq">261&nbsp;Hz &times; (3/2) = <b>391.5&nbsp;Hz</b> &asymp; 392&nbsp;Hz = G</div>To go <b>up</b> an interval, multiply by the ratio written <b>larger over smaller</b>.</div></div></div>
+<div class="qitem"><p>Conversely, to subtract an interval (to go to a lower note), you multiply by the ratio to decrease the frequency. For example, to go from a G (392&nbsp;Hz) to D (down a fourth, 293&nbsp;Hz), you use the fourth interval ratio 3:4. Should you multiply by 3/4 or 4/3? Try both and show that you need to multiply by 3/4. How is using the interval ratio different from going up or down in an interval?</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>392&nbsp;Hz&nbsp;&times;&nbsp;4/3 = <b>523&nbsp;Hz</b> &mdash; higher, so that is the wrong way up.<div class="eq">392&nbsp;Hz &times; (3/4) = <b>294&nbsp;Hz</b> &asymp; 293&nbsp;Hz = D</div><b>The difference:</b> it is the <i>same</i> interval ratio either way &mdash; you just turn it over. Up means larger&thinsp;/&thinsp;smaller; down means smaller&thinsp;/&thinsp;larger.</div></div></div>
+<div class="qitem"><p>Show that you can add a fifth and a fourth interval in succession to go from middle C<sub>4</sub> (261&nbsp;Hz) to C<sub>5</sub> (522&nbsp;Hz) by using a fifth and fourth ratio in succession.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>Up a fifth: 261&nbsp;&times;&nbsp;3/2 = 391.5&nbsp;Hz (G). Then up a fourth: 391.5&nbsp;&times;&nbsp;4/3 = 522&nbsp;Hz (C<sub>5</sub>). In one step:<div class="eq">261&nbsp;Hz &times; (3/2)(4/3) = 261&nbsp;Hz &times; 2 = <b>522&nbsp;Hz</b></div><b>A fifth plus a fourth is exactly an octave</b>, because (3/2)(4/3)&nbsp;=&nbsp;2.</div></div></div>
+<div class="qitem"><p>Starting from C with frequency <i>f</i>, use a fourth ratio, a fifth ratio, and an octave ratio to find the frequencies of F, G, and C&rsquo; where C&rsquo; is an octave interval from C. Fill in the blanks below.</p><table class="scaletab"><tr><th>C</th><th>F</th><th>G</th><th>C&rsquo;</th></tr><tr><td><i>f</i></td><td>(4/3)<i>f</i></td><td class="blank"></td><td class="blank"></td></tr><tr><td>261 Hz</td><td class="blank"></td><td class="blank"></td><td>522 Hz</td></tr></table><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><table class="scaletab"><tr><th>C</th><th>F</th><th>G</th><th>C&rsquo;</th></tr><tr><td><i>f</i></td><td>(4/3)<i>f</i></td><td><b>(3/2)<i>f</i></b></td><td><b>2<i>f</i></b></td></tr><tr><td>261 Hz</td><td><b>348 Hz</b></td><td><b>391.5 Hz</b></td><td>522 Hz</td></tr></table><p style="margin:.4rem 0 0">261&nbsp;&times;&nbsp;4/3&nbsp;=&nbsp;348&nbsp;Hz &middot; 261&nbsp;&times;&nbsp;3/2&nbsp;=&nbsp;391.5&nbsp;Hz &middot; 261&nbsp;&times;&nbsp;2&nbsp;=&nbsp;522&nbsp;Hz.</p></div></div></div>
+<div class="qitem"><p>Show that if you go down a fourth from G (391&nbsp;Hz) using a fourth ratio, you obtain a D.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><div class="eq">391&nbsp;Hz &times; (3/4) = <b>293&nbsp;Hz</b> = D</div>Down a fourth from G lands on D.</div></div></div>
+</div>
+<h3>Filling in the notes between</h3>
+<div class="steps">
+<div class="qitem"><p>Show that if C has frequency <i>f</i>, D has frequency (9/8)<i>f</i>.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>D is not reached by one Pythagorean interval &mdash; it takes two. Go <b>up a fifth</b> from C to G, then <b>down a fourth</b> from G to D:<div class="eq">C &nbsp;&times;(3/2)&rarr;&nbsp; G &nbsp;&times;(3/4)&rarr;&nbsp; D&nbsp;&nbsp;&nbsp; (3/2)(3/4) = <b>9/8</b></div>So D&nbsp;=&nbsp;(9/8)<i>f</i>. This is the <b>whole step</b>, the 8:9 ratio.</div></div></div>
+<div class="qitem"><p>Show that going up a fifth from D (293&nbsp;Hz), you obtain an A (440&nbsp;Hz).</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><div class="eq">293&nbsp;Hz &times; (3/2) = <b>440&nbsp;Hz</b> = A</div>(439.5&nbsp;Hz to the arithmetic &mdash; the A above middle C, the note orchestras tune to.)</div></div></div>
+<div class="qitem"><p>Show that if C has a frequency <i>f</i>, A has a frequency (27/16)<i>f</i>.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><div class="eq">C &nbsp;&times;(9/8)&rarr;&nbsp; D &nbsp;&times;(3/2)&rarr;&nbsp; A&nbsp;&nbsp;&nbsp; (9/8)(3/2) = <b>27/16</b></div></div></div></div>
+<div class="qitem"><p>A single note interval separates C and D, and this interval has an 8:9 ratio. That is to go from C to D, you multiply C frequency by (9/8). A single note interval also separates notes E and D and notes A and B. Show that you indeed obtain E (330&nbsp;Hz) and B (495&nbsp;Hz) using the 8:9 ratio.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><div class="eq">D (293&nbsp;Hz) &times; (9/8) = <b>329.6&nbsp;Hz</b> &asymp; 330&nbsp;Hz = E<br>A (440&nbsp;Hz) &times; (9/8) = <b>495&nbsp;Hz</b> = B</div>Both land on the note they should, so the whole step really is 9/8.</div></div></div>
+<div class="qitem"><p>We have now built up all 8 notes within an octave: C, D, E, F, G, A, B, C&rsquo;. Fill in the table below, which shows the frequency of notes in terms of C and <i>f</i>.</p><table class="scaletab"><tr><th class="rowlab">Notes</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>A</th><th>B</th><th>C&rsquo;</th></tr><tr><th class="rowlab">Frequency</th><td><i>f</i></td><td>(9/8)<i>f</i></td><td>(81/64)<i>f</i></td><td>(4/3)<i>f</i></td><td>(3/2)<i>f</i></td><td>(27/16)<i>f</i></td><td class="blank"></td><td>2<i>f</i></td></tr><tr><th class="rowlab">Interval (from note on the left)</th><td>&mdash;</td><td>9/8</td><td>9/8</td><td>256/243</td><td>9/8</td><td class="blank"></td><td>9/8</td><td class="blank"></td></tr><tr><th class="rowlab">Frequency (Hz)</th><td>261</td><td class="blank"></td><td class="blank"></td><td>348</td><td>391</td><td class="blank"></td><td class="blank"></td><td>522</td></tr></table><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><table class="scaletab"><tr><th class="rowlab">Notes</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>A</th><th>B</th><th>C&rsquo;</th></tr><tr><th class="rowlab">Frequency</th><td><i>f</i></td><td>(9/8)<i>f</i></td><td>(81/64)<i>f</i></td><td>(4/3)<i>f</i></td><td>(3/2)<i>f</i></td><td>(27/16)<i>f</i></td><td class="fill">(243/128)<i>f</i></td><td>2<i>f</i></td></tr><tr><th class="rowlab">Interval (from note on the left)</th><td>&mdash;</td><td>9/8</td><td>9/8</td><td>256/243</td><td>9/8</td><td class="fill">9/8</td><td>9/8</td><td class="fill">256/243</td></tr><tr><th class="rowlab">Frequency (Hz)</th><td>261</td><td class="fill">294</td><td class="fill">330</td><td>348</td><td>391</td><td class="fill">440</td><td class="fill">495</td><td>522</td></tr></table><p style="margin:.5rem 0 0">Each blank is the previous note times its interval: 261&times;9/8&nbsp;=&nbsp;294 (D), 294&times;9/8&nbsp;=&nbsp;330 (E), 391.5&times;9/8&nbsp;=&nbsp;440 (A), 440&times;9/8&nbsp;=&nbsp;495 (B). B&nbsp;=&nbsp;(27/16)(9/8)<i>f</i>&nbsp;=&nbsp;<b>(243/128)<i>f</i></b>, and the last step B&rarr;C&prime; is <b>256/243</b>, not 9/8 &mdash; which is where Note&nbsp;2 picks up.</p></div></div></div>
+</div>
+<div class="tip"><span class="label">Check it against the chart — and mind the gap</span>The <b>Musical Notes Frequencies</b> chart posted with this module is <b>equal-tempered</b>, not Pythagorean. Look up your eight numbers on it and most are close, but none of the middle ones is exact: D is 293.66 on the chart against 294 here, E 329.63 against 330, A 440.00 against 441.5, and <b>B is 493.88 against 496.7 &mdash; nearly 3 Hz out</b>, the worst of the eight. Only C and C&prime; agree exactly. <b>That is not a mistake in either one</b>, and it is what Note&nbsp;2 is about.</div>
+<div class="videoslot"><span class="label">Watch</span><p>The note worked through (link just below).</p></div>
+<h2>Your notes</h2><div class="downloads"><a class="dl-card" target="_blank" rel="noopener" href="https://byungmooncho.github.io/PHY105/handouts/M5_N1_Musical_Intervals_And_Scales_Handout.pdf"><span class="kind">Print</span><span class="name">Guided note (PDF)</span><span class="hint">Print it out and write on it in class.</span></a></div>
+<footer>Copyright &copy; 2026 by Dr. Byungmoon Cho &middot; FLCC Physics &middot; PHY 105</footer></div>
+<script>
+(function(){
+  document.querySelectorAll('.reveal > button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      b.nextElementSibling.hidden = open;
+      b.querySelector('.rv-label').textContent = open ? b.dataset.show : b.dataset.hide;
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+})();
+</script>
+<script>
+function reportHeight(){ parent.postMessage({ flccNoteHeight: document.documentElement.scrollHeight }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+</body>
+</html>

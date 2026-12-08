@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 N2 &mdash; Uneven Steps And Other Scales</title>
+<style>/* PHY 105 M3 N4. CSS carried unchanged from M3 N3 (itself from M3 N2) so the module is uniform. */
+:root{ --ink:#1d2b23; --paper:#fff; --green:#1e6b3c; --green-soft:#eaf3ed;
+  --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62; --line:#b7c6bc; }
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; background:var(--paper); color:var(--ink);
+  font-family:Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
+  font-size:1.06rem; line-height:1.65; }
+.note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+.eyebrow{ font-family:"Segoe UI",system-ui,Arial,sans-serif; font-size:.78rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:flex;
+  flex-wrap:wrap; gap:.4em 1.2em; border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+.eyebrow strong{ color:var(--green); font-weight:600; }
+h1{ font-size:1.85rem; line-height:1.22; margin:1rem 0 .25rem; font-weight:700; }
+h2{ font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+.synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+  padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+.synopsis .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.75rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:600;
+  display:block; margin-bottom:.25rem; }
+.figure{ border:1px solid var(--rule); border-radius:10px; padding:1rem; margin:1.4rem 0;
+  text-align:center; }
+.figure svg{ max-width:100%; height:auto; display:block; margin:0 auto; }
+.figure figcaption{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.85rem;
+  color:var(--muted); margin-top:.5rem; text-align:left; }
+.figure figcaption b{ color:var(--green-deep); }
+.steps{ counter-reset:step; margin:1rem 0; padding:0; }
+.qitem{ counter-increment:step; position:relative; padding:0 0 1.1rem 2.6rem;
+  border-left:2px solid var(--rule); margin-left:.9rem; }
+.qitem:last-child{ border-left-color:transparent; }
+.qitem::before{ content:counter(step); position:absolute; left:-0.95rem; top:-0.1rem;
+  width:1.8rem; height:1.8rem; border-radius:50%; background:var(--green); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Segoe UI",system-ui,sans-serif; font-size:.85rem; font-weight:600; }
+.tip{ background:#fdf6ec; border-left:4px solid var(--amber); padding:.7rem 1rem; margin:.9rem 0;
+  border-radius:0 6px 6px 0; font-size:.98rem; }
+.tip .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--amber); font-weight:700; display:block; margin-bottom:.15rem; }
+table.logtab{ border-collapse:collapse; width:100%; margin:.9rem 0; font-size:.97rem; }
+table.logtab th, table.logtab td{ border:1px solid var(--ink); padding:.3rem .55rem;
+  text-align:left; }
+table.logtab th{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.85rem;
+  background:var(--green-soft); }
+table.logtab td.blank{ height:1.5rem; }
+.eq{ text-align:center; font-size:1.12rem; margin:1rem 0; padding:.6rem;
+  background:var(--green-soft); border-radius:6px; }
+footer{ margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule);
+  font-family:"Segoe UI",system-ui,sans-serif; font-size:.8rem; color:var(--muted); }
+/* downloads */
+.downloads{ display:grid; gap:.8rem; margin:1.2rem 0; grid-template-columns:1fr 1fr; }
+.dl-card{ display:block; border:1px solid var(--rule); border-radius:10px;
+  padding:.8rem .95rem; text-decoration:none; color:var(--ink);
+  background:#fff; transition:border-color .15s, box-shadow .15s; }
+.dl-card:hover{ border-color:var(--green); box-shadow:0 2px 8px rgba(30,107,60,.12); }
+.dl-card .kind{ display:block; font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:.72rem; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--green); font-weight:700; }
+.dl-card .name{ display:block; font-weight:700; margin:.15rem 0; }
+.dl-card .hint{ display:block; font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:.83rem; color:var(--muted); }
+@media (max-width:520px){ .downloads{ grid-template-columns:1fr; } }
+.reveal{ margin:.5rem 0 .2rem; }
+.reveal > button{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.82rem; font-weight:600;
+  color:var(--green-deep); background:var(--green-soft); border:1px solid var(--rule);
+  border-radius:999px; padding:.3rem .85rem .3rem .55rem; cursor:pointer;
+  display:inline-flex; align-items:center; gap:.45em; }
+.reveal > button:hover{ border-color:var(--green); }
+.reveal > button .rv-mark{ display:inline-flex; align-items:center; justify-content:center;
+  width:1.15rem; height:1.15rem; border-radius:50%; background:var(--green); color:#fff;
+  font-size:.72rem; font-weight:700; }
+.rv-panel{ border-left:3px solid var(--green); background:var(--green-soft);
+  padding:.6rem .85rem; margin:.5rem 0 0; border-radius:0 5px 5px 0; font-size:.98rem; }
+.videoslot{ border:1px dashed var(--line); border-radius:10px; background:#fafcfb;
+  padding:.8rem 1rem; margin:1.4rem 0; }
+.videoslot .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700;
+  display:block; margin-bottom:.2rem; }
+.videoslot p{ margin:0; color:var(--muted); font-size:.95rem; }
+@media print{ .reveal > button{ display:none; } .videoslot{ display:none; } }
+
+.tryit{ border:1px solid var(--rule); border-left:4px solid #3a6ea5; background:#f6f9fc;
+  padding:.85rem 1.05rem; margin:1.4rem 0; border-radius:0 7px 7px 0; }
+.tryit .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#3a6ea5; font-weight:700;
+  display:block; margin-bottom:.3rem; }
+.tryit p{ margin:.3rem 0; }
+.tryit a{ color:#2a5584; font-weight:600; }
+.widget{ border:1px solid var(--rule); border-radius:10px; padding:.9rem 1rem 1.1rem;
+  margin:1.4rem 0; background:#fff; }
+.widget .wlabel{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:700;
+  display:block; margin-bottom:.5rem; }
+.wctl{ display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1.1rem;
+  font-family:"Segoe UI",system-ui,sans-serif; font-size:.92rem; margin:.5rem 0 .2rem; }
+.wctl input[type=range]{ width:190px; accent-color:var(--green); }
+.wbtn{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.88rem; font-weight:600;
+  border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+  padding:.3rem .9rem; cursor:pointer; }
+.wbtn[aria-pressed="true"]{ background:var(--green); border-color:var(--green); color:#fff; }
+.wout{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.95rem; margin-top:.6rem;
+  padding:.5rem .75rem; background:var(--green-soft); border-radius:6px; color:var(--green-deep); }
+.wout b{ color:var(--green-deep); }
+.wout.bad{ background:#fdf1f0; color:#7a1a16; }
+.wout.bad b{ color:#7a1a16; }
+@media print{ .widget .wctl{ display:none; } .widget{ break-inside:avoid; } }
+
+.worked{ border:1px solid var(--rule); border-left:4px solid var(--green);
+  background:#f7fbf8; padding:.8rem 1.05rem; margin:1.3rem 0; border-radius:0 7px 7px 0; }
+.worked .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:700;
+  display:block; margin-bottom:.3rem; }
+.worked p{ margin:0 0 .5rem; }
+.worked-a{ color:#7a1a16; }
+.worked-a b{ color:#7a1a16; }
+.deckref{ background:#eef3f8; border-left:4px solid #3a6ea5; padding:.7rem 1rem;
+  margin:1.1rem 0; border-radius:0 6px 6px 0; font-size:.98rem; }
+.deckref .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#3a6ea5; font-weight:700;
+  display:block; margin-bottom:.15rem; }
+.demo{ background:#f4eef8; border-left:4px solid #6b4a8f; padding:.75rem 1rem;
+  margin:1.3rem 0; border-radius:0 6px 6px 0; }
+.demo .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#6b4a8f; font-weight:700;
+  display:block; margin-bottom:.15rem; }
+.writein{ border-left:3px solid var(--rule); background:#fcfdfc; margin:.5rem 0 .2rem;
+  padding:.35rem .85rem .1rem; }
+.writein .rule{ display:block; border-bottom:1px solid var(--line); height:1.55rem; }
+.answer{ border-left:3px solid #b3261e; background:#fdf1f0; padding:.6rem .85rem;
+  margin:.5rem 0 .2rem; border-radius:0 5px 5px 0; font-size:.98rem; color:#7a1a16; }
+.answer .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; font-weight:700; display:block;
+  margin-bottom:.15rem; color:#b3261e; }
+.answer b{ color:#7a1a16; }
+.kbanner{ background:#b3261e; color:#fff; font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:.8rem; letter-spacing:.09em; text-transform:uppercase; font-weight:700;
+  padding:.45rem .9rem; border-radius:6px; margin:0 0 1rem; }
+
+ol.abcd{ margin:.4rem 0 .2rem; padding-left:1.4rem; }
+ol.abcd li{ margin:.15rem 0; }
+table.scaletab{ border-collapse:collapse; width:100%; margin:.9rem 0; font-size:.93rem; }
+table.scaletab th, table.scaletab td{ border:1px solid var(--ink); padding:.3rem .4rem;
+  text-align:center; }
+table.scaletab th{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.8rem;
+  background:var(--green-soft); }
+table.scaletab td.rowlab, table.scaletab th.rowlab{ text-align:left; white-space:nowrap;
+  font-family:"Segoe UI",system-ui,sans-serif; font-size:.78rem; background:var(--green-soft); }
+table.scaletab td.blank{ height:1.7rem; background:#fcfdfc; }
+table.scaletab td.fill{ color:#7a1a16; font-weight:700; }
+.watch{ border:1px solid #c77b1f; border-left:4px solid #c77b1f; background:#fdf6ec;
+  padding:.7rem 1rem; margin:1rem 0; border-radius:0 6px 6px 0; font-size:.95rem; }
+.watch .label{ font-family:"Segoe UI",system-ui,sans-serif; font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:#8a5410; font-weight:700;
+  display:block; margin-bottom:.15rem; }
+
+.note-wrap{ counter-reset:step 14; }
+.steps{ counter-reset:none; }
+</style>
+</head>
+<body>
+<div class="note-wrap">
+<div class="eyebrow"><span><strong>FLCC Physics</strong></span><span>Module 5: Musical Sounds</span><span>Note 2: Uneven Steps And Other Scales</span></div>
+<h1>Uneven Steps And Other Scales</h1>
+<div class="synopsis"><span class="label">Synopsis</span>In Note&nbsp;1 we built an eight-note scale out of nothing but the octave,
+the fifth and the fourth &mdash; and it worked. Every note has a frequency we can write as a
+fraction of C.
+<p>But look at what the steps <i>between</i> consecutive notes came out as. Five of them are
+the same whole step, 9/8. Two of them are not, and they are smaller: C to D, D to E, then a
+short one from E to F; F to G, G to A, A to B, then another short one from B to C&prime;. The
+scale we built is not evenly spaced, and nobody chose that &mdash; it fell out of the
+arithmetic.</p>
+<p>This note works out where those two odd steps come from, and then looks at what musicians
+did about them: the just diatonic scale, the chromatic scale, and the equal-tempered scale
+that almost every instrument you have heard is tuned to. It closes with two effects that come
+out of hearing two tones at once rather than out of tuning at all.</p></div>
+<div class="synopsis"><span class="label">Performance Expectations</span>Be able to describe the Pythagorean and Equal-tempered scales and the differences.</div>
+<div class="deckref"><span class="label">Where this comes from</span><p style="margin:.1rem 0 .4rem">Same chapter as Note&nbsp;1 &mdash; White &amp; White, <i>Physics and Music</i>, <b>Chapter&nbsp;14</b>, posted with this module. The &ldquo;research&rdquo; questions below are answered in it:</p><ul style="margin:.2rem 0 .4rem;padding-left:1.2rem"><li><b>Q18</b> &mdash; &sect;14.4 The just diatonic scale</li><li><b>Q19</b> &mdash; &sect;14.6 The chromatic scale</li><li><b>Q20</b> &mdash; &sect;14.7 The equal-tempered scale</li><li><b>Q21</b> &mdash; &sect;14.7 with &sect;14.8 Frequency ratio, which is where the <i>cent</i> is defined</li></ul><p style="margin:.1rem 0 0"><b>Q22 and Q23 go past this chapter.</b> They belong to <b>Chapter&nbsp;15, Combination Tones and Aural Harmonics</b>, and the module&rsquo;s Chapter&nbsp;15 folder has material on both. Shepard&rsquo;s circular-pitch paradox is also mentioned in Chapter&nbsp;14&rsquo;s Projects.</p></div>
+<h2>Instructions And Questions</h2>
+<figure class="figure"><svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The seven steps of the Pythagorean scale, five equal whole steps and two smaller steps at E to F and B to C prime">
+  <text x="60.0" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">C</text>
+  <text x="142.9" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">D</text>
+  <text x="225.7" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">E</text>
+  <text x="308.6" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">F</text>
+  <text x="391.4" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">G</text>
+  <text x="474.3" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">A</text>
+  <text x="557.1" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">B</text>
+  <text x="640.0" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1d2b23">C′</text>
+  <line x1="38" y1="60" x2="662" y2="60" stroke="#d7e2da" stroke-width="1.5"/>
+  <path d="M 74.0 82 L 74.0 100 L 128.9 100 L 128.9 82" fill="none" stroke="#1e6b3c" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="101.4" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1e6b3c">9/8</text>
+  <path d="M 156.9 82 L 156.9 100 L 211.7 100 L 211.7 82" fill="none" stroke="#1e6b3c" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="184.3" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1e6b3c">9/8</text>
+  <path d="M 239.7 82 L 239.7 100 L 294.6 100 L 294.6 82" fill="none" stroke="#c75b1f" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="267.1" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#c75b1f">256/243</text>
+  <path d="M 322.6 82 L 322.6 100 L 377.4 100 L 377.4 82" fill="none" stroke="#1e6b3c" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="350.0" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1e6b3c">9/8</text>
+  <path d="M 405.4 82 L 405.4 100 L 460.3 100 L 460.3 82" fill="none" stroke="#1e6b3c" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="432.9" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1e6b3c">9/8</text>
+  <path d="M 488.3 82 L 488.3 100 L 543.1 100 L 543.1 82" fill="none" stroke="#1e6b3c" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="515.7" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1e6b3c">9/8</text>
+  <path d="M 571.1 82 L 571.1 100 L 626.0 100 L 626.0 82" fill="none" stroke="#c75b1f" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="598.6" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#c75b1f">256/243</text>
+  <text x="350.0" y="168" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="14" fill="#5c6b62">five equal steps &#183; two smaller ones, and they are not where you would put them</text>
+</svg><figcaption><b>Figure 1.</b> The seven steps of the Pythagorean scale built in Note&nbsp;1. Five are the whole step 9/8 (green). <b>Two are smaller</b> (orange) &mdash; E&rarr;F and B&rarr;C&prime; &mdash; and they come out at 256/243, which is nothing like a round number. Questions 15 to 17 show where it comes from.</figcaption></figure>
+<h3>The two steps that do not fit</h3>
+<div class="steps">
+<div class="qitem"><p>As we have built up above, the Pythagorean scale has an interesting consequence with intervals between consecutive notes. You go from C to G a fifth interval up. Then G to D, a fourth interval down. This gives a single note interval of 8:9 ratio. Using this, you go from D to E, making E a (81/64)<i>f</i> if <i>f</i> is a C. Now, F is already fixed at (4/3)<i>f</i> so you can&rsquo;t use (9/8) from E to get to F. Instead, you find that the interval between E to F is a bit less, a 256/243. Show how this interval comes about.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>E was built by two whole steps from C: E&nbsp;=&nbsp;(9/8)(9/8)<i>f</i>&nbsp;=&nbsp;(81/64)<i>f</i>. F was fixed independently, by a fourth: F&nbsp;=&nbsp;(4/3)<i>f</i>. The step between them is whatever is left over:<div class="eq">F / E = (4/3) &divide; (81/64) = (4 &times; 64) / (3 &times; 81) = <b>256 / 243</b> &asymp; 1.0535</div>Against the whole step 9/8&nbsp;=&nbsp;1.125, that is much smaller &mdash; a <b>half step</b>. Nobody designed it; it is the gap the two independent constructions happened to leave.</div></div></div>
+<div class="qitem"><p>Similarly, A to B is a single interval up using (9/8). Show that B has (243/128)<i>f</i> if <i>f</i> is a C.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><div class="eq">B = A &times; (9/8) = (27/16)(9/8) = <b>243/128</b> &nbsp;&asymp; 1.898</div>At <i>f</i>&nbsp;=&nbsp;261&nbsp;Hz that is 495&nbsp;Hz, which is the B found in Note&nbsp;1 Question&nbsp;13.</div></div></div>
+<div class="qitem"><p>C&rsquo; is also fixed, and you should note that you shouldn&rsquo;t go up a (9/8) from a B to C&rsquo;. Show that the interval between B to C&rsquo; is a (256/243).</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>C&prime; is fixed at 2<i>f</i> by the octave, so again take what is left:<div class="eq">C&prime; / B = 2 &divide; (243/128) = 256 / 243</div>The <b>same</b> small step as E&rarr;F. And if you <i>had</i> gone up a whole step from B you would have landed on (243/128)(9/8)&nbsp;=&nbsp;<b>2187/1024</b>&nbsp;=&nbsp;2.136<i>f</i> &mdash; past the octave, which is already spoken for.</div></div></div>
+</div>
+<h3>What musicians did about it</h3>
+<div class="steps">
+<div class="qitem"><p>Research the just diatonic scale. What are the similarities and differences between the Pythagorean scale and just diatonic scale?</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><b>Same:</b> both are built from small whole-number ratios, and both agree exactly on the octave (2:1), the fifth (3:2) and the fourth (4:3).<br><b>Different:</b> Pythagoras builds <i>everything</i> by stacking fifths and fourths, so the thirds and sixths come out as awkward powers &mdash; E is 81/64&nbsp;=&nbsp;1.2656 and A is 27/16&nbsp;=&nbsp;1.6875. The just diatonic scale takes those directly from small ratios instead: <b>E&nbsp;=&nbsp;5/4&nbsp;=&nbsp;1.25</b> and <b>A&nbsp;=&nbsp;5/3&nbsp;&asymp;&nbsp;1.667</b>. The just third is noticeably flatter than the Pythagorean one and beats far less when played as a chord &mdash; which is why singers and string players drift toward it. The cost is that the steps become even more uneven, so changing key is worse, not better.</div></div></div>
+<div class="qitem"><p>What is a chromatic scale?</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>The scale of <b>all twelve</b> notes in an octave &mdash; the seven lettered notes plus the five sharps/flats between them &mdash; each one a <b>semitone</b> (half step) above the last. The eight-note scale of Note&nbsp;1 is a selection from it.</div></div></div>
+</div>
+
+<div class="widget" id="w-et">
+  <span class="wlabel">Interactive &middot; Pythagorean against equal-tempered</span>
+  <div class="wctl">
+    <label for="w-et-f">C<sub>4</sub></label>
+    <input type="range" id="w-et-f" min="240" max="280" step="1" value="261">
+    <span><b id="w-et-fv">261</b> Hz</span>
+  </div>
+  <div id="w-et-tab"></div>
+  <div class="wout" id="w-et-out"></div>
+</div>
+<script>
+(function(){
+  var sl=document.getElementById('w-et-f'); if(!sl) return;
+  var fv=document.getElementById('w-et-fv'), tab=document.getElementById('w-et-tab'),
+      out=document.getElementById('w-et-out');
+  var ROWS=[['C',1,0],['D',9/8,2],['E',81/64,4],['F',4/3,5],['G',3/2,7],
+            ['A',27/16,9],['B',243/128,11],["C'",2,12]];
+  function draw(f){
+    var h='<table class="scaletab"><tr><th class="rowlab">Note</th><th>Pythagorean</th>'
+         +'<th>Equal-tempered</th><th>Difference</th></tr>';
+    ROWS.forEach(function(r){
+      var p=f*r[1], e=f*Math.pow(2,r[2]/12), c=1200*Math.log2((f*r[1])/(f*Math.pow(2,r[2]/12)));
+      h+='<tr><td class="rowlab">'+r[0]+'</td><td>'+p.toFixed(1)+' Hz</td><td>'
+        +e.toFixed(1)+' Hz</td><td>'+(c>=0?'+':'')+c.toFixed(1)+' cents</td></tr>';
+    });
+    tab.innerHTML=h+'</table>'; fv.textContent=f;
+    out.innerHTML='The octave is exact and the <b>fifth is only about 2 cents out</b>. '
+      +'The notes that took the most stacked fifths to build drift furthest: <b>E is about '
+      +'8 cents from equal temperament and B about 10</b>. A <b>cent</b> is 1/100 of an '
+      +'equal-tempered semitone, so these are small &mdash; but held in a chord they beat. '
+      +'The bigger gap is between the Pythagorean third (81/64) and the <i>just</i> third '
+      +'(5/4): <b>22 cents</b>, and that is the one Question&nbsp;18 is about.';
+    window.dispatchEvent(new Event('resize'));
+  }
+  sl.addEventListener('input',function(){ draw(+sl.value); });
+  draw(261);
+})();
+</script>
+<div class="steps">
+<div class="qitem"><p>Research equal tempered scale. What is the equal-tempered scale?</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>The octave is split into <b>twelve exactly equal steps</b>, so every semitone is the same ratio and twelve of them multiply to 2:<div class="eq">one semitone = <sup>12</sup>&radic;2 = 2<sup>1/12</sup> &asymp; <b>1.05946</b></div>Nothing is left over, and no step is odd. The price is that <b>no interval except the octave is an exact whole-number ratio any more</b> &mdash; every fifth, fourth and third is deliberately slightly out of tune, by the same small amount everywhere.</div></div></div>
+<div class="qitem"><p>What are the advantages and disadvantages of the equal-tempered scale compared to the Pythagorean scale?</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden><b>Advantages.</b> Every semitone is identical, so a piece can be played in any key and sound the same; a fixed-pitch instrument (piano, fretted guitar, valved brass) needs only twelve notes per octave instead of a different set for every key; and there is no leftover gap like 256/243 to absorb somewhere.<br><b>Disadvantages.</b> Only the octave is exactly right. The equal-tempered fifth is 2<sup>7/12</sup>&nbsp;=&nbsp;1.4983 against the pure 1.5, and the major third is 2<sup>4/12</sup>&nbsp;=&nbsp;1.2599 against the pure 1.25 &mdash; the third is audibly sharp and beats. So every chord is a little impure, everywhere, on purpose. <b>The trade is tuning accuracy for freedom to change key.</b></div></div></div>
+</div>
+<h3>Two things the ear does by itself</h3>
+<div class="steps">
+<div class="qitem"><p>What is a combination tone? Describe using examples.</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>A tone you hear that <b>is not in the sound at all</b> &mdash; the ear itself produces it when two loud tones sound together. The usual ones are the <b>difference tone</b> <i>f</i><sub>2</sub>&nbsp;&minus;&nbsp;<i>f</i><sub>1</sub> and the <b>summation tone</b> <i>f</i><sub>2</sub>&nbsp;+&nbsp;<i>f</i><sub>1</sub>.<div class="eq">1200&nbsp;Hz and 1000&nbsp;Hz sounded together &rarr; a <b>200&nbsp;Hz</b> difference tone</div>Violinists use them to check double stops (Tartini tones), and a small radio or phone speaker that cannot physically produce a low note can still make you hear one this way.</div></div></div>
+<div class="qitem"><p>What is a Shepard tone?</p><div class="reveal"><button type="button" aria-expanded="false" data-show="Show" data-hide="Hide"><span class="rv-mark">?</span><span class="rv-label">Show</span></button><div class="rv-panel" hidden>An <b>auditory illusion of a pitch that rises (or falls) forever</b> without ever getting higher. It is built from several sine tones spaced exactly an octave apart, all sliding upward together, with a fixed loudness envelope over the frequency range: tones fade in quietly at the bottom and fade out at the top. Because the ear tracks the pattern rather than any one tone, the scale seems to climb endlessly &mdash; the barber's-pole of sound.</div></div></div>
+</div>
+<div class="videoslot"><span class="label">Watch</span><p>The note worked through (link just below).</p></div>
+<h2>Your notes</h2><div class="downloads"><a class="dl-card" target="_blank" rel="noopener" href="https://byungmooncho.github.io/PHY105/handouts/M5_N2_Uneven_Steps_And_Other_Scales_Handout.pdf"><span class="kind">Print</span><span class="name">Guided note (PDF)</span><span class="hint">Print it out and write on it in class.</span></a></div>
+<footer>Copyright &copy; 2026 by Dr. Byungmoon Cho &middot; FLCC Physics &middot; PHY 105</footer></div>
+<script>
+(function(){
+  document.querySelectorAll('.reveal > button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      b.nextElementSibling.hidden = open;
+      b.querySelector('.rv-label').textContent = open ? b.dataset.show : b.dataset.hide;
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+})();
+</script>
+<script>
+function reportHeight(){ parent.postMessage({ flccNoteHeight: document.documentElement.scrollHeight }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+</body>
+</html>
