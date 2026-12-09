@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHY 152 Lab 07 &mdash; Magnetic Field of a Solenoid</title>
+<style>
+  /* FLCC Physics lab manual - PHY 152, Lab 07 "Magnetic Field of a Solenoid".
+     Build record: Logs\LOG_ENTRY_2026-12-09_M3-M6_Labs_Built.md
+     Built from PHY152\Lab_Resources\_build\ (kit.py + lab7.py).
+     ================================================================== */
+
+
+:root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --sans:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:1.1rem; line-height:1.6;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+
+  .eyebrow{
+    font-family:var(--sans); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:700; }
+  h1{ font-size:2rem; line-height:1.2; margin:1rem 0 .25rem; font-weight:700; }
+  h2{ font-size:1.3rem; margin:2rem 0 .8rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.4rem 0 .4rem; font-weight:700; color:var(--green-deep); }
+
+  .synopsis{
+    background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0;
+  }
+  .synopsis .label{
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:700; display:block; margin-bottom:.25rem;
+  }
+  .logistics{ display:flex; flex-wrap:wrap; gap:.5rem .6rem; margin:1.1rem 0 0; font-size:.9rem; }
+  .logistics .chip{ background:#fff; border:1px solid var(--rule); border-radius:20px; padding:.3rem .85rem; }
+  .logistics .chip b{ color:var(--green-deep); }
+
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe .head{
+    background:var(--green-soft); border-bottom:1px solid var(--rule);
+    padding:.6rem 1.1rem; display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap;
+  }
+  .pe .head strong{ font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:700; }
+  .pe .head span{ font-size:.88rem; color:var(--muted); }
+  .pe ul{ list-style:none; margin:0; padding:.5rem .6rem; }
+  .pe li{ display:flex; gap:.7rem; align-items:flex-start; padding:.5rem .6rem; border-radius:6px; }
+  .pe li + li{ border-top:1px solid var(--rule); }
+  .pe li .tick{
+    flex:none; width:1.6rem; height:1.6rem; border-radius:50%;
+    background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:.72rem; font-weight:700; margin-top:.1rem;
+  }
+  .pe li .txt{ flex:1; }
+
+  .prior{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.8rem 0; }
+  .prior .head{
+    background:linear-gradient(90deg, var(--green), var(--green-deep));
+    color:#fff; padding:.7rem 1.1rem; display:flex; align-items:center; gap:.6rem;
+  }
+  .prior .head .spark{ font-size:1.15rem; line-height:1; }
+  .prior .head strong{ font-size:1rem; }
+  .prior .body{ padding:1rem 1.1rem 1.15rem; }
+  .prior p{ margin:.2rem 0 1rem; }
+  .prior p:last-child{ margin-bottom:0; }
+  .prior .cases{ display:grid; gap:.7rem; grid-template-columns:1fr; margin:.4rem 0 1rem; }
+  @media (min-width:560px){ .prior .cases{ grid-template-columns:1fr 1fr; } }
+  .case{ background:var(--green-soft); border-radius:8px; padding:.75rem .8rem; }
+  .case .emoji{ font-size:1.5rem; line-height:1; display:block; margin-bottom:.35rem; }
+  .case b{ font-size:.98rem; display:block; }
+  .case small{ color:var(--muted); font-size:.9rem; display:block; }
+
+  ol.questions{ margin:.2rem 0 0; padding-left:1.3rem; list-style-type:upper-roman; }
+  ol.questions li{ margin:.35rem 0; }
+  ol.steps{ padding-left:1.3rem; }
+  ol.steps > li{ margin:.45rem 0; line-height:1.45; }   /* margin was .65, leading was the
+     body 1.6.  Tighter leading is normal for a numbered procedure and it is the single
+     biggest lever on a 60-step lab: it is what brings the page under D2L MAX_FRAME_HEIGHT. */
+  ul.kit{ padding-left:1.3rem; }
+  ul.kit li{ margin:.22rem 0; }
+
+  .eqn{
+    font-family:"Cambria Math", Calibri, Carlito, serif; font-size:1.18rem; text-align:center;
+    background:#fff; border:1px solid var(--rule); border-radius:8px; padding:.8rem 1rem; margin:.9rem 0;
+    color:var(--green-deep); font-weight:700; letter-spacing:.02em;
+  }
+  .eqn small{ display:block; font-family:var(--sans); font-size:.85rem; font-weight:400; color:var(--muted); margin-top:.4rem; letter-spacing:0; }
+
+  table.spec{ width:100%; border-collapse:collapse; margin:.9rem 0 1.2rem; font-size:.95rem; }
+  table.spec th, table.spec td{ border:1px solid var(--rule); padding:.45rem .6rem; text-align:left; vertical-align:top; }
+  table.spec th{ background:var(--green-soft); color:var(--green-deep); font-weight:700; }
+  table.spec caption{ caption-side:top; text-align:left; font-size:.86rem; color:var(--muted); padding-bottom:.35rem; }
+
+  .probe{
+    border:1px solid var(--rule); border-left:4px solid var(--amber);
+    border-radius:0 8px 8px 0; padding:1rem 1.1rem; margin:1.6rem 0; background:#fffdf8;
+  }
+  .probe .q{ font-weight:700; margin:0 0 .7rem; }
+  .probe .opts{ display:grid; gap:.5rem; }
+  .probe .opt{
+    font-family:var(--sans); font-size:1rem; text-align:left; color:var(--ink);
+    border:1px solid var(--rule); background:#fff; border-radius:6px; padding:.55rem .8rem; cursor:pointer;
+  }
+  .probe .opt:hover{ border-color:var(--amber); }
+  .probe .opt.correct{ border-color:var(--green); background:var(--green-soft); }
+  .probe .opt.wrong{ border-color:#c0392b; background:#fdecea; }
+  .probe .feedback{ font-size:.95rem; margin-top:.7rem; color:var(--green-deep); min-height:1.2em; }
+
+  .watch{
+    border:1px solid var(--rule); border-left:4px solid var(--amber);
+    border-radius:0 8px 8px 0; padding:.85rem 1.1rem; margin:1.3rem 0; background:#fffdf8;
+  }
+  .watch b{ color:#9a5c10; }
+
+  .ticket{ border:1px solid var(--rule); border-radius:12px; overflow:hidden; margin:1.6rem 0; }
+  .ticket .t-head{ background:linear-gradient(90deg, var(--green), var(--green-deep)); color:#fff; padding:.75rem 1.1rem; }
+  .ticket .t-head strong{ font-size:1.02rem; display:flex; align-items:center; gap:.5rem; }
+  .ticket .t-head .sub{ display:block; font-size:.88rem; opacity:.92; margin-top:.2rem; }
+  .ticket .t-body{ padding:1rem 1.1rem 1.2rem; }
+  .check-group{ margin:0 0 1.1rem; }
+  .check-group > .gh{
+    font-size:.8rem; letter-spacing:.07em; text-transform:uppercase; color:var(--green);
+    font-weight:700; display:block; margin-bottom:.4rem;
+  }
+  .check-group label{ display:flex; gap:.6rem; align-items:flex-start; font-size:.97rem;
+    border:1px solid var(--rule); border-radius:6px; padding:.5rem .7rem; margin-bottom:.4rem; cursor:pointer; background:#fff; }
+  .check-group label:hover{ border-color:var(--green); }
+  .check-group input{ margin-top:.25rem; accent-color:var(--green); flex:none; }
+  .check-group input:checked + span{ color:var(--muted); text-decoration:line-through; }
+  .ticket .score{
+    font-weight:700; font-size:.98rem; margin-top:.6rem; padding:.7rem .95rem; border-radius:8px;
+    background:var(--green-soft); border:1px solid var(--rule);
+  }
+
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none; color:inherit; display:block; background:#fff; }
+  .dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ cursor:default; background:#fbfdfc; }
+  .dl-card.static:hover{ border-color:var(--rule); background:#fbfdfc; }
+  .dl-card .kind{ font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:700; }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.95rem; color:var(--muted); }
+
+  .refs{ font-size:1rem; }
+  footer{ margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.88rem; color:var(--muted); }
+  footer .attrib{ display:block; margin-top:.3rem; }
+
+  @media print{
+    body{ font-size:11pt; }
+    .note-wrap{ max-width:none; padding:0; }
+    .ticket, .pe, .prior, .probe, table.spec{ break-inside:avoid; }
+    h2, h3{ break-after:avoid; }
+    a{ color:inherit; text-decoration:none; }
+    .probe .opts{ counter-reset:opt; }
+    .probe .opt{ cursor:default; border:none; padding:.12rem 0 .12rem 1.8rem; position:relative; background:none; }
+    .probe .opt::before{
+      counter-increment:opt; content:"(" counter(opt, upper-alpha) ")";
+      position:absolute; left:0; font-weight:700; color:#5c6b62;
+    }
+    .probe .feedback{ display:none; }
+    .check-group label{ break-inside:avoid; }
+    .ticket .score{ display:none; }
+  }
+
+  .calc152{ border-left:4px solid #6b4fa8; background:#f7f5fc; padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .calc152 h3{ font-size:1.06rem; margin:.1rem 0 .5rem; font-weight:700; color:#4a3579; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; display:block; margin-bottom:.4rem; }
+  /* VIDEO EMBEDS.  The LB01 .video rule styled a dashed PLACEHOLDER box with no iframe in it,
+     so an embed inherited the HTML default 300x150 and collapsed.  A real embed needs its own
+     aspect box.  The pair sits two-up on the desktop column and stacks below 560px. */
+  .video-pair{ display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin:1.4rem 0; }
+  .video-pair .video{ margin:0; }
+  .video{ border:1px solid var(--rule); border-radius:8px; padding:.55rem .6rem .5rem;
+          background:#fbfdfc; margin:1.4rem 0; }
+  .video iframe{ display:block; width:100%; aspect-ratio:16/9; height:auto; border:0;
+          border-radius:6px; background:#0d0f0e; }
+  .video .cap{ display:block; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.78rem;
+          line-height:1.35; color:var(--muted); margin-top:.4rem; }
+  @media (max-width:560px){ .video-pair{ grid-template-columns:1fr; } }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.55rem .9rem .45rem; margin:.9rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.4rem; }
+  table.grid{ border-collapse:collapse; width:100%; margin:.8rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.93rem; }
+  table.grid th{ background:var(--green-soft); color:var(--green-deep); text-align:left; padding:.42rem .65rem; border:1px solid var(--rule); font-weight:600; }
+  table.grid td{ padding:.38rem .65rem; border:1px solid var(--rule); color:var(--muted); }
+  .eqn{ text-align:center; margin:.7rem 0; font-size:1.08rem; }
+  .warn{ border-left:4px solid var(--amber); background:#fdf6e9; padding:.8rem 1.05rem; margin:1.1rem 0; border-radius:0 6px 6px 0; }
+
+</style>
+</head>
+<body>
+<div class="note-wrap">
+<div class="eyebrow"><span><strong>FLCC Physics</strong></span><span>PHY 152 &middot; Module 5</span><span>Lab 07</span></div>
+<h1>Magnetic Field of a Solenoid: Weighing a Magnetic Force to Find &mu;<sub>0</sub></h1>
+<div class="synopsis"><span class="label">Synopsis</span>A current balance pits the magnetic force on the end of a blade inside a solenoid against the weight of tiny pieces of wire. Balancing it again and again as wire is added gives a straight line of I<sup>2</sup> against mass, and its slope gives the permeability of free space, &mu;<sub>0</sub>. The data come from the lab videos; the analysis and the report are yours.</div>
+<div class="logistics"><span class="chip"><b>Code</b> LB7-M5</span><span class="chip"><b>Due</b> See the Module&nbsp;5 Lab&nbsp;7 folder on Brightspace</span><span class="chip"><b>Pairs with</b> Note&nbsp;1</span><span class="chip"><b>Where</b> From the videos, at home</span><span class="chip"><b>Report</b> Full lab report &mdash; use the Lab Template</span></div>
+<h2>The lab videos</h2>
+<div class="warn"><b>These videos are the experiment.</b>&nbsp; This lab was filmed in the physics laboratory with Professor Araci. Every measurement comes off the video, so pause it often and keep this handout beside you. <b>Take screenshots as you go</b> &mdash; they are the figures in your report.</div>
+<div class="video-pair"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/wsVWoKZhSHw" title="Part 1 &mdash; introduction" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><span class="cap">Part 1 &mdash; introduction</span></div><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/EhqiaRIL6Js" title="Part 2 &mdash; wiring the circuit" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><span class="cap">Part 2 &mdash; wiring the circuit</span></div></div>
+<div class="video-pair"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/StHJyj2fEQo" title="Part 3 &mdash; the dimensions" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><span class="cap">Part 3 &mdash; the dimensions</span></div><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/JdN13VDtp3Y?start=4" title="Part 4 &mdash; data, first pieces" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><span class="cap">Part 4 &mdash; data, first pieces</span></div></div>
+<div class="video-pair"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/mD8Vm7ymu44" title="Part 5 &mdash; data, continued" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><span class="cap">Part 5 &mdash; data, continued</span></div><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kq-2Fp9ZXQ8" title="Part 6 &mdash; data, last pieces" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><span class="cap">Part 6 &mdash; data, last pieces</span></div></div>
+<h2>What you need</h2>
+<ul class="kit"><li>Variable power supply</li><li>Multimeter, on DC current</li><li>Air-core solenoid with a conductive blade on hangers</li><li>Connecting leads</li><li>A length of stranded wire, stripped, and a balance to weigh it</li><li>A ruler</li></ul>
+<div class="fig"><svg viewBox="0 40.0 620 170.0" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit: power supply, multimeter on DC current, solenoid and blade, all in series" style="max-width:620px;margin:0 auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="context-stroke"/></marker></defs><rect x="20.0" y="60.0" width="120.0" height="70.0" rx="6.0" fill="#f6f1e4" stroke="#8a7a52" stroke-width="1.50"/><text x="80.0" y="90.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="14" fill="#1d2b23" text-anchor="middle" font-weight="600">variable</text><text x="80.0" y="108.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="14" fill="#1d2b23" text-anchor="middle" font-weight="600">power supply</text><rect x="200.0" y="54.0" width="92.0" height="82.0" rx="8.0" fill="#f0f3f6" stroke="#56645c" stroke-width="1.50"/><rect x="212.0" y="64.0" width="68.0" height="24.0" rx="3.0" fill="#dfe9df" stroke="#56645c" stroke-width="1.00"/><text x="246.0" y="82.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="14" fill="#1d2b23" text-anchor="middle" font-weight="700">1.84 A</text><text x="246.0" y="112.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="13" fill="#1d2b23" text-anchor="middle" font-weight="600">multimeter</text><text x="246.0" y="128.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="12" fill="#5b6b61" text-anchor="middle" font-weight="400">(DC current)</text><rect x="350.0" y="66.0" width="150.0" height="58.0" rx="6.0" fill="#e7ecf4" stroke="#5f6f8f" stroke-width="1.50"/><line x1="358.0" y1="66.0" x2="364.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="370.0" y1="66.0" x2="376.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="382.0" y1="66.0" x2="388.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="394.0" y1="66.0" x2="400.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="406.0" y1="66.0" x2="412.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="418.0" y1="66.0" x2="424.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="430.0" y1="66.0" x2="436.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="442.0" y1="66.0" x2="448.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="454.0" y1="66.0" x2="460.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="466.0" y1="66.0" x2="472.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="478.0" y1="66.0" x2="484.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><line x1="490.0" y1="66.0" x2="496.0" y2="124.0" stroke="#5f6f8f" stroke-width="1.20"/><text x="425.0" y="56.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="14" fill="#1d2b23" text-anchor="middle" font-weight="600">solenoid</text><rect x="470.0" y="90.0" width="130.0" height="9.0" rx="2.0" fill="#9aa8a0" stroke="#56645c" stroke-width="1.20"/><text x="560.0" y="116.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="14" fill="#1d2b23" text-anchor="middle" font-weight="600">blade</text><polyline points="140.0,80.0 200.0,80.0" fill="none" stroke="#b3261e" stroke-width="2.20" stroke-linejoin="round"/><polyline points="292.0,80.0 350.0,80.0" fill="none" stroke="#b3261e" stroke-width="2.20" stroke-linejoin="round"/><polyline points="500.0,108.0 520.0,108.0 520.0,170.0 330.0,170.0 330.0,124.0" fill="none" stroke="#1d2b23" stroke-width="2.20" stroke-linejoin="round"/><polyline points="590.0,99.0 590.0,186.0 80.0,186.0 80.0,130.0" fill="none" stroke="#1d2b23" stroke-width="2.20" stroke-linejoin="round"/><text x="310.0" y="202.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="14" fill="#1e6b3c" text-anchor="middle" font-weight="700">one series loop: the same current I in the solenoid and in the blade</text></svg><span class="fig-note"><b>Fig.&nbsp;1</b>&nbsp; The supply, the multimeter, the solenoid and the blade are connected in one series loop, so the same current flows in the solenoid and in the blade. (With a variable-output supply, no rheostat is needed.)</span></div>
+<h2>Theory</h2>
+<div class="fig"><svg viewBox="0 4.0 640 326.0" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Current balance: blade on a fulcrum with its end inside the solenoid, magnetic force at distance a, added weight at distance b, and the end segment of length L" style="max-width:640px;margin:0 auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="context-stroke"/></marker></defs><rect x="30.0" y="112.0" width="200.0" height="116.0" rx="8.0" fill="#eef2f8" stroke="#5f6f8f" stroke-width="1.60"/><line x1="40.0" y1="112.0" x2="40.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="53.0" y1="112.0" x2="53.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="66.0" y1="112.0" x2="66.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="79.0" y1="112.0" x2="79.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="92.0" y1="112.0" x2="92.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="105.0" y1="112.0" x2="105.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="118.0" y1="112.0" x2="118.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="131.0" y1="112.0" x2="131.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="144.0" y1="112.0" x2="144.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="157.0" y1="112.0" x2="157.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="170.0" y1="112.0" x2="170.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="183.0" y1="112.0" x2="183.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="196.0" y1="112.0" x2="196.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="209.0" y1="112.0" x2="209.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><line x1="222.0" y1="112.0" x2="222.0" y2="228.0" stroke="#c5cfe0" stroke-width="1.00"/><text x="130.0" y="104.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="13" fill="#1d2b23" text-anchor="middle" font-weight="600">solenoid: N turns over length l</text><line x1="44.0" y1="130.0" x2="104.0" y2="130.0" stroke="#1636c8" stroke-width="1.40" marker-end="url(#ah)"/><line x1="44.0" y1="150.0" x2="104.0" y2="150.0" stroke="#1636c8" stroke-width="1.40" marker-end="url(#ah)"/><line x1="44.0" y1="192.0" x2="104.0" y2="192.0" stroke="#1636c8" stroke-width="1.40" marker-end="url(#ah)"/><line x1="44.0" y1="212.0" x2="104.0" y2="212.0" stroke="#1636c8" stroke-width="1.40" marker-end="url(#ah)"/><text x="48.0" y="126.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="16" fill="#1636c8" text-anchor="start" font-style="italic" font-weight="700">B</text><rect x="110.0" y="165.0" width="470.0" height="10.0" rx="2.0" fill="#9aa8a0" stroke="#56645c" stroke-width="1.30"/><path d="M 330.0 175.0 L 316.0 202.0 L 344.0 202.0 Z" fill="#8d9aa3" stroke="#1d2b23" stroke-width="1.40"/><text x="350.0" y="198.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="13" fill="#5b6b61" text-anchor="start" font-weight="400">fulcrum</text><line x1="120.0" y1="176.0" x2="120.0" y2="236.0" stroke="#b3261e" stroke-width="2.60" marker-end="url(#ah)"/><text x="130.0" y="254.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="16" fill="#b3261e" text-anchor="start" font-style="italic" font-weight="700">F<tspan baseline-shift="sub" font-size="11">m</tspan></text><rect x="560.0" y="150.0" width="14.0" height="15.0" rx="2.0" fill="#c77b1f" stroke="#7a4b10" stroke-width="1.00"/><line x1="567.0" y1="176.0" x2="567.0" y2="236.0" stroke="#c77b1f" stroke-width="2.60" marker-end="url(#ah)"/><text x="577.0" y="232.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="16" fill="#c77b1f" text-anchor="start" font-style="italic" font-weight="700">mg</text><text x="567.0" y="142.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="13" fill="#c77b1f" text-anchor="middle" font-weight="400">added wire</text><line x1="120.0" y1="240.0" x2="120.0" y2="288.0" stroke="#1e6b3c" stroke-width="0.90" stroke-dasharray="3 3"/><line x1="330.0" y1="204.0" x2="330.0" y2="288.0" stroke="#1e6b3c" stroke-width="0.90" stroke-dasharray="3 3"/><line x1="567.0" y1="240.0" x2="567.0" y2="288.0" stroke="#1e6b3c" stroke-width="0.90" stroke-dasharray="3 3"/><line x1="120.0" y1="282.0" x2="330.0" y2="282.0" stroke="#1e6b3c" stroke-width="1.40" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="225.0" y="304.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="17" fill="#1e6b3c" text-anchor="middle" font-style="italic" font-weight="700">a</text><line x1="330.0" y1="282.0" x2="567.0" y2="282.0" stroke="#1e6b3c" stroke-width="1.40" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="448.5" y="304.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="17" fill="#1e6b3c" text-anchor="middle" font-style="italic" font-weight="700">b</text><rect x="360.0" y="10.0" width="268.0" height="104.0" rx="6.0" fill="#ffffff" stroke="#d7e2da" stroke-width="1.00"/><text x="372.0" y="26.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="12" fill="#5b6b61" text-anchor="start" font-weight="400">top view of the blade&rsquo;s end</text><polyline points="608.0,44.0 412.0,44.0 412.0,84.0 608.0,84.0" fill="none" stroke="#1d2b23" stroke-width="3.00" stroke-linejoin="round"/><line x1="412.0" y1="48.0" x2="412.0" y2="80.0" stroke="#b3261e" stroke-width="3.40"/><line x1="396.0" y1="44.0" x2="396.0" y2="84.0" stroke="#1e6b3c" stroke-width="1.20" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="388.0" y="70.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="16" fill="#1e6b3c" text-anchor="end" font-style="italic" font-weight="700">L</text><line x1="562.0" y1="37.0" x2="512.0" y2="37.0" stroke="#1d2b23" stroke-width="1.20" marker-end="url(#ah)"/><line x1="512.0" y1="91.0" x2="562.0" y2="91.0" stroke="#1d2b23" stroke-width="1.20" marker-end="url(#ah)"/><text x="582.0" y="41.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="14" fill="#1d2b23" text-anchor="start" font-style="italic" font-weight="700">I</text><text x="434.0" y="69.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="12" fill="#b3261e" text-anchor="start" font-weight="700">only this end crosses B</text></svg><span class="fig-note"><b>Fig.&nbsp;2</b>&nbsp; The current balance. The blade&rsquo;s end sits inside the solenoid, where the field B runs along the axis. Only the end segment of length L crosses the field, so only it feels a force, F<sub>m</sub>, a distance a from the fulcrum. The added wire hangs a distance b on the other side.</span></div>
+<p>When the blade balances on its fulcrum, the torques about the fulcrum add to zero:</p>
+<div class="eqn">F<sub>m</sub> a &nbsp;&minus;&nbsp; m g b &nbsp;=&nbsp; 0&emsp;&emsp;(1)</div>
+<p>where F<sub>m</sub> is the magnetic force in newtons, m the added mass in kilograms, g the gravitational acceleration, a the distance from the fulcrum to where the magnetic force acts, and b the distance from the fulcrum to the added mass. The magnetic force on the end segment is</p>
+<div class="eqn">F &nbsp;=&nbsp; I L B&emsp;&emsp;(2)</div>
+<p>with I the current in amperes, L the length of the end segment in metres and B the field in teslas. Near the centre of a long solenoid the field is</p>
+<div class="eqn">B &nbsp;=&nbsp; &mu;<sub>0</sub> n I, &emsp; n = N / l&emsp;&emsp;(3)</div>
+<p>where &mu;<sub>0</sub> is the permeability of free space and n the number of turns per unit length, in m<sup>&minus;1</sup>. <b>The solenoid length l is not the blade length L</b> &mdash; mixing them up is the most common mistake in this lab. Because the solenoid and the blade are in series, the same I appears in both (2) and (3), and combining them with (1) gives</p>
+<div class="eqn">I<sup>2</sup> &nbsp;=&nbsp; ( b g / a &mu;<sub>0</sub> n L ) &thinsp; m&emsp;&emsp;(4)</div>
+<p>So I<sup>2</sup> against m is a straight line through the origin, and its slope is b g / (a &mu;<sub>0</sub> n L). Everything in that slope except &mu;<sub>0</sub> you measure.</p>
+<h2>Procedure</h2>
+<div class="warn"><b>Watch your units.</b>&nbsp; This lab has many length measurements, some in centimetres and some needed in metres. In every sample calculation, write the units and cancel them. It is very easy to be off by a factor of 100.</div>
+<p>Professor Araci performs these steps in the video. Follow along and record what each step asks for.</p>
+<ol class="steps"><li>About 15&nbsp;cm of stranded wire has its insulation removed and is weighed. Record its length and mass in Table&nbsp;1, with the number of strands in it.</li><li>Calculate the mass per unit length of a <b>single strand</b>, &lambda;, in mg/cm.</li><li>A single strand is cut into ten pieces, each about 1.0 to 2.0&nbsp;cm long.</li><li>Record the length l of the solenoid in cm and its number of turns N, and calculate n = N/l in m<sup>&minus;1</sup>.</li><li>With the power off, the power supply, the multimeter, the solenoid and the blade&rsquo;s hangers are connected in series (Fig.&nbsp;1).</li><li>With the power still off, the blade is balanced on its hangers with its conductive end inside the solenoid. Small adjustments to the hooks bring it into balance.</li><li>The blade is lifted off and the lengths a, b and L are measured (Part&nbsp;3 of the video). Record them in Table&nbsp;1, in cm.</li><li>The blade goes back on the hangers, end inside the solenoid, still balanced, and the multimeter is set to DC current.</li><li>One piece of wire is placed on the non-conductive end of the blade. Record its length in Table&nbsp;2.</li><li>The current is raised slowly until the magnetic force brings the blade back into balance &mdash; checked against a ruler held upright near the blade&rsquo;s open end. Record that current in Table&nbsp;2.</li><li>The current never exceeds 2.5&nbsp;A.</li><li>A second piece is added and the balance found again; then at least seven or eight more pieces, one at a time.</li></ol>
+<table class="grid"><caption>Table 1 &mdash; the wire and the apparatus (raw data)</caption><tr><th>Quantity</th><th>Value</th><th>Unit</th></tr><tr><td>Length of the stripped wire</td><td></td><td>cm</td></tr><tr><td>Mass of the stripped wire</td><td></td><td>mg</td></tr><tr><td>Number of strands in it</td><td></td><td>&mdash;</td></tr><tr><td>Number of turns of the solenoid, N</td><td></td><td>&mdash;</td></tr><tr><td>Length of the solenoid, l</td><td></td><td>cm</td></tr><tr><td>Fulcrum to the magnetic force, a</td><td></td><td>cm</td></tr><tr><td>Fulcrum to the added wire, b</td><td></td><td>cm</td></tr><tr><td>Length of the blade&rsquo;s end segment, L</td><td></td><td>cm</td></tr></table>
+<div class="video-pair" style="align-items:start"><table class="grid"><caption>Table 2 &mdash; balancing currents (raw data)</caption><tr><th>Trial</th><th>Length of piece added (cm)</th><th>Balancing current I (A)</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr><tr><td>4</td><td></td><td></td></tr><tr><td>5</td><td></td><td></td></tr><tr><td>6</td><td></td><td></td></tr><tr><td>7</td><td></td><td></td></tr><tr><td>8</td><td></td><td></td></tr><tr><td>9</td><td></td><td></td></tr><tr><td>10</td><td></td><td></td></tr></table><table class="grid"><caption>Table 3 &mdash; mass and current squared (processed)</caption><tr><th>Trial</th><th>Total added mass m (kg)</th><th>I<sup>2</sup> (A<sup>2</sup>)</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr><tr><td>4</td><td></td><td></td></tr><tr><td>5</td><td></td><td></td></tr><tr><td>6</td><td></td><td></td></tr><tr><td>7</td><td></td><td></td></tr><tr><td>8</td><td></td><td></td></tr><tr><td>9</td><td></td><td></td></tr><tr><td>10</td><td></td><td></td></tr></table></div>
+<h2>Analysis</h2>
+<ol class="steps"><li>For each trial, find the <b>total</b> mass of wire on the blade from &lambda; and the total length added so far, and convert it to kilograms. Record it in Table&nbsp;3.</li><li>Square each balancing current and record I<sup>2</sup> in Table&nbsp;3.</li><li>In Excel, plot I<sup>2</sup> against m as a scatter plot.</li><li>Add a linear trendline, and display its equation and R<sup>2</sup> on the chart.</li><li>From the slope and your measured a, b, L and n, calculate &mu;<sub>0</sub> with equation (4). Call it (&mu;<sub>0</sub>)<sub>exp</sub>.</li><li>Calculate its percent accuracy error against the accepted value, &mu;<sub>0</sub> = 4&pi; &times; 10<sup>&minus;7</sup>&nbsp;N/A<sup>2</sup> = 1.26 &times; 10<sup>&minus;6</sup>&nbsp;N/A<sup>2</sup>.</li></ol>
+<h2>What your report must contain</h2>
+<p>A full lab report on the Lab Template, with every section the course asks for. For this lab in particular:</p>
+<ul><li><b>Introduction:</b> the goal and the procedure in 200 &plusmn; 20 words, with equations (1)&ndash;(4) numbered, every symbol defined, and l kept distinct from L.</li><li><b>Data:</b> Tables 1 and 2; <b>Analysis:</b> Table&nbsp;3 and the graph of I<sup>2</sup> against m with its trendline, equation and R<sup>2</sup>.</li><li><b>Sample calculations</b>, each shown on its own with units cancelled: &lambda; in mg/cm, n in m<sup>&minus;1</sup>, an added mass in kg, an I<sup>2</sup>, (&mu;<sub>0</sub>)<sub>exp</sub> from the slope, and the percent error.</li><li><b>Discussion:</b> (&mu;<sub>0</sub>)<sub>exp</sub> and its error in bold, argued from your graph and R<sup>2</sup>, with specific sources of error.</li><li><b>A hand-drawn schematic</b> of the setup, on paper, showing where each length is measured from and to, and <b>at least three screenshots</b> from the videos, titled and captioned.</li><li><b>References</b>, including a source for the permeability of free space, the textbook, this handout and the videos.</li></ul>
+
+<h2>Additional Questions</h2>
+<p>These use calculus, and PHY&nbsp;152 is the calculus course, so both are part of your report. Use your class notes, and show every step.</p>
+<div class="fig"><svg viewBox="0 22.0 560 228.0" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A circular current loop of radius R and a point P on its axis a distance z from the centre" style="max-width:560px;margin:0 auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="context-stroke"/></marker></defs><ellipse cx="180.0" cy="125.0" rx="34" ry="92" fill="none" stroke="#1636c8" stroke-width="3"/><line x1="172.0" y1="33.0" x2="190.0" y2="34.0" stroke="#1636c8" stroke-width="2.20" marker-end="url(#ah)"/><text x="198.0" y="33.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="16" fill="#1636c8" text-anchor="start" font-style="italic" font-weight="700">I</text><line x1="70.0" y1="125.0" x2="510.0" y2="125.0" stroke="#1d2b23" stroke-width="1.40" marker-end="url(#ah)"/><text x="516.0" y="130.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="13" fill="#1d2b23" text-anchor="start" font-weight="400">axis</text><line x1="180.0" y1="125.0" x2="180.0" y2="33.0" stroke="#1e6b3c" stroke-width="1.40" marker-end="url(#ah)"/><text x="188.0" y="79.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="16" fill="#1e6b3c" text-anchor="start" font-style="italic" font-weight="700">R</text><circle cx="420.0" cy="125.0" r="4.5" fill="#1d2b23"/><text x="420.0" y="111.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="16" fill="#1d2b23" text-anchor="middle" font-style="italic" font-weight="700">P</text><line x1="180.0" y1="233.0" x2="420.0" y2="233.0" stroke="#5b6b61" stroke-width="1.20" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="300.0" y="227.0" font-family="Calibri, Carlito, Arial, sans-serif" font-size="16" fill="#5b6b61" text-anchor="middle" font-style="italic" font-weight="700">z</text></svg><span class="fig-note"><b>Fig.&nbsp;3</b>&nbsp; A circular loop of radius R carrying a current I, and a point P on its axis a distance z from the centre.</span></div>
+<ol class="questions" style="list-style-type:lower-alpha"><li>Derive the magnetic field on the axis of a circular current-carrying loop.</li><li>Extend that result to many loops to derive the magnetic field at the centre of a solenoid, equation (3).</li></ol>
+
+<h2>Questions for your discussion</h2>
+<ol class="steps"><li>How close is your (&mu;<sub>0</sub>)<sub>exp</sub> to the accepted value, and what does your R<sup>2</sup> say about the straight-line model?</li><li>Equation (4) says the line passes through the origin. Does yours? What would a non-zero intercept mean about the starting balance?</li><li>Why is it I<sup>2</sup>, not I, that is proportional to m here? What would change if the solenoid had its own separate supply?</li><li>The long sides of the blade also carry current inside the solenoid. Why do they feel no force from its field?</li><li>The field near the mouth of a solenoid is weaker than &mu;<sub>0</sub>nI. If the blade&rsquo;s end sat near the mouth, would your (&mu;<sub>0</sub>)<sub>exp</sub> come out high or low? Why?</li></ol>
+
+
+<div class="downloads">
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/PHY152_LB07_Magnetic_Field_Of_A_Solenoid.pdf" target="_blank" rel="noopener"><span class="kind">Handout &middot; PDF</span><span class="name">This lab, printable</span><span class="hint">take it to the desk with the videos.</span></a>
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/PHY152_LB07_Example_Workbook.xlsx" target="_blank" rel="noopener"><span class="kind">Excel</span><span class="name">Data workbook</span><span class="hint">Tables 1&ndash;3, with &lambda;, n and the masses set up.</span></a>
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/PHY152_LB07_Example_Starter.docx" target="_blank" rel="noopener"><span class="kind">Word</span><span class="name">Report starter</span><span class="hint">the section headings and what goes in each.</span></a>
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/PHY152_LB07_Rubric.docx" target="_blank" rel="noopener"><span class="kind">Word</span><span class="name">Grading rubric</span><span class="hint">the Brightspace rubric, cell for cell.</span></a>
+</div>
+
+<footer><span class="attrib">Lab manual rebuilt for FLCC PHY 152, 2026, from the handout issued with this course.&nbsp; The original carries no author attribution and no copyright notice, and none is claimed here.&nbsp; Two errors in the source handout are corrected on this page.&nbsp; The figures are redrawn and the data tables rebuilt.</span></footer>
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script><script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+</div>
+</body>
+</html>
