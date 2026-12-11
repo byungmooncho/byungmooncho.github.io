@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 N11 &mdash; Amp&egrave;re&rsquo;s Law</title>
+<style>
+  /* FLCC Physics note page - Module 5, Magnetism, Note 11,
+     "Ampere's Law".
+
+     PROVENANCE AND COURSE NAMES LIVE IN THE LOG ENTRY, NOT HERE.
+
+     SOURCE.  Section 2 of his 25SP master "M5 N3 Magnetic Fields In Various
+     Geometry", dated 5/1/2025 - pages 3 and 4, exactly.  Section 1 is pages
+     1-2 (Notes 8, 9 and 10); section 3 is pages 5-6 (Note 12).
+
+     HIS CONTENT, IN HIS ORDER.
+       The Gauss reminder he writes ABOVE his own heading, in his own hand:
+         "Reminder: Gauss Law" with the closed-surface integral.
+       The law, large and in blue:  closed-path integral of B.dl = mu0 I,
+         with "closed path" written under the integral sign.
+       His statement of it, carried word for word on the page: "Over an
+         arbitrary closed path where I is the total current passing through
+         any open surface whose perimeter is the path of integration, only
+         current inside is considered."
+       His annotations on the printed Amperian-path figures: "encloses the
+         wire" and "does not enclose wire".
+       His green note on the component figure: "radial component is zero!!
+         B-Field has circular symmetry", and then
+         closed integral of B.dl = B times closed integral of dl = B(2 pi r)
+         = mu0 I, so B = mu0 I / 2 pi r.
+       The thick wire: his ringed I = I0 (pi r^2)/(pi a^2), then
+         a) Inside r <= a:  B = mu0 I0 /(2 pi r) . (r^2/a^2) = mu0 I r/(2 pi a^2)
+         b) Outside r >= a: B = mu0 I0 /(2 pi r) . (a^2/a^2) = mu0 I0/(2 pi r)
+       Page 4: mu0 = 4 pi x 10^-7 T.m/A, the three loops with his counts
+         (a) 2+5-3-4 = 0 A, (b) +2 A, (c) 7+5-3 = +9 A, and the two line
+         integrals a) mu0(0) = 0 and b) mu0(2 A) = 2.51e-6 T.m.
+       THE 2.51e-6 IS RECOMPUTED AT BUILD TIME and asserted against his.
+
+     FIGURES.  Five.  Figures 1-3 carry the geometry of the printed OpenStax
+     figures on his page 3, which he annotates heavily; the printed art is not
+     reproduced.
+
+     FIGURE 4 IS COMPUTED, NOT SKETCHED.  His page has the printed B-against-r
+     graph; here both halves are sampled from the same function and the build
+     asserts the peak at r = a and the continuity there.  A sketched curve on
+     this figure would be a curve that only LOOKS like the answer.
+
+     ⚠ FIGURE 5 IS REDRAWN FACE-ON, where his sheet (OpenStax's art) draws the
+     three loops in perspective.  Face-on, the sign of each current is a dot or
+     a cross and the arithmetic is visible; in perspective it is guesswork.
+     His three answers are unchanged, and panel (b) keeps the point his own
+     sentence makes - two of its three wires never pass through the path.
+
+     NOT HIS, and listed in the key's watch box: the section headings, the
+     synopsis, the reveal labels, the Looking ahead, the remark that the
+     "any surface" clause is what Note 21 breaks, the note that a field with a
+     step would need a surface current, and the sentence under each reveal.
+   */
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:"Segoe UI", system-ui, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:"Segoe UI", system-ui, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:"Segoe UI", system-ui, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:"Segoe UI", system-ui, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+</style>
+</head>
+<body>
+
+<div class="note-wrap">
+<p class="eyebrow">Module 5 &middot; Note 11</p>
+<h1>Ampère&rsquo;s Law</h1>
+<p class="subtitle">The same answers as the last three notes, without the integral.</p>
+<div class="synopsis"><p>Three notes of adding up elements have produced three results, and the hardest of them &mdash; the straight wire &mdash; needed a substitution and a limit to reach an answer you could almost have guessed from the symmetry. This note is the shortcut: a law that reads the field straight off the symmetry, recovers the straight wire in three lines, and then does a problem the element method would find genuinely hard.</p></div>
+<h2>A reminder first</h2>
+<p>He opens this section by writing one line from Module&nbsp;3 above his own heading:</p>
+<p class="disp">&#8750;<sub>S</sub> <span style="text-decoration:overline"><i>E</i></span> &middot; d<i>A</i> = <i>q</i> / <i>&#949;</i><sub>0</sub></p>
+<p>Gauss&rsquo;s law. It is here because the law in this note has the same shape and the same habit of mind: <b>pick a surface or a path that the symmetry makes easy, and the integral stops being an integral.</b> Gauss turned charge into field without integrating over the charge; this does the same for current.</p>
+<h2>The law</h2>
+<p class="disp"><b>&#8750; <span style="text-decoration:overline"><i>B</i></span> &middot; d<i>&#8467;</i> = <i>&#956;</i><sub>0</sub><i>I</i></b></p>
+<p>In his own words, and the words matter more than the symbols here:</p>
+<div class="openq"><span class="label">What the law says</span><p>Over an arbitrary <b>closed path</b>, where <i>I</i> is the total current passing through <b>any</b> open surface whose perimeter is the path of integration &mdash; <b>only current inside is considered</b>.</p></div>
+<p>Three things are doing work in that sentence. The path is <b>closed</b> and otherwise arbitrary &mdash; any shape at all. The surface is <b>any</b> surface with that path as its rim, which is a stronger claim than it looks and the one Note&nbsp;21 eventually breaks. And the current that counts is only what the path <b>encloses</b>.</p>
+<div class="fig"><svg viewBox="0 0 520 378" role="img" aria-label="Two Amperian paths: one encircles the wire, one does not." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><circle cx="150.0" cy="158.0" r="44.0" fill="none" stroke="#1f4e8c" stroke-width="1.3"/><circle cx="150.0" cy="158.0" r="74.0" fill="none" stroke="#1f4e8c" stroke-width="1.3"/><line x1="161.0" y1="84.0" x2="139.0" y2="84.0" stroke="#1f4e8c" stroke-width="1.5" marker-end="url(#hb)"/><circle cx="150.0" cy="158.0" r="10.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="150.0" cy="158.0" r="2.6" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="170.0" y="180.0" font-size="14" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan></text><circle cx="380.0" cy="158.0" r="44.0" fill="none" stroke="#1f4e8c" stroke-width="1.3"/><circle cx="380.0" cy="158.0" r="74.0" fill="none" stroke="#1f4e8c" stroke-width="1.3"/><line x1="391.0" y1="84.0" x2="369.0" y2="84.0" stroke="#1f4e8c" stroke-width="1.5" marker-end="url(#hb)"/><circle cx="380.0" cy="158.0" r="10.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="380.0" cy="158.0" r="2.6" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="400.0" y="180.0" font-size="14" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan></text><path d="M 54.0 158.0 C 80.0 62.0, 242.0 86.0, 246.0 164.0 C 250.0 242.0, 110.0 254.0, 54.0 158.0 Z" fill="none" stroke="#c77b1f" stroke-width="2.0" stroke-dasharray="7 5"/><line x1="130.0" y1="72.0" x2="174.0" y2="78.0" stroke="#c77b1f" stroke-width="2.0" marker-end="url(#ha)"/><path d="M 404.0 180.0 C 442.0 116.0, 506.0 146.0, 502.0 196.0 C 498.0 244.0, 398.0 234.0, 404.0 180.0 Z" fill="none" stroke="#c77b1f" stroke-width="2.0" stroke-dasharray="7 5"/><line x1="430.0" y1="234.0" x2="472.0" y2="228.0" stroke="#c77b1f" stroke-width="2.0" marker-end="url(#ha)"/><text x="150.0" y="302.0" font-size="13" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">encloses the wire</text><text x="150.0" y="324.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#8750;B&middot;d&#8467; = &#956;<tspan baseline-shift="sub" font-size="9">0</tspan>I</text><text x="432.0" y="302.0" font-size="13" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">does NOT enclose the wire</text><text x="432.0" y="324.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#8750;B&middot;d&#8467; = 0</text><text x="260.0" y="362.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">the field is there either way &mdash; what changes is what the path encloses</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b> Two Ampèrian paths round the same wire. The field is the same in both pictures; what differs is whether the path encloses the current.</div>
+<p>So a path that misses the wire gives zero &mdash; not because the field is zero on it, but because the contributions around it cancel exactly.</p>
+<h2>Why that gives you anything</h2>
+<p>By itself the law is one equation in an integral, which is not obviously progress. It becomes progress when the path is chosen so that <i>B</i> comes out of the integral. Take a circle centred on a long straight wire.</p>
+<div class="fig"><svg viewBox="0 0 470 330" role="img" aria-label="On a circle round the wire the field has no radial part and one size." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><circle cx="220.0" cy="156.0" r="94.0" fill="none" stroke="#1d2b23" stroke-width="1.5" stroke-dasharray="6 4"/><circle cx="220.0" cy="156.0" r="10.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="220.0" cy="156.0" r="2.6" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="240.0" y="178.0" font-size="14" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan></text><line x1="220.0" y1="156.0" x2="285.8" y2="90.2" stroke="#5c6b62" stroke-width="1.2"/><text x="254.0" y="130.0" font-size="13" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">r</tspan></text><line x1="286.5" y1="89.5" x2="252.5" y2="55.6" stroke="#1f4e8c" stroke-width="2.2" marker-end="url(#hb)"/><line x1="286.5" y1="89.5" x2="310.5" y2="65.5" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#hr)"/><text x="317.6" y="62.4" font-size="12" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">0</text><line x1="153.5" y1="89.5" x2="119.6" y2="123.5" stroke="#1f4e8c" stroke-width="2.2" marker-end="url(#hb)"/><line x1="153.5" y1="89.5" x2="129.5" y2="65.5" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#hr)"/><text x="122.4" y="62.4" font-size="12" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">0</text><line x1="153.5" y1="222.5" x2="187.5" y2="256.4" stroke="#1f4e8c" stroke-width="2.2" marker-end="url(#hb)"/><line x1="153.5" y1="222.5" x2="129.5" y2="246.5" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#hr)"/><text x="122.4" y="257.6" font-size="12" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">0</text><line x1="286.5" y1="222.5" x2="320.4" y2="188.5" stroke="#1f4e8c" stroke-width="2.2" marker-end="url(#hb)"/><line x1="286.5" y1="222.5" x2="310.5" y2="246.5" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#hr)"/><text x="317.6" y="257.6" font-size="12" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">0</text><text x="370.0" y="70.0" font-size="15" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">B</text><text x="370.0" y="88.0" font-size="11" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">same size</text><text x="370.0" y="102.0" font-size="11" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">all the way round</text><text x="235.0" y="296.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">the radial component is ZERO &mdash; the field has circular symmetry</text><text x="235.0" y="316.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">so &#8750;B&middot;d&#8467; = B &#8750;d&#8467; = B(2&pi;r), with B outside the integral</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b> On a circle round the wire the field has the same size everywhere and no radial part at all.</div>
+<p>His own note on that figure: <b>the radial component is zero, the field has circular symmetry.</b> Work out what the integral becomes.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show what the integral becomes">Show what the integral becomes</button><div class="rbody" id="r1" hidden><p>With <span style="text-decoration:overline"><i>B</i></span> along the path everywhere and the same size everywhere, it comes straight out:</p><p class="disp">&#8750; <span style="text-decoration:overline"><i>B</i></span> &middot; d<i>&#8467;</i> = <i>B</i> &#8750; d<i>&#8467;</i> = <i>B</i>(2&pi;<i>r</i>)</p><p>That is the whole trick. The integral has become an algebraic quantity, and the law now reads <i>B</i>(2&pi;<i>r</i>) = <i>&#956;</i><sub>0</sub><i>I</i>.</p></div></div>
+<h2>The straight wire, in three lines</h2>
+<p>Finish it.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r2" data-label="Show the straight wire">Show the straight wire</button><div class="rbody" id="r2" hidden><p class="disp"><i>B</i>(2&pi;<i>r</i>) = <i>&#956;</i><sub>0</sub><i>I</i>&nbsp;&nbsp;&nbsp;&rArr;&nbsp;&nbsp;&nbsp;<b><i>B</i> = <i>&#956;</i><sub>0</sub><i>I</i> / 2&pi;<i>r</i></b></p><p>Which is Note&nbsp;9&rsquo;s answer exactly &mdash; reached without a substitution, without a limit at infinity, and without the half-power that note had to correct. <b>Nothing was gained in physics and a great deal was saved in work</b>, and that is the point of the law.</p></div></div>
+<p>The catch is that it only works where the symmetry hands you a path on which <i>B</i> is constant and along the path. There is no such path for a short wire or an off-axis point, and for those the element method of Notes&nbsp;8&ndash;10 is still the only way.</p>
+<h2>A problem the element method would hate</h2>
+<p>Here is what the shortcut buys. A <i>solid</i> wire of radius <i>a</i> carries current <i>I</i> spread evenly across its cross-section. Find the field everywhere &mdash; inside the metal as well as outside it.</p>
+<div class="fig"><svg viewBox="0 0 470 388" role="img" aria-label="A thick wire: an Amperian circle inside it and another outside." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><circle cx="200.0" cy="162.0" r="76.0" fill="#eef3ef" stroke="#5c6b62" stroke-width="1.8"/><text x="239.5" y="116.5" font-size="14" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">a</tspan></text><line x1="200.0" y1="162.0" x2="253.2" y2="108.8" stroke="#5c6b62" stroke-width="1.2"/><circle cx="200.0" cy="162.0" r="3.0" fill="#5c6b62" stroke="#5c6b62" stroke-width="1.0"/><text x="200.0" y="324.0" font-size="12" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal">a solid wire of radius a carrying I</text><text x="200.0" y="340.0" font-size="12" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal">spread evenly across its cross-section</text><circle cx="200.0" cy="162.0" r="44.0" fill="none" stroke="#c77b1f" stroke-width="1.8" stroke-dasharray="6 4"/><line x1="211.0" y1="118.0" x2="189.0" y2="118.0" stroke="#c77b1f" stroke-width="1.8" marker-end="url(#ha)"/><circle cx="200.0" cy="162.0" r="118.0" fill="none" stroke="#c77b1f" stroke-width="1.8" stroke-dasharray="6 4"/><line x1="211.0" y1="44.0" x2="189.0" y2="44.0" stroke="#c77b1f" stroke-width="1.8" marker-end="url(#ha)"/><text x="336.0" y="34.0" font-size="13" text-anchor="start" fill="#c77b1f" font-style="normal" font-weight="normal">r &gt; a</text><text x="336.0" y="52.0" font-size="11" text-anchor="start" fill="#5c6b62" font-style="normal" font-weight="normal">all of I enclosed</text><text x="336.0" y="112.0" font-size="13" text-anchor="start" fill="#c77b1f" font-style="normal" font-weight="normal">r &lt; a</text><text x="336.0" y="130.0" font-size="11" text-anchor="start" fill="#5c6b62" font-style="normal" font-weight="normal">only the FRACTION</text><text x="336.0" y="144.0" font-size="11" text-anchor="start" fill="#5c6b62" font-style="normal" font-weight="normal">of I inside the circle</text><text x="235.0" y="376.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">the enclosed current is I &times; &pi;r&#178;/&pi;a&#178; when r &lt; a</text></svg></div>
+<div class="fig-note"><b>Figure 3.</b> The thick wire, with an Ampèrian circle inside it and another outside.</div>
+<p>Outside, nothing is different: the circle encloses all of <i>I</i>. Inside is the new part &mdash; the circle encloses only the current flowing through its own area. Write that fraction down before opening this.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r3" data-label="Show the enclosed current">Show the enclosed current</button><div class="rbody" id="r3" hidden><p>Current spread evenly means current per unit area is <i>I</i>/&pi;<i>a</i><sup>2</sup>, so a circle of radius <i>r</i> encloses</p><p class="disp"><i>I</i><sub>enc</sub> = <i>I</i> &middot; &pi;<i>r</i><sup>2</sup> / &pi;<i>a</i><sup>2</sup></p><p>which is his own ringed line. The &pi;s cancel, but leaving them in is what makes it obvious that this is an <i>area</i> fraction.</p></div></div>
+<p>Now put each case through <i>B</i>(2&pi;<i>r</i>) = <i>&#956;</i><sub>0</sub><i>I</i><sub>enc</sub>.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r4" data-label="Show both cases">Show both cases</button><div class="rbody" id="r4" hidden><p><b>a) Inside, <i>r</i> &le; <i>a</i>:</b></p><p class="disp"><i>B</i> = <i>&#956;</i><sub>0</sub><i>I</i>/2&pi;<i>r</i> &middot; (<i>r</i><sup>2</sup>/<i>a</i><sup>2</sup>) = <b><i>&#956;</i><sub>0</sub><i>Ir</i> / 2&pi;<i>a</i><sup>2</sup></b></p><p><b>b) Outside, <i>r</i> &ge; <i>a</i>:</b></p><p class="disp"><i>B</i> = <i>&#956;</i><sub>0</sub><i>I</i>/2&pi;<i>r</i> &middot; (<i>a</i><sup>2</sup>/<i>a</i><sup>2</sup>) = <b><i>&#956;</i><sub>0</sub><i>I</i> / 2&pi;<i>r</i></b></p><p>Inside, the field grows <b>linearly</b> from zero at the centre. Outside, it is the thin-wire answer again &mdash; from outside, a thick wire and a thin one are indistinguishable.</p></div></div>
+<div class="fig"><svg viewBox="0 0 500 330" role="img" aria-label="The field of a thick wire against distance: linear inside, 1/r outside." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><line x1="86.0" y1="254.0" x2="86.0" y2="56.0" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#hk)"/><line x1="86.0" y1="254.0" x2="458.0" y2="254.0" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#hk)"/><text x="74.0" y="52.0" font-size="15" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">B</tspan></text><text x="468.0" y="260.0" font-size="15" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">r</tspan></text><line x1="175.0" y1="254.0" x2="175.0" y2="72.0" stroke="#5c6b62" stroke-width="1.2" stroke-dasharray="4 4"/><text x="175.0" y="274.0" font-size="14" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">a</tspan></text><line x1="86.0" y1="72.0" x2="175.0" y2="72.0" stroke="#5c6b62" stroke-width="1.2" stroke-dasharray="4 4"/><text x="76.0" y="77.0" font-size="12" text-anchor="end" fill="#5c6b62" font-style="normal" font-weight="normal">&#956;<tspan baseline-shift="sub" font-size="9">0</tspan>I / 2&pi;a</text><path d="M 86.0 254.0 L 87.4 251.2 L 88.7 248.4 L 90.1 245.6 L 91.5 242.8 L 92.8 240.0 L 94.2 237.2 L 95.6 234.4 L 97.0 231.6 L 98.3 228.8 L 99.7 226.0 L 101.1 223.2 L 102.4 220.4 L 103.8 217.6 L 105.2 214.8 L 106.5 212.0 L 107.9 209.2 L 109.3 206.4 L 110.6 203.6 L 112.0 200.8 L 113.4 198.0 L 114.8 195.2 L 116.1 192.4 L 117.5 189.6 L 118.9 186.8 L 120.2 184.0 L 121.6 181.2 L 123.0 178.4 L 124.3 175.6 L 125.7 172.8 L 127.1 170.0 L 128.4 167.2 L 129.8 164.4 L 131.2 161.6 L 132.6 158.8 L 133.9 156.0 L 135.3 153.2 L 136.7 150.4 L 138.0 147.6 L 139.4 144.8 L 140.8 142.0 L 142.1 139.2 L 143.5 136.4 L 144.9 133.6 L 146.2 130.8 L 147.6 128.0 L 149.0 125.2 L 150.4 122.4 L 151.7 119.6 L 153.1 116.8 L 154.5 114.0 L 155.8 111.2 L 157.2 108.4 L 158.6 105.6 L 159.9 102.8 L 161.3 100.0 L 162.7 97.2 L 164.0 94.4 L 165.4 91.6 L 166.8 88.8 L 168.2 86.0 L 169.5 83.2 L 170.9 80.4 L 172.3 77.6 L 173.6 74.8 L 175.0 72.0 L 176.4 74.8 L 177.7 77.4 L 179.1 80.0 L 180.5 82.6 L 181.8 85.0 L 183.2 87.4 L 184.6 89.7 L 186.0 91.9 L 187.3 94.1 L 188.7 96.3 L 190.1 98.3 L 191.4 100.4 L 192.8 102.3 L 194.2 104.3 L 195.5 106.1 L 196.9 108.0 L 198.3 109.7 L 199.6 111.5 L 201.0 113.2 L 202.4 114.8 L 203.8 116.4 L 205.1 118.0 L 206.5 119.6 L 207.9 121.1 L 209.2 122.6 L 210.6 124.0 L 212.0 125.4 L 213.3 126.8 L 214.7 128.1 L 216.1 129.5 L 217.4 130.8 L 218.8 132.0 L 220.2 133.3 L 221.6 134.5 L 222.9 135.7 L 224.3 136.9 L 225.7 138.0 L 227.0 139.1 L 228.4 140.2 L 229.8 141.3 L 231.1 142.4 L 232.5 143.4 L 233.9 144.5 L 235.2 145.5 L 236.6 146.5 L 238.0 147.4 L 239.4 148.4 L 240.7 149.3 L 242.1 150.2 L 243.5 151.1 L 244.8 152.0 L 246.2 152.9 L 247.6 153.7 L 248.9 154.6 L 250.3 155.4 L 251.7 156.2 L 253.0 157.0 L 254.4 157.8 L 255.8 158.6 L 257.2 159.4 L 258.5 160.1 L 259.9 160.9 L 261.3 161.6 L 262.6 162.3 L 264.0 163.0 L 265.4 163.7 L 266.7 164.4 L 268.1 165.1 L 269.5 165.7 L 270.8 166.4 L 272.2 167.0 L 273.6 167.6 L 275.0 168.3 L 276.3 168.9 L 277.7 169.5 L 279.1 170.1 L 280.4 170.7 L 281.8 171.3 L 283.2 171.8 L 284.5 172.4 L 285.9 173.0 L 287.3 173.5 L 288.6 174.1 L 290.0 174.6 L 291.4 175.1 L 292.8 175.7 L 294.1 176.2 L 295.5 176.7 L 296.9 177.2 L 298.2 177.7 L 299.6 178.2 L 301.0 178.6 L 302.3 179.1 L 303.7 179.6 L 305.1 180.1 L 306.4 180.5 L 307.8 181.0 L 309.2 181.4 L 310.6 181.9 L 311.9 182.3 L 313.3 182.7 L 314.7 183.2 L 316.0 183.6 L 317.4 184.0 L 318.8 184.4 L 320.1 184.8 L 321.5 185.2 L 322.9 185.6 L 324.2 186.0 L 325.6 186.4 L 327.0 186.8 L 328.4 187.2 L 329.7 187.5 L 331.1 187.9 L 332.5 188.3 L 333.8 188.6 L 335.2 189.0 L 336.6 189.4 L 337.9 189.7 L 339.3 190.1 L 340.7 190.4 L 342.0 190.7 L 343.4 191.1 L 344.8 191.4 L 346.2 191.7 L 347.5 192.1 L 348.9 192.4 L 350.3 192.7 L 351.6 193.0 L 353.0 193.3 L 354.4 193.6 L 355.7 193.9 L 357.1 194.3 L 358.5 194.6 L 359.8 194.9 L 361.2 195.1 L 362.6 195.4 L 364.0 195.7 L 365.3 196.0 L 366.7 196.3 L 368.1 196.6 L 369.4 196.9 L 370.8 197.1 L 372.2 197.4 L 373.5 197.7 L 374.9 197.9 L 376.3 198.2 L 377.6 198.5 L 379.0 198.7 L 380.4 199.0 L 381.8 199.2 L 383.1 199.5 L 384.5 199.7 L 385.9 200.0 L 387.2 200.2 L 388.6 200.5 L 390.0 200.7 L 391.3 201.0 L 392.7 201.2 L 394.1 201.4 L 395.4 201.7 L 396.8 201.9 L 398.2 202.1 L 399.6 202.3 L 400.9 202.6 L 402.3 202.8 L 403.7 203.0 L 405.0 203.2 L 406.4 203.4 L 407.8 203.7 L 409.1 203.9 L 410.5 204.1 L 411.9 204.3 L 413.2 204.5 L 414.6 204.7 L 416.0 204.9 L 417.4 205.1 L 418.7 205.3 L 420.1 205.5 L 421.5 205.7 L 422.8 205.9 L 424.2 206.1 L 425.6 206.3 L 426.9 206.5 L 428.3 206.7 L 429.7 206.9 L 431.0 207.1 L 432.4 207.2 L 433.8 207.4 L 435.2 207.6 L 436.5 207.8 L 437.9 208.0 L 439.3 208.1 L 440.6 208.3 L 442.0 208.5" fill="none" stroke="#1f4e8c" stroke-width="2.4"/><text x="128.7" y="159.4" font-size="13" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">B &prop; r</text><text x="299.6" y="170.3" font-size="13" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">B &prop; 1/r</text><text x="250.0" y="318.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">the two answers agree at r = a &mdash; the field is continuous there</text></svg></div>
+<div class="fig-note"><b>Figure 4.</b> The two answers plotted together. They meet at <i>r</i> = <i>a</i>, where both give <i>&#956;</i><sub>0</sub><i>I</i>/2&pi;<i>a</i>.</div>
+<p>That the two expressions agree at <i>r</i> = <i>a</i> is not a coincidence and is worth checking whenever you do a problem in two regions: a field with a step in it would need a surface current to hold the step up, and there is none here.</p>
+<h2>Counting what the path encloses</h2>
+<p>The last thing the law needs is a convention for signs, because <i>I</i> on the right is a <b>net</b> current. Curl the right hand along the path; the thumb gives the direction that counts as positive.</p>
+<div class="fig"><svg viewBox="0 0 560 300" role="img" aria-label="His three Amperian loops, drawn face-on so the signs are visible." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><circle cx="100.0" cy="132.0" r="62.0" fill="none" stroke="#c77b1f" stroke-width="2.0" stroke-dasharray="6 4"/><line x1="111.0" y1="70.0" x2="89.0" y2="70.0" stroke="#c77b1f" stroke-width="1.8" marker-end="url(#ha)"/><text x="100.0" y="220.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">(a)</text><circle cx="62.0" cy="104.0" r="9.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="62.0" cy="104.0" r="2.3" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="62.0" y="89.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">2 A</text><circle cx="90.0" cy="162.0" r="9.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="90.0" cy="162.0" r="2.3" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="90.0" y="147.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">5 A</text><circle cx="124.0" cy="102.0" r="9.0" fill="#ffffff" stroke="#b3261e" stroke-width="2.0"/><line x1="118.4" y1="96.4" x2="129.6" y2="107.6" stroke="#b3261e" stroke-width="1.8"/><line x1="118.4" y1="107.6" x2="129.6" y2="96.4" stroke="#b3261e" stroke-width="1.8"/><text x="124.0" y="87.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">3 A</text><circle cx="148.0" cy="154.0" r="9.0" fill="#ffffff" stroke="#b3261e" stroke-width="2.0"/><line x1="142.4" y1="148.4" x2="153.6" y2="159.6" stroke="#b3261e" stroke-width="1.8"/><line x1="142.4" y1="159.6" x2="153.6" y2="148.4" stroke="#b3261e" stroke-width="1.8"/><text x="148.0" y="139.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">4 A</text><circle cx="280.0" cy="132.0" r="62.0" fill="none" stroke="#c77b1f" stroke-width="2.0" stroke-dasharray="6 4"/><line x1="291.0" y1="70.0" x2="269.0" y2="70.0" stroke="#c77b1f" stroke-width="1.8" marker-end="url(#ha)"/><text x="280.0" y="220.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">(b)</text><circle cx="204.0" cy="128.0" r="9.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="204.0" cy="128.0" r="2.3" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="204.0" y="113.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">5 A</text><circle cx="280.0" cy="134.0" r="9.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="280.0" cy="134.0" r="2.3" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="280.0" y="119.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">2 A</text><circle cx="356.0" cy="138.0" r="9.0" fill="#ffffff" stroke="#b3261e" stroke-width="2.0"/><line x1="350.4" y1="132.4" x2="361.6" y2="143.6" stroke="#b3261e" stroke-width="1.8"/><line x1="350.4" y1="143.6" x2="361.6" y2="132.4" stroke="#b3261e" stroke-width="1.8"/><text x="356.0" y="123.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">4 A</text><circle cx="460.0" cy="132.0" r="62.0" fill="none" stroke="#c77b1f" stroke-width="2.0" stroke-dasharray="6 4"/><line x1="471.0" y1="70.0" x2="449.0" y2="70.0" stroke="#c77b1f" stroke-width="1.8" marker-end="url(#ha)"/><text x="460.0" y="220.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">(c)</text><circle cx="426.0" cy="110.0" r="9.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="426.0" cy="110.0" r="2.3" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="426.0" y="95.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">7 A</text><circle cx="466.0" cy="160.0" r="9.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="466.0" cy="160.0" r="2.3" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="466.0" y="145.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">5 A</text><circle cx="500.0" cy="110.0" r="9.0" fill="#ffffff" stroke="#b3261e" stroke-width="2.0"/><line x1="494.4" y1="104.4" x2="505.6" y2="115.6" stroke="#b3261e" stroke-width="1.8"/><line x1="494.4" y1="115.6" x2="505.6" y2="104.4" stroke="#b3261e" stroke-width="1.8"/><text x="500.0" y="95.0" font-size="11" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">3 A</text><text x="280.0" y="248.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">dot = current out of the page, counts POSITIVE with this circulation;</text><text x="280.0" y="266.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">cross = into the page, counts negative</text><text x="280.0" y="288.0" font-size="12" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">in (b) two of the three wires never pass through the path at all</text></svg></div>
+<div class="fig-note"><b>Figure 5.</b> His three Ampèrian loops. Work out the net enclosed current in each.</div>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r5" data-label="Show the three counts">Show the three counts</button><div class="rbody" id="r5" hidden><p class="disp">(a)&nbsp; 2 + 5 &minus; 3 &minus; 4 = <b>0 A</b></p><p class="disp">(b)&nbsp; <b>+2 A</b> &mdash; the 5&nbsp;A and the 4&nbsp;A wires never pass through the path at all</p><p class="disp">(c)&nbsp; 7 + 5 &minus; 3 = <b>+9 A</b></p><p>(a) is the one worth pausing on: the field round that path is certainly not zero, and the integral of it is. (b) is his own sentence made concrete &mdash; <i>only current inside is considered</i>.</p></div></div>
+<p>And then the line integral itself, for the first two:</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r6" data-label="Show the line integrals">Show the line integrals</button><div class="rbody" id="r6" hidden><p class="disp">(a)&nbsp; &#8750; <span style="text-decoration:overline"><i>B</i></span> &middot; d<i>&#8467;</i> = <i>&#956;</i><sub>0</sub>(0) = <b>0</b></p><p class="disp">(b)&nbsp; &#8750; <span style="text-decoration:overline"><i>B</i></span> &middot; d<i>&#8467;</i> = <i>&#956;</i><sub>0</sub>(2&nbsp;A) = <b>2.51 &times; 10<sup>&minus;6</sup>&nbsp;T&middot;m</b></p><p>Note the units: <i>&#956;</i><sub>0</sub> is in T&middot;m/A, so multiplying by amps leaves T&middot;m &mdash; a field times a length, which is what a line integral of <span style="text-decoration:overline"><i>B</i></span> has to be.</p></div></div>
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+  Recording to come.&nbsp; Print the guided notes (link just below) and do the thick wire &mdash; enclosed current first &mdash; before the answers go up.
+</div>
+<h2>Looking ahead</h2>
+<p>The thick wire was chosen because its symmetry is obvious. Two more shapes have symmetry just as good and are far more useful: a long coil wound into a tube, and the same tube bent round into a doughnut. Both fall to a well-chosen rectangle or circle, and the first of them is the standard way of making a uniform magnetic field. That is the next note.</p>
+<h2>Your notes</h2>
+<div class="downloads">
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/M5_N11_Amperes_Law_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Before class</span><span class="name">Guided notes &mdash; blank (PDF)</span><span class="hint">print it; the five figures are yours to work on.</span></a>
+  <div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes.</span></div>
+</div>
+</div>
+
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<!-- ==========================================================================
+     FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+     Module 5 Note 11, "Ampere's Law"
+
+     F1. Ampere's law: the closed line integral of B.dl round ANY closed path
+         equals mu0 times the NET current the path encloses.
+     F2. The surface may be any open surface whose rim is that path.  Only
+         current passing through it counts.
+     F3. A path that does not enclose the current gives zero - not because the
+         field is zero on it, but because the contributions cancel.
+     F4. The law is only USEFUL where symmetry gives a path on which B has one
+         size and lies along the path.  Then B comes out of the integral.
+     F5. For a circle round a long straight wire the radial component is zero
+         and B is constant, so the integral is B(2 pi r) and the law gives
+         B = mu0 I / 2 pi r in three lines - Note 9's answer without the
+         integral over elements.
+     F6. Inside a thick wire of radius a carrying I spread evenly, the enclosed
+         current is I(pi r^2 / pi a^2), so B = mu0 I r / 2 pi a^2 - the field
+         grows LINEARLY from zero at the centre.
+     F7. Outside, B = mu0 I / 2 pi r: from outside, a thick wire and a thin one
+         are indistinguishable.
+     F8. The two expressions agree at r = a.  A step in the field would require
+         a surface current.
+     F9. Signs: curl the right hand along the path; the thumb gives the
+         direction of positive current.  The I on the right is a NET current.
+     F10. mu0 is in T.m/A, so mu0 times a current is in T.m - a field times a
+         length, which is what a line integral of B must be.
+     ========================================================================== -->
+
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 N7 &mdash; Force and Torque on a Current Loop</title>
+<style>
+  /* FLCC Physics note page - Module 5, Magnetism, Note 7,
+     "Force and Torque on a Current Loop".
+
+     PROVENANCE AND COURSE NAMES LIVE IN THE LOG ENTRY, NOT HERE.
+
+     SOURCE.  Section 4 of his 25SP master "M5 N2 Magnetic Force and Magnetic
+     Field", dated 4/29/2025 - six pages, 1,932 live /Subtype /Ink strokes.
+     Section 4 is page 4 PLUS the top of page 5.  His torque derivation runs
+     straight over his own printed "5. Hall effect" and "6. Cyclotron"
+     headings and carries on to the next page, which is why the printed text
+     layer makes this section look short and those two look like topics.
+     Neither was taught.  Page 5 holds only the N-turn generalisation; the
+     rest of page 5 and the whole of page 6 are blank.
+
+     HIS ALGEBRA, IN HIS ORDER.  F1 = IaB sin(90-t) i = IaB cos t i;
+     F3 = -IaB sin(90+t) i = -IaB cos t i; F2 = +IbB k, F4 = -IbB k;
+     sum F = 0, "along positive (F1) & negative (F3) x-axis".  Then
+     "However, net torque is not zero", sum tau = tau2 + tau4 =
+     F2 x sin t i - F4 (a-x) sin t i = -IbBx sin t i - IbB(a-x) sin t i
+     = -IAB sin t i, "where A = ab".  Then his two punchlines, tau = mu x B
+     and mu = I A n, and on page 5 "If there are N turns then mu = N I A n".
+
+     THE WORKED EXAMPLE IS HIS, FROM HIS OWN PHY 261 SOLUTIONS.  Section 4
+     carries none.  The circular loop is his, from
+     `2020-03-27_HW-torque-on-a-circular-current-loop.pdf` - a scan with zero
+     printed text and zero ink annotations, read on 2026-12-09.  His boxed
+     answer is tau = -pi R^2 I B j, which is IAB with A = pi R^2, so it
+     confirms his own rectangle result on a shape with no sides at all.
+
+     FIGURES.  Four, and TWO are his.  Figure 3 is his stack of offset loops
+     beside "If there are N turns".  Figure 4 is his circular-loop drawing
+     from the PHY 261 sheet.  Figures 1 and 2 carry the geometry of the two
+     printed figures on his page 4, which are OpenStax's.
+
+     THE CALCULUS BLOCK IS FENCED CALC-152 for the PHY 119 mirror.  Marker
+     comments only, with no fenced DIV: this module's stylesheet carries
+     no rule for the lower-case fence class, and mkpage_m5.py rightly refuses a
+     class that has no rule.  Writing that class name even in a comment would
+     leave the mirror's own forbidden token outside the fence.
+
+     NOT HIS, and listed in the key's watch box: the section headings, the
+     synopsis, the reveal labels, the "Looking ahead", the compass-needle and
+     motor asides, and the sentence under each reveal that says why.  The
+     physics, the sequence, every equation and the worked answer are his.
+   */
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:"Segoe UI", system-ui, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:"Segoe UI", system-ui, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:"Segoe UI", system-ui, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:"Segoe UI", system-ui, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+</style>
+</head>
+<body>
+
+<div class="note-wrap">
+<p class="eyebrow">Module 5 &middot; Note 7</p>
+<h1>Force and Torque on a Current Loop</h1>
+<p class="subtitle">Four forces that add to nothing, and still turn the loop.</p>
+<div class="synopsis"><p>The last note pushed a straight wire sideways. Bend the wire into a closed loop and something different happens: the forces on opposite sides point opposite ways and cancel, so the loop goes nowhere &mdash; but two of them do not act along the same line, and what is left is a twist. That twist is the motor, the galvanometer and the compass needle, and by the end of this note it is one short equation.</p></div>
+<h2>Four sides, four forces</h2>
+<p>Take a rectangular loop with sides <i>a</i> and <i>b</i>, carrying current <i>I</i>, sitting in a uniform field <span style="text-decoration:overline"><i>B</i></span>. Tip it so that the normal to the loop, <i>n</i>&#770;, makes an angle &#952; with the field.</p>
+<div class="fig"><svg viewBox="0 0 520 378" role="img" aria-label="A rectangular current loop tilted in a uniform field, with its four forces." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><line x1="38.0" y1="76.0" x2="140.0" y2="76.0" stroke="#1f4e8c" stroke-width="1.8" marker-end="url(#hb)"/><line x1="38.0" y1="330.0" x2="140.0" y2="330.0" stroke="#1f4e8c" stroke-width="1.8" marker-end="url(#hb)"/><text x="36.0" y="56.0" font-size="16" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal"><tspan font-style="italic">B</tspan></text><line x1="29.0" y1="42.0" x2="43.0" y2="42.0" stroke="#1f4e8c" stroke-width="1.4"/><line x1="256.0" y1="200.0" x2="406.0" y2="200.0" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#hm)"/><text x="418.0" y="205.0" font-size="13" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">y</tspan></text><line x1="256.0" y1="200.0" x2="256.0" y2="68.0" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#hm)"/><text x="256.0" y="58.0" font-size="13" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">z</tspan></text><line x1="256.0" y1="200.0" x2="122.0" y2="298.0" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#hm)"/><text x="110.0" y="310.0" font-size="13" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">x</tspan></text><path d="M 267.0 121.0 L 333.0 215.0 L 245.0 279.0 L 179.0 185.0 Z" fill="none" stroke="#1d2b23" stroke-width="2.4"/><text x="227.0" y="226.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">a</tspan></text><text x="207.0" y="145.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">b</tspan></text><line x1="256.0" y1="200.0" x2="331.4" y2="147.2" stroke="#c77b1f" stroke-width="2.4" marker-end="url(#ha)"/><text x="339.4" y="167.2" font-size="15" text-anchor="middle" fill="#c77b1f" font-style="normal" font-weight="normal"><tspan font-style="italic">n</tspan></text><text x="339.4" y="157.2" font-size="13" text-anchor="middle" fill="#c77b1f" font-style="normal" font-weight="normal">&#94;</text><path d="M 312.0 200.0 A 56 56 0 0 0 301.9 167.9" fill="none" stroke="#1d2b23" stroke-width="1.4"/><text x="328.0" y="186.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#952;</text><line x1="223.0" y1="153.0" x2="223.0" y2="79.0" stroke="#6b3fa0" stroke-width="2.4" marker-end="url(#hk)"/><text x="221.0" y="69.0" font-size="15" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal"><tspan font-style="italic">F</tspan></text><line x1="214.0" y1="56.0" x2="228.0" y2="56.0" stroke="#6b3fa0" stroke-width="1.4"/><text x="234.0" y="73.0" font-size="11" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal">2</text><line x1="289.0" y1="247.0" x2="289.0" y2="321.0" stroke="#6b3fa0" stroke-width="2.4" marker-end="url(#hk)"/><text x="287.0" y="333.0" font-size="15" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal"><tspan font-style="italic">F</tspan></text><line x1="280.0" y1="320.0" x2="294.0" y2="320.0" stroke="#6b3fa0" stroke-width="1.4"/><text x="300.0" y="337.0" font-size="11" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal">4</text><line x1="212.0" y1="232.0" x2="146.0" y2="280.0" stroke="#6b3fa0" stroke-width="2.2" marker-end="url(#hk)"/><text x="134.0" y="292.0" font-size="15" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal"><tspan font-style="italic">F</tspan></text><line x1="127.0" y1="279.0" x2="141.0" y2="279.0" stroke="#6b3fa0" stroke-width="1.4"/><text x="145.0" y="296.0" font-size="11" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal">1</text><line x1="300.0" y1="168.0" x2="366.0" y2="120.0" stroke="#6b3fa0" stroke-width="2.2" marker-end="url(#hk)"/><text x="376.0" y="112.0" font-size="15" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal"><tspan font-style="italic">F</tspan></text><line x1="369.0" y1="99.0" x2="383.0" y2="99.0" stroke="#6b3fa0" stroke-width="1.4"/><text x="387.0" y="116.0" font-size="11" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal">3</text><text x="260.0" y="366.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">F1 and F3 run back along the x axis and cancel; F2 and F4 do not line up</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b> The loop tipped in the field. The forces on the two <i>a</i>-sides run back along the <i>x</i> axis; the forces on the two <i>b</i>-sides are vertical.</div>
+<p>Each side is a straight current-carrying wire, so each one gets <span style="text-decoration:overline"><i>F</i></span> = <i>I</i>&nbsp;<span style="text-decoration:overline"><i>&#8467;</i></span> &times; <span style="text-decoration:overline"><i>B</i></span> from the last note. Work out all four before opening this.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show the four forces">Show the four forces</button><div class="rbody" id="r1" hidden><p>The two <i>a</i>-sides make angles 90&deg;&nbsp;&minus;&nbsp;&#952; and 90&deg;&nbsp;+&nbsp;&#952; with the field:</p><p class="disp"><span style="text-decoration:overline"><i>F</i></span><sub>1</sub> = <i>IaB</i> sin(90 &minus; &#952;) &icirc; = <i>IaB</i> cos &#952; &icirc;</p><p class="disp"><span style="text-decoration:overline"><i>F</i></span><sub>3</sub> = &minus;<i>IaB</i> sin(90 + &#952;) &icirc; = &minus;<i>IaB</i> cos &#952; &icirc;</p><p>The two <i>b</i>-sides always run square across the field, however far the loop is tipped, so their forces never pick up a cosine:</p><p class="disp"><span style="text-decoration:overline"><i>F</i></span><sub>2</sub> = +<i>IbB</i> k&#770;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="text-decoration:overline"><i>F</i></span><sub>4</sub> = &minus;<i>IbB</i> k&#770;</p></div></div>
+<h2>The net force is zero</h2>
+<p>Look at the four of them together. Opposite sides of a loop carry the current in opposite directions, so their forces are equal and opposite &mdash; every time, whatever the angle.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r2" data-label="Show the sum">Show the sum</button><div class="rbody" id="r2" hidden><p class="disp">&Sigma;<span style="text-decoration:overline"><i>F</i></span> = <span style="text-decoration:overline"><i>F</i></span><sub>1</sub> + <span style="text-decoration:overline"><i>F</i></span><sub>2</sub> + <span style="text-decoration:overline"><i>F</i></span><sub>3</sub> + <span style="text-decoration:overline"><i>F</i></span><sub>4</sub> = <b>0</b></p><p>In his own words: <span style="text-decoration:overline"><i>F</i></span><sub>1</sub> and <span style="text-decoration:overline"><i>F</i></span><sub>3</sub> lie along the positive and negative <i>x</i> axis and cancel; <span style="text-decoration:overline"><i>F</i></span><sub>2</sub> and <span style="text-decoration:overline"><i>F</i></span><sub>4</sub> are equal and opposite along k&#770;. <b>A current loop in a uniform field does not get pushed anywhere.</b></p></div></div>
+<h2>However, the net torque is not</h2>
+<p>Cancelling is not the end of it. <span style="text-decoration:overline"><i>F</i></span><sub>1</sub> and <span style="text-decoration:overline"><i>F</i></span><sub>3</sub> act along the same line, so they really do nothing at all. <b><span style="text-decoration:overline"><i>F</i></span><sub>2</sub> and <span style="text-decoration:overline"><i>F</i></span><sub>4</sub> do not.</b> They are equal and opposite but offset &mdash; a couple &mdash; and a couple turns things.</p>
+<p>Turn the loop edge-on to see it. The two <i>b</i>-sides are now end-on circles, one carrying current out of the page and one into it, a distance <i>x</i> and <i>a</i>&nbsp;&minus;&nbsp;<i>x</i> from the axis.</p>
+<div class="fig"><svg viewBox="0 0 470 378" role="img" aria-label="The loop seen edge-on: the two b-sides end-on, with their forces." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><line x1="316.0" y1="104.0" x2="432.0" y2="104.0" stroke="#1f4e8c" stroke-width="1.8" marker-end="url(#hb)"/><line x1="316.0" y1="190.0" x2="432.0" y2="190.0" stroke="#1f4e8c" stroke-width="1.8" marker-end="url(#hb)"/><line x1="316.0" y1="276.0" x2="432.0" y2="276.0" stroke="#1f4e8c" stroke-width="1.8" marker-end="url(#hb)"/><text x="444.0" y="182.0" font-size="16" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal"><tspan font-style="italic">B</tspan></text><line x1="437.0" y1="168.0" x2="451.0" y2="168.0" stroke="#1f4e8c" stroke-width="1.4"/><line x1="193.0" y1="134.3" x2="291.7" y2="275.2" stroke="#1d2b23" stroke-width="3.4"/><circle cx="232.0" cy="190.0" r="4.2" fill="#1d2b23" stroke="#1d2b23" stroke-width="1.0"/><text x="216.0" y="206.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">O</tspan></text><circle cx="193.0" cy="134.3" r="11.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="193.0" cy="134.3" r="3.0" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><circle cx="291.7" cy="275.2" r="11.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><line x1="284.8" y1="268.4" x2="298.5" y2="282.0" stroke="#1e6b3c" stroke-width="1.8"/><line x1="284.8" y1="282.0" x2="298.5" y2="268.4" stroke="#1e6b3c" stroke-width="1.8"/><text x="159.0" y="130.3" font-size="11" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal">I out</text><text x="325.7" y="289.2" font-size="11" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal">I in</text><line x1="232.0" y1="190.0" x2="313.9" y2="132.6" stroke="#c77b1f" stroke-width="2.4" marker-end="url(#ha)"/><text x="327.9" y="130.6" font-size="15" text-anchor="middle" fill="#c77b1f" font-style="normal" font-weight="normal"><tspan font-style="italic">n</tspan></text><text x="327.9" y="120.6" font-size="13" text-anchor="middle" fill="#c77b1f" font-style="normal" font-weight="normal">&#94;</text><path d="M 286.0 190.0 A 54 54 0 0 0 276.2 159.0" fill="none" stroke="#1d2b23" stroke-width="1.4"/><text x="302.0" y="176.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#952;</text><line x1="171.7" y1="149.2" x2="210.7" y2="204.9" stroke="#5c6b62" stroke-width="1.4"/><line x1="193.0" y1="134.3" x2="171.7" y2="149.2" stroke="#5c6b62" stroke-width="1.0" stroke-dasharray="3 3"/><line x1="232.0" y1="190.0" x2="210.7" y2="204.9" stroke="#5c6b62" stroke-width="1.0" stroke-dasharray="3 3"/><text x="174.2" y="193.0" font-size="14" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">x</tspan></text><line x1="253.3" y1="175.1" x2="312.9" y2="260.3" stroke="#5c6b62" stroke-width="1.4"/><line x1="232.0" y1="190.0" x2="253.3" y2="175.1" stroke="#5c6b62" stroke-width="1.0" stroke-dasharray="3 3"/><line x1="291.7" y1="275.2" x2="312.9" y2="260.3" stroke="#5c6b62" stroke-width="1.0" stroke-dasharray="3 3"/><text x="300.2" y="209.7" font-size="14" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">a &minus; x</tspan></text><line x1="193.0" y1="134.3" x2="193.0" y2="72.3" stroke="#6b3fa0" stroke-width="2.4" marker-end="url(#hk)"/><text x="191.0" y="62.3" font-size="15" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal"><tspan font-style="italic">F</tspan></text><line x1="184.0" y1="49.3" x2="198.0" y2="49.3" stroke="#6b3fa0" stroke-width="1.4"/><text x="204.0" y="66.3" font-size="11" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal">2</text><line x1="291.7" y1="275.2" x2="291.7" y2="329.2" stroke="#6b3fa0" stroke-width="2.4" marker-end="url(#hk)"/><text x="289.7" y="341.2" font-size="15" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal"><tspan font-style="italic">F</tspan></text><line x1="282.7" y1="328.2" x2="296.7" y2="328.2" stroke="#6b3fa0" stroke-width="1.4"/><text x="302.7" y="345.2" font-size="11" text-anchor="middle" fill="#6b3fa0" font-style="normal" font-weight="normal">4</text><text x="235.0" y="366.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">equal, opposite, and acting along different lines &mdash; a couple</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b> The same loop seen edge-on, along the <i>b</i>-sides. Only the components of the lever arms across the forces count, which is where sin&nbsp;&#952; comes from.</div>
+<p>Take torques about the axis through O.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r3" data-label="Show the torque">Show the torque</button><div class="rbody" id="r3" hidden><p class="disp">&Sigma;<span style="text-decoration:overline"><i>&#964;</i></span> = <span style="text-decoration:overline"><i>&#964;</i></span><sub>1</sub> + <span style="text-decoration:overline"><i>&#964;</i></span><sub>2</sub> + <span style="text-decoration:overline"><i>&#964;</i></span><sub>3</sub> + <span style="text-decoration:overline"><i>&#964;</i></span><sub>4</sub> = <span style="text-decoration:overline"><i>&#964;</i></span><sub>2</sub> + <span style="text-decoration:overline"><i>&#964;</i></span><sub>4</sub></p><p class="disp">= <i>F</i><sub>2</sub>&nbsp;<i>x</i> sin &#952; &icirc; &minus; <i>F</i><sub>4</sub>&nbsp;(<i>a</i> &minus; <i>x</i>) sin &#952; &icirc;</p><p class="disp">= &minus;<i>IbBx</i> sin &#952; &icirc; &minus; <i>IbB</i>(<i>a</i> &minus; <i>x</i>) sin &#952; &icirc;</p><p class="disp">= <b>&minus;<i>IAB</i> sin &#952; &icirc;</b>&nbsp;&nbsp;&nbsp;&nbsp;where <i>A</i> = <i>ab</i></p><p>The two terms <i>add</i> rather than cancelling, because the two forces turn the loop the same way round. And the <i>x</i> drops out: it does not matter where you put the axis.</p></div></div>
+<h2>One vector does all of it</h2>
+<p>That result &mdash; <i>IAB</i> sin &#952;, pointing along the axis &mdash; is a cross product wearing a disguise. Give the loop a single vector of its own:</p>
+<p class="disp"><b><span style="text-decoration:overline"><i>&#956;</i></span> = <i>IA</i> <i>n</i>&#770;</b></p>
+<p>the <b>magnetic moment</b>: the current times the area it encloses, pointing along the loop&rsquo;s normal. Then the whole of the last section collapses to</p>
+<p class="disp"><b><span style="text-decoration:overline"><i>&#964;</i></span> = <span style="text-decoration:overline"><i>&#956;</i></span> &times; <span style="text-decoration:overline"><i>B</i></span></b></p>
+<p>Read what that says. The torque is largest when the loop lies edge-on to the field, with <i>n</i>&#770; square to it, and <b>zero when <i>n</i>&#770; lines up with <span style="text-decoration:overline"><i>B</i></span></b> &mdash; which is the position the loop is being turned towards. A compass needle is this equation with the moment built in.</p>
+<h2>And if you wind it more than once</h2>
+<div class="fig"><svg viewBox="0 0 470 300" role="img" aria-label="A coil of N identical turns, one stacked on the next." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><path d="M 126.0 96.0 L 230.0 66.0 L 230.0 154.0 L 126.0 184.0 Z" fill="none" stroke="#5c6b62" stroke-width="1.5"/><path d="M 152.0 112.0 L 256.0 82.0 L 256.0 170.0 L 152.0 200.0 Z" fill="none" stroke="#5c6b62" stroke-width="1.5"/><path d="M 178.0 128.0 L 282.0 98.0 L 282.0 186.0 L 178.0 216.0 Z" fill="none" stroke="#5c6b62" stroke-width="1.5"/><path d="M 204.0 144.0 L 308.0 114.0 L 308.0 202.0 L 204.0 232.0 Z" fill="none" stroke="#5c6b62" stroke-width="1.5"/><path d="M 230.0 160.0 L 334.0 130.0 L 334.0 218.0 L 230.0 248.0 Z" fill="none" stroke="#1d2b23" stroke-width="2.0"/><path d="M 300 68 L 268 100" fill="none" stroke="#1d2b23" stroke-width="1.6" marker-end="url(#hk)"/><text x="348.0" y="62.0" font-size="15" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">N turns</text><line x1="282.0" y1="204.0" x2="374.0" y2="152.0" stroke="#c77b1f" stroke-width="2.6" marker-end="url(#ha)"/><text x="388.0" y="146.0" font-size="17" text-anchor="middle" fill="#c77b1f" font-style="normal" font-weight="normal"><tspan font-style="italic">&#956;</tspan></text><line x1="381.0" y1="131.0" x2="395.0" y2="131.0" stroke="#c77b1f" stroke-width="1.4"/><text x="235.0" y="288.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">every turn carries the same current round the same area</text></svg></div>
+<div class="fig-note"><b>Figure 3.</b> A coil of <i>N</i> turns. Every turn carries the same current round the same area, so every turn contributes the same moment.</div>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r4" data-label="Show the N-turn moment">Show the N-turn moment</button><div class="rbody" id="r4" hidden><p class="disp"><span style="text-decoration:overline"><i>&#956;</i></span> = <i>NIA</i> <i>n</i>&#770;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and still&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="text-decoration:overline"><i>&#964;</i></span> = <span style="text-decoration:overline"><i>&#956;</i></span> &times; <span style="text-decoration:overline"><i>B</i></span></p><p>Nothing else changes. This is why a motor or a galvanometer is wound with hundreds of turns rather than one: the torque scales straight with <i>N</i>.</p></div></div>
+<h2>Does the shape matter?</h2>
+<p>Everything above was derived on a rectangle, and a rectangle has four straight sides to take forces on. A circle has none. So it is worth doing one from scratch.</p>
+<p>A circular loop of radius <i>R</i> carries current <i>I</i> and lies in a uniform field <i>B</i> pointing along the <i>x</i> axis &mdash; in the plane of the loop. Find the net force and the net torque.</p>
+<div class="fig"><svg viewBox="0 0 494 348" role="img" aria-label="A circular loop of radius R in a field along the x axis." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><circle cx="196.0" cy="180.0" r="100.0" fill="none" stroke="#1d2b23" stroke-width="2.4"/><line x1="66.0" y1="180.0" x2="324.0" y2="180.0" stroke="#5c6b62" stroke-width="1.2" stroke-dasharray="4 4"/><text x="306.0" y="202.0" font-size="12" text-anchor="start" fill="#5c6b62" font-style="normal" font-weight="normal">&#952; = 0</text><line x1="352.0" y1="94.0" x2="462.0" y2="94.0" stroke="#1f4e8c" stroke-width="1.8" marker-end="url(#hb)"/><line x1="352.0" y1="180.0" x2="462.0" y2="180.0" stroke="#1f4e8c" stroke-width="1.8" marker-end="url(#hb)"/><line x1="352.0" y1="266.0" x2="462.0" y2="266.0" stroke="#1f4e8c" stroke-width="1.8" marker-end="url(#hb)"/><text x="474.0" y="172.0" font-size="16" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal"><tspan font-style="italic">B</tspan></text><line x1="467.0" y1="158.0" x2="481.0" y2="158.0" stroke="#1f4e8c" stroke-width="1.4"/><line x1="196.0" y1="180.0" x2="257.6" y2="101.2" stroke="#b3261e" stroke-width="2.2" marker-end="url(#hr)"/><text x="212.8" y="136.6" font-size="15" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal"><tspan font-style="italic">r</tspan></text><line x1="205.8" y1="123.6" x2="219.8" y2="123.6" stroke="#b3261e" stroke-width="1.4"/><path d="M 238.0 180.0 A 42 42 0 0 0 221.9 146.9" fill="none" stroke="#1d2b23" stroke-width="1.4"/><text x="252.0" y="162.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#952;</text><line x1="257.6" y1="101.2" x2="211.9" y2="65.5" stroke="#1e6b3c" stroke-width="2.4" marker-end="url(#hg)"/><text x="199.9" y="51.5" font-size="13" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal">I d</text><text x="221.9" y="51.5" font-size="14" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">s</tspan></text><line x1="214.9" y1="39.5" x2="228.9" y2="39.5" stroke="#1e6b3c" stroke-width="1.4"/><line x1="196.0" y1="180.0" x2="196.0" y2="80.0" stroke="#5c6b62" stroke-width="1.6"/><text x="182.0" y="130.0" font-size="15" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">R</tspan></text><text x="247.0" y="336.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">the field lies IN the plane of the loop, so every element feels a force</text></svg></div>
+<div class="fig-note"><b>Figure 4.</b> The circular loop, with the field lying in its plane. Every element <i>I</i>&nbsp;d<i>s</i> is at a different angle to <span style="text-decoration:overline"><i>B</i></span>, so every element gets a different force.</div>
+<p>Before the algebra: predict both answers from what you already have.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r5" data-label="Show the prediction">Show the prediction</button><div class="rbody" id="r5" hidden><p><b>The force</b> should be zero, as on any closed loop in a uniform field.</p><p><b>The torque</b> should be <span style="text-decoration:overline"><i>&#956;</i></span> &times; <span style="text-decoration:overline"><i>B</i></span>. The field lies in the plane of the loop, so <i>n</i>&#770; is square to <span style="text-decoration:overline"><i>B</i></span> and sin &#952; = 1, and the area of a circle is <i>&pi;R</i><sup>2</sup>:</p><p class="disp">|<span style="text-decoration:overline"><i>&#964;</i></span>| = <i>IAB</i> = <i>&pi;R</i><sup>2</sup><i>IB</i></p></div></div>
+<!-- CALC-152:start -->
+<div class="openq"><span class="label">Doing it the long way &mdash; with calculus</span>
+  <p>Every element of the ring is a short straight wire at its own angle, so add them up rather than reasoning about sides. With <i>r</i>&#770; = &minus;cos &#952; &icirc; &minus; sin &#952; &jcirc; and d<span style="text-decoration:overline"><i>s</i></span> = <i>R</i>&nbsp;d&#952; (sin &#952; &icirc; &minus; cos &#952; &jcirc;):</p>
+</div>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r6" data-label="Show the integration">Show the integration</button><div class="rbody" id="r6" hidden><p class="disp">d<span style="text-decoration:overline"><i>F</i></span> = <i>I</i>&nbsp;d<span style="text-decoration:overline"><i>s</i></span> &times; <span style="text-decoration:overline"><i>B</i></span> = <i>IRB</i> cos &#952; d&#952;&nbsp;k&#770;</p><p class="disp"><span style="text-decoration:overline"><i>F</i></span> = <i>IRB</i>&nbsp;k&#770; &#8747;<sub>0</sub><sup>2&pi;</sup> cos &#952; d&#952; = <b>0</b></p><p>Now the torque, element by element, with d<span style="text-decoration:overline"><i>&#964;</i></span> = <span style="text-decoration:overline"><i>r</i></span> &times; d<span style="text-decoration:overline"><i>F</i></span>:</p><p class="disp">d<span style="text-decoration:overline"><i>&#964;</i></span> = &minus;<i>R</i><sup>2</sup><i>IB</i> cos<sup>2</sup> &#952; d&#952;&nbsp;&jcirc;</p><p class="disp"><span style="text-decoration:overline"><i>&#964;</i></span> = &minus;<i>R</i><sup>2</sup><i>IB</i>&nbsp;&jcirc; &#8747;<sub>0</sub><sup>2&pi;</sup> cos<sup>2</sup> &#952; d&#952; = &minus;<i>R</i><sup>2</sup><i>IB</i>&nbsp;&jcirc; &#91;&#952;/2 + sin 2&#952;/4&#93;<sub>0</sub><sup>2&pi;</sup></p><p class="disp"><b><span style="text-decoration:overline"><i>&#964;</i></span> = &minus;&pi;<i>R</i><sup>2</sup><i>IB</i>&nbsp;&jcirc;</b></p><p>Which is <i>IAB</i> with <i>A</i> = <i>&pi;R</i><sup>2</sup> &mdash; the prediction, exactly. <b>The shape of the loop never mattered. Only the area it encloses.</b></p></div></div>
+<!-- CALC-152:end -->
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+  Recording to come.&nbsp; Print the guided notes (link just below) and try the four forces yourself before the answers go up.
+</div>
+<h2>Looking ahead</h2>
+<p>Three notes now have taken a magnetic field as given and asked what it does &mdash; to a charge, to a wire, to a loop. Not one of them has asked where the field came from. From here the question turns round: currents do not only <i>feel</i> magnetic fields, they <i>make</i> them. The next note is the rule that says how.</p>
+<h2>Your notes</h2>
+<div class="downloads">
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/M5_N7_Force_And_Torque_On_A_Current_Loop_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Before class</span><span class="name">Guided notes &mdash; blank (PDF)</span><span class="hint">print it; the four figures are yours to work on.</span></a>
+  <div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes.</span></div>
+</div>
+</div>
+
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<!-- ==========================================================================
+     FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+     Module 5 Note 7, "Force and Torque on a Current Loop"
+
+     F1. Each side of a current loop is a straight wire, so each gets
+         F = I l x B.  On a rectangle the two a-sides give IaB cos(theta)
+         along +/- x and the two b-sides give +/- IbB along z.
+     F2. The NET FORCE on any closed current loop in a UNIFORM field is zero,
+         because opposite sides carry the current opposite ways.
+     F3. The net TORQUE is not zero.  The forces on the two b-sides are equal
+         and opposite but act along different lines - a couple.
+     F4. Summing torques about the axis gives tau = -IAB sin(theta), with
+         A = ab.  The position of the axis drops out.
+     F5. The magnetic moment is mu = I A n-hat: current times enclosed area,
+         along the loop's normal.
+     F6. Then tau = mu x B.  Torque is maximum when the normal is square to
+         the field and ZERO when the normal lines up with it - the position
+         the loop is being turned towards.
+     F7. For N turns, mu = N I A n-hat, and tau = mu x B is unchanged.  Torque
+         scales straight with the number of turns.
+     F8. The result does not depend on the loop's SHAPE, only on the area it
+         encloses: a circular loop of radius R in a field in its own plane
+         gives tau = pi R^2 I B, which is IAB again.
+     ========================================================================== -->
+
+
+</body>
+</html>

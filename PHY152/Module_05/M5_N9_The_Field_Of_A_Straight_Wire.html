@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 N9 &mdash; The Field of a Straight Wire</title>
+<style>
+  /* FLCC Physics note page - Module 5, Magnetism, Note 9,
+     "The Field of a Straight Wire".
+
+     PROVENANCE AND COURSE NAMES LIVE IN THE LOG ENTRY, NOT HERE.
+
+     SOURCE.  The middle of page 1 of his 25SP master "M5 N3 Magnetic Fields
+     In Various Geometry", dated 5/1/2025.  His section 1 runs pages 1-2 and
+     holds four separate results; this note is the SECOND of them, his
+     "Infinite wire" integration, labelled in his own red beside the orange
+     ring.  Note 8 is the element law; Note 10 is the loop, the coil and the
+     parallel pair.
+
+     HIS CHAIN, IN HIS ORDER.
+       B = (mu0/4pi) int I sin(theta) dx
+         = (mu0 I/4pi) int R dx / (x^2 + R^2)^{3/2}
+         = (mu0 I/2pi R) [ x / (x^2 + R^2)^{1/2} ] from 0 to infinity
+       and his orange-ringed B = mu0 I / 2 pi R.
+
+     ⚠ ONE CORRECTION, PROVABLE FROM HIS OWN SHEET.  On the master that
+     evaluated bracket is written [ x / (x^2 + R^2) ] with NO half-power.  It
+     is corrected on this page and flagged there rather than quietly fixed,
+     because his own page proves it twice: the line directly above writes
+     (x^2 + R^2)^{3/2} with its exponent plainly drawn, and the bracket as
+     written goes to ZERO at both limits, which would give B = 0 rather than
+     the result he rings two lines later.  Both readings are evaluated
+     numerically at build time and asserted.
+
+     THE FACTOR OF TWO IS HIS AND IS SILENT.  His limits are 0 to infinity -
+     half the wire - and he moves from 4pi to 2pi in one step.  The page makes
+     that step visible; figure 2 is mine and is flagged as mine in the key.
+
+     FIGURES.  Three.  Figure 1 carries the geometry his integral is set up on;
+     the printed art on his page is OpenStax's and is not reproduced.  Figure 2
+     is the symmetry argument behind his factor of two.  Figure 3 is the field
+     end-on, with the ring radii COMPUTED for equal steps in B rather than
+     chosen by eye, and asserted - drawn by eye the spacing was wrong on the
+     one figure whose whole point is that the spacing IS the field.
+
+     ⚠ NO HAND IS DRAWN, on the Note 5 precedent.  The grip rule is carried in
+     words and the reader is pointed at M5R2.
+
+     THE CLOSING COMPARISON USES HIS NUMBERS BUT IS MY QUESTION: the same 2 A
+     and 1 m as his Note 8 example, giving 4 x 10^-7 T, exactly 200 times the
+     single element.  Listed in the key's watch box.
+
+     NOT HIS: the section headings, the synopsis, the reveal labels, the
+     Looking ahead, the three readings of the answer, and the sentence under
+     each reveal.
+   */
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:"Segoe UI", system-ui, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:"Segoe UI", system-ui, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:"Segoe UI", system-ui, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:"Segoe UI", system-ui, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+</style>
+</head>
+<body>
+
+<div class="note-wrap">
+<p class="eyebrow">Module 5 &middot; Note 9</p>
+<h1>The Field of a Straight Wire</h1>
+<p class="subtitle">One element made almost nothing. A whole wire of them is a different matter.</p>
+<div class="synopsis"><p>This note takes the Biot&ndash;Savart law and does the simplest shape there is: a long straight wire. Every element along it contributes to the field at one point, the contributions are added up with an integral, and the answer that comes out is one of the two or three equations you will use for the rest of the module.</p></div>
+<h2>Setting it up</h2>
+<p>Put the wire along the <i>x</i> axis and the field point P at a perpendicular distance <i>R</i> from it. One element d<i>x</i> sits at position <i>x</i>; the line from it to P has length <i>r</i> and makes an angle &#952; with the wire.</p>
+<div class="fig"><svg viewBox="0 0 520 356" role="img" aria-label="The geometry of the integral: one element dx, the point P a distance R away." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><line x1="40.0" y1="244.0" x2="480.0" y2="244.0" stroke="#5c6b62" stroke-width="5.0"/><line x1="68.0" y1="220.0" x2="126.0" y2="220.0" stroke="#1e6b3c" stroke-width="2.2" marker-end="url(#hg)"/><text x="96.0" y="210.0" font-size="15" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan></text><text x="474.0" y="270.0" font-size="15" text-anchor="end" fill="#5c6b62" font-style="normal" font-weight="normal">&#8734;</text><text x="46.0" y="270.0" font-size="15" text-anchor="start" fill="#5c6b62" font-style="normal" font-weight="normal">&#8722;&#8734;</text><circle cx="316.0" cy="104.0" r="3.6" fill="#1d2b23" stroke="#1d2b23" stroke-width="1.0"/><text x="330.0" y="98.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">P</tspan></text><line x1="316.0" y1="244.0" x2="316.0" y2="104.0" stroke="#5c6b62" stroke-width="1.3" stroke-dasharray="5 4"/><text x="330.0" y="178.0" font-size="14" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">R</tspan></text><path d="M 303.0 244.0 L 303.0 231.0 L 316.0 231.0" fill="none" stroke="#5c6b62" stroke-width="1.2"/><line x1="133.0" y1="244.0" x2="167.0" y2="244.0" stroke="#b3261e" stroke-width="7.0"/><text x="150.0" y="272.0" font-size="13" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">d<tspan font-style="italic">x</tspan></text><line x1="150.0" y1="244.0" x2="316.0" y2="104.0" stroke="#1d2b23" stroke-width="1.6"/><text x="227.0" y="164.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">r</tspan></text><line x1="150.0" y1="282.0" x2="316.0" y2="282.0" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#hm)"/><line x1="316.0" y1="282.0" x2="150.0" y2="282.0" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#hm)"/><text x="233.0" y="274.0" font-size="13" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">x</text><path d="M 196.0 244.0 A 46 46 0 0 0 185.2 214.3" fill="none" stroke="#1d2b23" stroke-width="1.4"/><text x="212.0" y="228.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#952;</text><text x="260.0" y="324.0" font-size="13" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">r = &#8730;(x&#178; + R&#178;)  and  sin &#952; = R / r</text><text x="260.0" y="344.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">every element sits at a different x, so every one has its own r and its own angle</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b> The geometry of the integral. Both <i>r</i> and &#952; change as the element moves along the wire, and both have to be written in terms of <i>x</i> before anything can be integrated.</div>
+<p>Every element contributes d<i>B</i> = (<i>&#956;</i><sub>0</sub>/4&pi;)&nbsp;<i>I</i>&nbsp;d<i>x</i> sin &#952; / <i>r</i><sup>2</sup>, and here is the useful part: <b>every one of those contributions points the same way</b> &mdash; out of the page at P, by the cross product. So they add as numbers, with no vector bookkeeping at all.</p>
+<p>Write <i>r</i> and sin &#952; in terms of <i>x</i> before reading on.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show both in terms of x">Show both in terms of x</button><div class="rbody" id="r1" hidden><p class="disp"><i>r</i> = &radic;(<i>x</i><sup>2</sup> + <i>R</i><sup>2</sup>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sin &#952; = <i>R</i> / <i>r</i> = <i>R</i> / &radic;(<i>x</i><sup>2</sup> + <i>R</i><sup>2</sup>)</p><p>So sin &#952; / <i>r</i><sup>2</sup> = <i>R</i> / (<i>x</i><sup>2</sup> + <i>R</i><sup>2</sup>)<sup>3/2</sup>, and the whole integrand is in <i>x</i>.</p></div></div>
+<h2>Adding them up</h2>
+<p>His chain, in his order:</p>
+<p class="disp"><i>B</i> = (<i>&#956;</i><sub>0</sub>/4&pi;) &#8747; <i>I</i> sin &#952; d<i>x</i></p>
+<p class="disp">= (<i>&#956;</i><sub>0</sub><i>I</i>/4&pi;) &#8747; <i>R</i> d<i>x</i> / (<i>x</i><sup>2</sup> + <i>R</i><sup>2</sup>)<sup>3/2</sup></p>
+<p>and then one step that does two things at once. The limits he writes are <b>0 to &infin;</b> &mdash; which is only half the wire.</p>
+<div class="fig"><svg viewBox="0 0 500 320" role="img" aria-label="His limits cover half the wire; the other half contributes the same again." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><rect x="250.0" y="155.0" width="206.0" height="30.0" rx="0.0" fill="#eef3ef" stroke="#5c6b62" stroke-width="0.0"/><line x1="36.0" y1="170.0" x2="464.0" y2="170.0" stroke="#5c6b62" stroke-width="5.0"/><circle cx="250.0" cy="84.0" r="3.6" fill="#1d2b23" stroke="#1d2b23" stroke-width="1.0"/><text x="264.0" y="78.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">P</tspan></text><line x1="250.0" y1="170.0" x2="250.0" y2="84.0" stroke="#5c6b62" stroke-width="1.3" stroke-dasharray="5 4"/><text x="264.0" y="128.0" font-size="14" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">R</tspan></text><line x1="250.0" y1="136.0" x2="250.0" y2="204.0" stroke="#1d2b23" stroke-width="1.2" stroke-dasharray="4 4"/><text x="250.0" y="200.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">x = 0</text><text x="354.0" y="134.0" font-size="12" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal">integrate this half</text><text x="354.0" y="152.0" font-size="12" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal">0 to &#8734;</text><line x1="260.0" y1="232.0" x2="452.0" y2="232.0" stroke="#1e6b3c" stroke-width="2.0" marker-end="url(#hg)"/><line x1="240.0" y1="232.0" x2="48.0" y2="232.0" stroke="#5c6b62" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#hm)"/><text x="146.0" y="254.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">the mirror half gives exactly the same</text><text x="250.0" y="286.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">so the whole wire is twice the integral &mdash; and that factor of 2</text><text x="250.0" y="306.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">is what turns his 4&pi; into 2&pi;</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b> Integrating from 0 to infinity covers one half of the wire. The other half is its mirror image and contributes exactly the same, so the whole wire is twice the integral.</div>
+<p>Two separate things happen in his next step, and it is worth pulling them apart. <b>The factor of two is what turns his 4&pi; into 2&pi;.</b> And <b>1/<i>R</i> is what puts the <i>R</i> underneath</b> &mdash; one factor of <i>R</i> comes out of the numerator, the other <i>R</i><sup>2</sup> comes from the antiderivative:</p>
+<p class="disp">= (<i>&#956;</i><sub>0</sub><i>I</i>/2&pi;<i>R</i>) &#91; <i>x</i> / (<i>x</i><sup>2</sup> + <i>R</i><sup>2</sup>)<sup>1/2</sup> &#93;<sub>0</sub><sup>&infin;</sup></p>
+<div class="openq"><span class="label">One correction to the master</span><p>On his sheet that bracket is written <i>x</i> / (<i>x</i><sup>2</sup> + <i>R</i><sup>2</sup>) &mdash; <b>the half-power is missing</b>. It is corrected here, and his own page proves it twice: the line directly above writes (<i>x</i><sup>2</sup>&nbsp;+&nbsp;<i>R</i><sup>2</sup>)<sup>3/2</sup> with the exponent plainly there, and as written the bracket goes to <b>zero</b> at both limits, which would make <i>B</i> = 0 instead of the answer he rings two lines later.</p></div>
+<p>Now evaluate it.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r2" data-label="Show the evaluation">Show the evaluation</button><div class="rbody" id="r2" hidden><p>At the top limit <i>x</i>/&radic;(<i>x</i><sup>2</sup> + <i>R</i><sup>2</sup>) &rarr; 1 as <i>x</i> &rarr; &infin;, because the <i>R</i><sup>2</sup> stops mattering. At the bottom limit it is 0. So the bracket is 1, and:</p><p class="disp"><b><i>B</i> = <i>&#956;</i><sub>0</sub><i>I</i> / 2&pi;<i>R</i></b></p><p>No <i>x</i>, no angle, no length of wire &mdash; just the current and how far away you are.</p></div></div>
+<h2>Reading the answer</h2>
+<div class="fig"><svg viewBox="0 0 470 360" role="img" aria-label="The field of a long straight wire, seen end-on: circles, crowded near the wire." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><circle cx="200.0" cy="164.0" r="30.0" fill="none" stroke="#1f4e8c" stroke-width="1.7"/><line x1="213.0" y1="134.0" x2="187.0" y2="134.0" stroke="#1f4e8c" stroke-width="1.7" marker-end="url(#hb)"/><circle cx="200.0" cy="164.0" r="40.0" fill="none" stroke="#1f4e8c" stroke-width="1.7"/><line x1="213.0" y1="124.0" x2="187.0" y2="124.0" stroke="#1f4e8c" stroke-width="1.7" marker-end="url(#hb)"/><circle cx="200.0" cy="164.0" r="60.0" fill="none" stroke="#1f4e8c" stroke-width="1.7"/><line x1="213.0" y1="104.0" x2="187.0" y2="104.0" stroke="#1f4e8c" stroke-width="1.7" marker-end="url(#hb)"/><circle cx="200.0" cy="164.0" r="120.0" fill="none" stroke="#1f4e8c" stroke-width="1.7"/><line x1="213.0" y1="44.0" x2="187.0" y2="44.0" stroke="#1f4e8c" stroke-width="1.7" marker-end="url(#hb)"/><line x1="200.0" y1="164.0" x2="320.0" y2="164.0" stroke="#5c6b62" stroke-width="1.3" stroke-dasharray="4 4"/><text x="294.0" y="182.0" font-size="14" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">R</tspan></text><circle cx="200.0" cy="164.0" r="13.0" fill="#ffffff" stroke="#1e6b3c" stroke-width="2.0"/><circle cx="200.0" cy="164.0" r="3.4" fill="#1e6b3c" stroke="#1e6b3c" stroke-width="1.0"/><text x="342.0" y="144.0" font-size="15" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal"><tspan font-style="italic">B</tspan></text><line x1="335.0" y1="131.0" x2="349.0" y2="131.0" stroke="#1f4e8c" stroke-width="1.4"/><text x="235.0" y="306.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">current out of the page; the field circles it counter-clockwise</text><text x="235.0" y="326.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">these four rings are EQUAL STEPS IN B, so their crowding is the field</text><text x="235.0" y="346.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">it thins as 1/R &mdash; not as 1/R&#178;</text></svg></div>
+<div class="fig-note"><b>Figure 3.</b> The field of the wire, seen end-on. Concentric circles, crowded near the wire and thinning outwards.</div>
+<p>Three things to take from it.</p>
+<div class="openq"><span class="label">What the equation says</span><ul><li><b>It falls off as 1/<i>R</i>, not 1/<i>R</i><sup>2</sup>.</b> A single element obeys an inverse square; a whole line of them does not, because moving further away brings more of the wire into play at a useful angle. Doubling the distance halves the field.</li><li><b>The field circles the wire.</b> It has no beginning and no end &mdash; nothing like the field of a charge, which starts on the charge and runs away to infinity.</li><li><b>Which way round is a right-hand rule</b>: grip the wire with the right hand, thumb along the current, and the fingers curl the way the field does. The module&rsquo;s reference page <b>M5R2</b> draws the hand properly if you want to see it.</li></ul></div>
+<h2>What the integral bought</h2>
+<p>The last note found the field of a 1&nbsp;cm element carrying 2&nbsp;A at a point 1&nbsp;m away: 2&nbsp;&times;&nbsp;10<sup>&minus;9</sup>&nbsp;T. Use the same current and the same distance, but let the wire run the whole way.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r3" data-label="Show the whole wire">Show the whole wire</button><div class="rbody" id="r3" hidden><p class="disp"><i>B</i> = <i>&#956;</i><sub>0</sub><i>I</i> / 2&pi;<i>R</i> = (4&pi; &times; 10<sup>&minus;7</sup>)(2) / 2&pi;(1) = <b>4 &times; 10<sup>&minus;7</sup>&nbsp;T</b></p><p>That is <b>200 times</b> the single element &mdash; and it is still only about a hundredth of the Earth&rsquo;s field. A straight wire is a poor magnet. The next note is about the thing you do instead: bend it.</p></div></div>
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+  Recording to come.&nbsp; Print the guided notes (link just below) and set the integral up yourself &mdash; geometry first &mdash; before the answers go up.
+</div>
+<h2>Looking ahead</h2>
+<p>A straight wire spreads its field out along its whole length and wastes most of it. Bend the same wire into a loop and every part of it now contributes to the field at one place &mdash; the centre. The next note does that integral, then stacks the loops, then puts two wires side by side and works out what they do to each other.</p>
+<h2>Your notes</h2>
+<div class="downloads">
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/M5_N9_The_Field_Of_A_Straight_Wire_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Before class</span><span class="name">Guided notes &mdash; blank (PDF)</span><span class="hint">print it; the three figures are yours to work on.</span></a>
+  <div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes.</span></div>
+</div>
+</div>
+
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<!-- ==========================================================================
+     FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+     Module 5 Note 9, "The Field of a Straight Wire"
+
+     F1. For a straight wire, every element's contribution at a given point
+         points the SAME way, so the contributions add as numbers.
+     F2. The geometry must be put in one variable first:
+         r = sqrt(x^2 + R^2) and sin(theta) = R / r.
+     F3. The integral is B = (mu0 I/4pi) int R dx / (x^2 + R^2)^{3/2}.
+     F4. Limits 0 to infinity cover HALF the wire; the mirror half gives the
+         same again, and that factor of 2 is what turns 4pi into 2pi.
+     F5. The evaluated bracket is x / (x^2 + R^2)^{1/2}, which goes to 1 at
+         infinity and 0 at zero.
+     F6. The result is B = mu0 I / 2 pi R.
+     F7. It falls off as 1/R, NOT 1/R^2 - a single element obeys an inverse
+         square but a whole line of them does not.  Doubling the distance
+         halves the field.
+     F8. The field CIRCLES the wire: closed loops, no start and no end, unlike
+         the field of a point charge.
+     F9. The sense of circulation is the right-hand grip rule: thumb along the
+         current, fingers curl the way the field runs.
+     ========================================================================== -->
+
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 N8 &mdash; The Biot&ndash;Savart Law</title>
+<style>
+  /* FLCC Physics note page - Module 5, Magnetism, Note 8,
+     "The Biot-Savart Law".
+
+     PROVENANCE AND COURSE NAMES LIVE IN THE LOG ENTRY, NOT HERE.
+
+     SOURCE.  Section 1 of his 25SP master "M5 N3 Magnetic Fields In Various
+     Geometry", dated 5/1/2025 - six pages, 2,048 live /Subtype /Ink strokes.
+     His three printed sections map cleanly onto the pages: section 1 is pages
+     1-2, section 2 (Ampere's Law) is pages 3-4, section 3 (Solenoids And
+     Toroids) is pages 5-6.
+
+     SECTION 1 HOLDS FOUR SEPARATE RESULTS and is the densest page of the
+     module: the element law itself; the infinite straight wire, integrated
+     and ringed as B = mu0 I / 2 pi R; the current loop on its axis and at its
+     centre, the n-turn coil, and the pair of parallel wires with
+     F = l mu0 I1 I2 / 2 pi R; and on page 2 his two-loop superposition worked
+     example, +5.77e-9 T to the right.  THIS NOTE TAKES THE FIRST OF THEM AND
+     STOPS.  The straight wire is Note 9; the loop, coil and parallel wires are
+     Note 10.  The spine recorded that three-way cut as still arguable; his
+     page settles it, because four results on one page is not one note.
+
+     WHAT IS HIS, IN HIS ORDER.  The bridge from the two force laws -
+     F_B,q = q v x B and F_B,I = I l x B - to the "current" vector and the
+     current element dI = I dl, which is how his page opens.  Both ringed
+     boxes: dB = (mu0/4pi) dI/r^2 x r-hat with its integral form, and
+     dB = (mu0/4pi) I dl sin(theta) / r^2.  The constant mu0 = 4 pi x 10^-7.
+     And his worked example: a 1 cm element carrying 2 A, a field point 1 m
+     away, theta = arctan(1 m / 0.01 m) = 89.4 degrees, B = 2 x 10^-9 T.
+     THE ANSWER IS RECOMPUTED AT BUILD TIME and asserted against his, as is
+     the angle.
+
+     FIGURES.  Three.  Figure 3 is HIS, the sketch of the worked example.
+     Figure 1 carries the geometry of the printed figure at the top of his
+     page 1, which is OpenStax's.  FIGURE 2 IS MINE and is flagged as mine in
+     the key: the same element seen with field points on both sides, which is
+     only a reading of his own ringed equation, but he did not draw it.
+
+     NOT HIS, and listed in the key's watch box: the section headings, the
+     synopsis, the reveal labels, the Looking ahead, the Coulomb's-law aside,
+     the Earth's-field comparison, and the sentence under each reveal.
+   */
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:"Segoe UI", system-ui, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:"Segoe UI", system-ui, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:"Segoe UI", system-ui, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:"Segoe UI", system-ui, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:"Segoe UI", system-ui, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+</style>
+</head>
+<body>
+
+<div class="note-wrap">
+<p class="eyebrow">Module 5 &middot; Note 8</p>
+<h1>The Biot&ndash;Savart Law</h1>
+<p class="subtitle">Currents do not only feel magnetic fields. They make them.</p>
+<div class="synopsis"><p>Everything in this module so far has taken a magnetic field as given and asked what it does &mdash; to a charge, to a wire, to a loop. This note turns the question round. It gives the rule for the field a current <i>produces</i>, one short piece of wire at a time, and the next three notes do nothing but add those pieces up in different shapes.</p></div>
+<h2>From the force to the source</h2>
+<p>Start where the module already is. A single charge moving through a field feels</p>
+<p class="disp"><span style="text-decoration:overline"><i>F</i></span><sub>B,<i>q</i></sub> = <i>q</i>&nbsp;<span style="text-decoration:overline"><i>v</i></span> &times; <span style="text-decoration:overline"><i>B</i></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>F</i><sub>B</sub> = <i>qvB</i> sin &#952;</p>
+<p>and a wire carrying a current along a path feels</p>
+<p class="disp"><span style="text-decoration:overline"><i>F</i></span><sub>B,<i>I</i></sub> = <i>I</i>&nbsp;<span style="text-decoration:overline"><i>&#8467;</i></span> &times; <span style="text-decoration:overline"><i>B</i></span></p>
+<p>Put them side by side and one thing stands out: where the single charge brought <i>q</i><span style="text-decoration:overline"><i>v</i></span>, the wire brings <i>I</i><span style="text-decoration:overline"><i>&#8467;</i></span>. That product is the piece of a current that behaves like a moving charge, and it has a name &mdash; the <b>current element</b>:</p>
+<p class="disp">d<span style="text-decoration:overline"><i>I</i></span> = <i>I</i>&nbsp;d<span style="text-decoration:overline"><i>&#8467;</i></span></p>
+<p>A short length d<i>&#8467;</i> of wire, carrying current <i>I</i>, pointing the way the current runs. The rest of the note is about what one of those makes.</p>
+<h2>The law</h2>
+<div class="fig"><svg viewBox="0 0 500 330" role="img" aria-label="One current element and the field it makes at a point P." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><path d="M 46 262 C 110 236, 150 206, 196 186 S 300 142, 392 104" fill="none" stroke="#5c6b62" stroke-width="5.0"/><line x1="96.0" y1="240.0" x2="140.0" y2="221.0" stroke="#1e6b3c" stroke-width="2.0" marker-end="url(#hg)"/><text x="112.0" y="262.0" font-size="15" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan></text><line x1="292.0" y1="142.0" x2="340.0" y2="123.0" stroke="#1e6b3c" stroke-width="2.0" marker-end="url(#hg)"/><text x="318.0" y="110.0" font-size="15" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan></text><line x1="174.0" y1="196.0" x2="220.0" y2="176.0" stroke="#b3261e" stroke-width="6.0"/><line x1="174.0" y1="196.0" x2="226.0" y2="173.0" stroke="#b3261e" stroke-width="2.2" marker-end="url(#hr)"/><text x="190.0" y="160.0" font-size="14" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">d</text><text x="204.0" y="164.0" font-size="15" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal"><tspan font-style="italic">&#8467;</tspan></text><line x1="197.0" y1="151.0" x2="211.0" y2="151.0" stroke="#b3261e" stroke-width="1.4"/><circle cx="404.0" cy="238.0" r="3.4" fill="#1d2b23" stroke="#1d2b23" stroke-width="1.0"/><text x="418.0" y="256.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">P</tspan></text><line x1="196.0" y1="186.0" x2="404.0" y2="238.0" stroke="#5c6b62" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="196.0" y1="186.0" x2="267.8" y2="203.9" stroke="#1d2b23" stroke-width="2.2" marker-end="url(#hk)"/><text x="273.8" y="233.9" font-size="15" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">r</tspan></text><text x="273.8" y="223.9" font-size="13" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#94;</text><text x="316.0" y="234.0" font-size="14" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal"><tspan font-style="italic">r</tspan></text><path d="M 236.0 168.0 A 44 44 0 0 1 238.7 196.7" fill="none" stroke="#1d2b23" stroke-width="1.4"/><text x="256.0" y="196.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#952;</text><circle cx="404.0" cy="204.0" r="13.0" fill="#ffffff" stroke="#1f4e8c" stroke-width="2.0"/><line x1="395.9" y1="195.9" x2="412.1" y2="212.1" stroke="#1f4e8c" stroke-width="1.8"/><line x1="395.9" y1="212.1" x2="412.1" y2="195.9" stroke="#1f4e8c" stroke-width="1.8"/><text x="406.0" y="182.0" font-size="13" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">d</text><text x="420.0" y="186.0" font-size="14" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal"><tspan font-style="italic">B</tspan></text><line x1="413.0" y1="174.0" x2="427.0" y2="174.0" stroke="#1f4e8c" stroke-width="1.4"/><text x="250.0" y="318.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">d B is perpendicular to BOTH d l and r-hat &mdash; here, into the page</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b> One current element, and the field it makes at a point P. The vector <i>r</i>&#770; points from the element to P, a distance <i>r</i> away, at an angle &#952; to the element.</div>
+<p>Each element makes its own small contribution d<span style="text-decoration:overline"><i>B</i></span> at P, and the rule for it is the <b>Biot&ndash;Savart law</b>:</p>
+<p class="disp"><b>d<span style="text-decoration:overline"><i>B</i></span> = (<i>&#956;</i><sub>0</sub>/4&pi;)&nbsp;(d<span style="text-decoration:overline"><i>I</i></span> &times; <i>r</i>&#770;) / <i>r</i><sup>2</sup> = (<i>&#956;</i><sub>0</sub>/4&pi;)&nbsp;(<i>I</i>&nbsp;d<span style="text-decoration:overline"><i>&#8467;</i></span> &times; <i>r</i>&#770;) / <i>r</i><sup>2</sup></b></p>
+<p>and to get the whole field you add up every element along whatever path the current takes:</p>
+<p class="disp"><b><span style="text-decoration:overline"><i>B</i></span> = (<i>&#956;</i><sub>0</sub>/4&pi;) &#8747; (<i>I</i>&nbsp;d<span style="text-decoration:overline"><i>&#8467;</i></span> &times; <i>r</i>&#770;) / <i>r</i><sup>2</sup></b></p>
+<p>The constant out front is the <b>permeability of free space</b>:</p>
+<p class="disp"><i>&#956;</i><sub>0</sub> = 4&pi; &times; 10<sup>&minus;7</sup>&nbsp;T&middot;m/A&nbsp;&nbsp;&nbsp;&nbsp;so&nbsp;&nbsp;&nbsp;&nbsp;<i>&#956;</i><sub>0</sub>/4&pi; = 1 &times; 10<sup>&minus;7</sup>&nbsp;T&middot;m/A</p>
+<p>which is worth noticing: dividing by 4&pi; is the whole reason this law is easy to arithmetic with. Compare it for a moment with Coulomb&rsquo;s law &mdash; a constant, a source, and an inverse square. What is new is the cross product.</p>
+<h2>The size of it</h2>
+<p>Take magnitudes and the cross product becomes a sine, exactly as it did for the force:</p>
+<p class="disp"><b>d<i>B</i> = (<i>&#956;</i><sub>0</sub>/4&pi;)&nbsp;<i>I</i>&nbsp;d<i>&#8467;</i> sin &#952; / <i>r</i><sup>2</sup></b></p>
+<p>Two things are worth reading straight off it before using it. What happens to d<i>B</i> at a point lying <i>along</i> the element &mdash; straight ahead of it, or straight behind?</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show what happens along the element">Show what happens along the element</button><div class="rbody" id="r1" hidden><p>Nothing happens. &#952; = 0 or 180&deg;, the sine is zero, and that element contributes no field at all on its own axis.</p><p>And the other reading: the field falls off as 1/<i>r</i><sup>2</sup>, so doubling the distance to a point quarters what each element sends it.</p></div></div>
+<h2>Which way does it point?</h2>
+<p>The cross product settles the direction, and it is worth looking at more than one field point at a time.</p>
+<div class="fig"><svg viewBox="0 0 470 344" role="img" aria-label="The same element with field points all round it: dB circles the element." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><line x1="235.0" y1="252.0" x2="235.0" y2="60.0" stroke="#5c6b62" stroke-width="5.0"/><line x1="213.0" y1="186.0" x2="257.0" y2="186.0" stroke="#1d2b23" stroke-width="1.1" stroke-dasharray="3 3"/><line x1="213.0" y1="126.0" x2="257.0" y2="126.0" stroke="#1d2b23" stroke-width="1.1" stroke-dasharray="3 3"/><line x1="235.0" y1="186.0" x2="235.0" y2="126.0" stroke="#b3261e" stroke-width="7.0"/><line x1="235.0" y1="186.0" x2="235.0" y2="116.0" stroke="#b3261e" stroke-width="2.2" marker-end="url(#hr)"/><text x="205.0" y="148.0" font-size="14" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">d</text><text x="219.0" y="152.0" font-size="15" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal"><tspan font-style="italic">&#8467;</tspan></text><line x1="212.0" y1="139.0" x2="226.0" y2="139.0" stroke="#b3261e" stroke-width="1.4"/><line x1="235.0" y1="248.0" x2="235.0" y2="216.0" stroke="#1e6b3c" stroke-width="2.0" marker-end="url(#hg)"/><text x="215.0" y="240.0" font-size="15" text-anchor="middle" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan></text><circle cx="317.0" cy="156.0" r="13.0" fill="#ffffff" stroke="#1f4e8c" stroke-width="2.0"/><line x1="308.9" y1="147.9" x2="325.1" y2="164.1" stroke="#1f4e8c" stroke-width="1.8"/><line x1="308.9" y1="164.1" x2="325.1" y2="147.9" stroke="#1f4e8c" stroke-width="1.8"/><circle cx="153.0" cy="156.0" r="13.0" fill="#ffffff" stroke="#1f4e8c" stroke-width="2.0"/><circle cx="153.0" cy="156.0" r="3.1" fill="#1f4e8c" stroke="#1f4e8c" stroke-width="1.0"/><circle cx="385.0" cy="156.0" r="13.0" fill="#ffffff" stroke="#1f4e8c" stroke-width="2.0"/><line x1="376.9" y1="147.9" x2="393.1" y2="164.1" stroke="#1f4e8c" stroke-width="1.8"/><line x1="376.9" y1="164.1" x2="393.1" y2="147.9" stroke="#1f4e8c" stroke-width="1.8"/><circle cx="85.0" cy="156.0" r="13.0" fill="#ffffff" stroke="#1f4e8c" stroke-width="2.0"/><circle cx="85.0" cy="156.0" r="3.1" fill="#1f4e8c" stroke="#1f4e8c" stroke-width="1.0"/><text x="351.0" y="124.0" font-size="11" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">into the page</text><text x="119.0" y="124.0" font-size="11" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">out of the page</text><text x="235.0" y="290.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">the same cross product, point by point, wraps the field round the element</text><text x="235.0" y="312.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">and the nearer points get the bigger dB: it falls off as 1/r squared</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b> The same element, with field points on both sides of it. d<span style="text-decoration:overline"><i>B</i></span> is perpendicular to the element <i>and</i> to <i>r</i>&#770;, so it goes into the page on one side and out of it on the other.</div>
+<p>Work out which way d<span style="text-decoration:overline"><i>B</i></span> points at each of the four marked points before opening this.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r2" data-label="Show the four directions">Show the four directions</button><div class="rbody" id="r2" hidden><p>Right hand, fingers along the element, curl them round. On the <b>right</b> of the element d<span style="text-decoration:overline"><i>B</i></span> goes <b>into the page</b>; on the <b>left</b> it comes <b>out</b>. The two nearer points get a field four times the two farther ones, which sit at twice the distance.</p><p>So the field of a single element does not point away from it the way an electric field points away from a charge. <b>It wraps around it.</b></p></div></div>
+<p>Hold that picture: it is why the next note&rsquo;s answer comes out as circles.</p>
+<h2>A worked example</h2>
+<p>A 1&nbsp;cm length of wire carries a current of 2&nbsp;A. Find the magnetic field it produces at a point 1&nbsp;m away, as shown.</p>
+<div class="fig"><svg viewBox="0 0 500 330" role="img" aria-label="His worked example: a 1 cm element carrying 2 A, with P one metre away." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><line x1="118.0" y1="142.0" x2="118.0" y2="210.0" stroke="#b3261e" stroke-width="7.0"/><line x1="118.0" y1="210.0" x2="118.0" y2="130.0" stroke="#b3261e" stroke-width="2.2" marker-end="url(#hr)"/><text x="124.0" y="118.0" font-size="14" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal">d</text><text x="138.0" y="122.0" font-size="15" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal"><tspan font-style="italic">&#8467;</tspan></text><line x1="131.0" y1="109.0" x2="145.0" y2="109.0" stroke="#b3261e" stroke-width="1.4"/><text x="144.0" y="202.0" font-size="13" text-anchor="start" fill="#1e6b3c" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan> = 2 A</text><line x1="72.0" y1="142.0" x2="88.0" y2="142.0" stroke="#5c6b62" stroke-width="1.1"/><line x1="72.0" y1="210.0" x2="88.0" y2="210.0" stroke="#5c6b62" stroke-width="1.1"/><line x1="80.0" y1="142.0" x2="80.0" y2="210.0" stroke="#5c6b62" stroke-width="1.3"/><text x="56.0" y="180.0" font-size="12" text-anchor="end" fill="#5c6b62" font-style="normal" font-weight="normal">1 cm</text><line x1="118.0" y1="176.0" x2="424.0" y2="176.0" stroke="#5c6b62" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="424.0" cy="176.0" r="3.4" fill="#1d2b23" stroke="#1d2b23" stroke-width="1.0"/><text x="436.0" y="196.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">P</tspan></text><line x1="118.0" y1="230.0" x2="424.0" y2="230.0" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#hm)"/><line x1="424.0" y1="230.0" x2="118.0" y2="230.0" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#hm)"/><text x="271.0" y="222.0" font-size="13" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">1 m</text><path d="M 118.0 130.0 A 46 46 0 0 1 164.0 176.0" fill="none" stroke="#1d2b23" stroke-width="1.4"/><text x="158.0" y="150.0" font-size="14" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#952;</text><text x="286.0" y="122.0" font-size="13" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal">&#952; = arctan(1 m / 0.01 m) = 89.4&deg;</text><circle cx="424.0" cy="130.0" r="13.0" fill="#ffffff" stroke="#1f4e8c" stroke-width="2.0"/><line x1="415.9" y1="121.9" x2="432.1" y2="138.1" stroke="#1f4e8c" stroke-width="1.8"/><line x1="415.9" y1="138.1" x2="432.1" y2="121.9" stroke="#1f4e8c" stroke-width="1.8"/><text x="426.0" y="108.0" font-size="13" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal">d</text><text x="440.0" y="112.0" font-size="14" text-anchor="middle" fill="#1f4e8c" font-style="normal" font-weight="normal"><tspan font-style="italic">B</tspan></text><line x1="433.0" y1="100.0" x2="447.0" y2="100.0" stroke="#1f4e8c" stroke-width="1.4"/><text x="250.0" y="318.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="normal" font-weight="normal">the element is so short beside r that it is very nearly square to it</text></svg></div>
+<div class="fig-note"><b>Figure 3.</b> His own sketch of the problem. The element is 1&nbsp;cm long and the point is 1&nbsp;m away, so the angle between them is very nearly a right angle.</div>
+<p>Work out the angle first, then put the numbers in.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r3" data-label="Show the working">Show the working</button><div class="rbody" id="r3" hidden><p class="disp">&#952; = arctan(1&nbsp;m / 0.01&nbsp;m) = 89.4&deg;</p><p class="disp"><i>B</i> = (<i>&#956;</i><sub>0</sub>/4&pi;)&nbsp;<i>I</i>&nbsp;&Delta;<i>&#8467;</i> sin &#952; / <i>r</i><sup>2</sup></p><p class="disp">= (1 &times; 10<sup>&minus;7</sup>&nbsp;T&middot;m/A)(2&nbsp;A)(0.01&nbsp;m) sin&nbsp;89.4&deg; / (1&nbsp;m)<sup>2</sup> = <b>2 &times; 10<sup>&minus;9</sup>&nbsp;T</b></p><p>Two nanotesla &mdash; about a ten-thousandth of the Earth&rsquo;s field. A single centimetre of wire makes almost nothing. <b>Which is the point of the next three notes</b>: useful fields come from adding up a great many elements, or from winding the wire so that their contributions pile up instead of cancelling.</p></div></div>
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+  Recording to come.&nbsp; Print the guided notes (link just below) and try the example &mdash; angle first &mdash; before the answers go up.
+</div>
+<h2>Looking ahead</h2>
+<p>One element is a starting point, not an answer. The next note takes the simplest shape there is &mdash; a long straight wire &mdash; lines up every element along it, and does the integral. The result is one of the equations you will use for the rest of the module.</p>
+<h2>Your notes</h2>
+<div class="downloads">
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY152/handouts/M5_N8_The_Biot_Savart_Law_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Before class</span><span class="name">Guided notes &mdash; blank (PDF)</span><span class="hint">print it; the three figures are yours to work on.</span></a>
+  <div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes.</span></div>
+</div>
+</div>
+
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<!-- ==========================================================================
+     FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+     Module 5 Note 8, "The Biot-Savart Law"
+
+     F1. A current element is dI = I dl: a short length of wire times the
+         current in it, pointing the way the current runs.  It plays the same
+         part for a wire that qv plays for a single moving charge.
+     F2. The Biot-Savart law gives the field ONE element makes:
+         dB = (mu0/4pi)(I dl x r-hat)/r^2, and the whole field is the integral
+         of that along the current path.
+     F3. mu0 = 4 pi x 10^-7 T m/A, so mu0/4pi = 1 x 10^-7 T m/A exactly.
+     F4. In magnitude, dB = (mu0/4pi) I dl sin(theta) / r^2, where theta is the
+         angle between the element and the direction to the field point.
+     F5. An element contributes NOTHING along its own axis, because sin 0 = 0.
+     F6. The field falls off as 1/r^2 - twice as far is a quarter the field.
+     F7. The direction is a cross product, so dB is perpendicular to BOTH the
+         element and the line to the point: it WRAPS round the element rather
+         than pointing away from it, which is the opposite of an electric field.
+     F8. One short element makes almost nothing - 2 x 10^-9 T at a metre from a
+         1 cm element carrying 2 A.  Useful fields come from adding up many
+         elements or from winding the wire so they reinforce.
+     ========================================================================== -->
+
+
+</body>
+</html>
