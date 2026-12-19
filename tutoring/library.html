@@ -184,10 +184,18 @@ async function deriveKek(pw, info){
   const bits = await crypto.subtle.deriveBits({ name:"PBKDF2", hash:"SHA-256", salt:b64d(info.salt), iterations:info.iter }, base, 256);
   return new Uint8Array(bits);
 }
+// key.json holds the content key wrapped by the shared password (iv/wk) and, in "keys",
+// once more for each tutee who has a password of their own. All use the same salt, so one
+// PBKDF2 derivation is tried against every slot. A removed tutee's saved key stops working.
 async function unwrap(kekRaw, info){
   const kek = await crypto.subtle.importKey("raw", kekRaw, "AES-GCM", false, ["decrypt"]);
-  const cekRaw = await crypto.subtle.decrypt({ name:"AES-GCM", iv:b64d(info.iv) }, kek, b64d(info.wk));
-  return crypto.subtle.importKey("raw", cekRaw, "AES-GCM", false, ["decrypt"]);
+  const slots = [{ iv:info.iv, wk:info.wk }, ...(Array.isArray(info.keys) ? info.keys : [])].filter(s => s && s.iv && s.wk);
+  for (const s of slots) {
+    let cekRaw;
+    try { cekRaw = await crypto.subtle.decrypt({ name:"AES-GCM", iv:b64d(s.iv) }, kek, b64d(s.wk)); } catch(e){ continue; }
+    return crypto.subtle.importKey("raw", cekRaw, "AES-GCM", false, ["decrypt"]);
+  }
+  throw new Error("no key matches");
 }
 async function dec(buf){
   const u = new Uint8Array(buf);
