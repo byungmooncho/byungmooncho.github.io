@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 N19 &mdash; Maxwell&rsquo;s Equations and Electromagnetic Waves</title>
+<style>
+  /* FLCC Physics note page - Module 5, Magnetism, Note 19,
+     "Maxwell's Equations and Electromagnetic Waves".  Built 2026-12-21.
+
+     PROVENANCE AND COURSE NAMES LIVE IN THE LOG ENTRY, NOT HERE.
+
+     SOURCE.  His 25SP master "M5 N6 Electromagnetic Waves - Maxwell's
+     Equations", all five pages, from "M5 N6 Electromagnetic Waves_Cho.docx" -
+     the only copy; no PDF exists.  No printed figures: every mark is his.
+     (Cho, 2026-12-21: seven new notes, not ten; the spine's N21 Maxwell's
+     Correction and N22 Maxwell's Equations and EM Waves are this one note.)
+
+     HIS CONTENT, IN HIS ORDER.
+       1. Maxwell's corrections.  Ampere's law with "I is the total current
+         through any open surface S whose parameter [perimeter] is the path of
+         integration"; the capacitor sketch with S1 ("I passes through") and
+         S2 ("current does not pass through", "E only through S2");
+         closed-integral B.ds = mu0 I if S1 used, 0 if S2 used, "Problem!!".
+         "Maxwell's suggestion ... Add an extra term.  Displacement current":
+         I_D = eps0 dPhi_E/dt, Phi_E = (double integral) E.dA;
+         closed-integral B.ds = mu0 I + eps0 mu0 dPhi_E/dt, "This is now
+         independent of surface used", "even when no actual current flows";
+         "S1 & S2 together form closed surface per Gauss law", "And apply
+         Gauss law = 0 + (double integral over S2) E.dA" - page ends.
+       2. Maxwell's equations, boxed in orange: Gauss's law, Gauss's law for
+         magnetism, Faraday's law, Ampere-Maxwell law.  "Once the fields have
+         been calculated using these 4 equations, the Lorentz force equation
+         F = qE + q v x B gives the force that the fields exerts on a particle
+         with charge q moving with velocity v."  "AC current. Change in
+         B0 -> E0, B1 -> E1, B2" with the interlocking-loop sketch.
+       Page 3: the rectangle, -Ey(x,t) l + Ey(x+dx,t) l, the Taylor line
+         ("ok"), flux Bz(x + dx/2, t)(l dx) "halfway to the dx", Faraday,
+         dx -> 0: side surface dEy/dx = -dBz/dt; top surface dEz/dx = -dBy/dt.
+       Page 4: Ampere-Maxwell, "surface 3, then surface 2"; dBz/dx =
+         -eps0 mu0 dEy/dt; d2Ey/dx2 = eps0 mu0 d2Ey/dt2; Ey = f(x - ct),
+         c = 1/sqrt(eps0 mu0); "Solution is a traveling wave";
+         Ey = E0 cos(kx - wt); dBz/dt = -dEy/dx = k E0 sin(kx - wt);
+         Bz = (k/w) E0 cos(kx - wt) = (1/c) E0 cos(kx - wt).
+       Page 5: Ey/Bz = E0/B0 = c, B = E/c; "Energy in a field"; u = uE + uB =
+         1/2 eps0 E^2 + 1/(2 mu0) B^2; E = cB = B/sqrt(eps0 mu0); B^2 = E^2/c^2;
+         c^2 = 1/(eps0 mu0); B^2 = E^2 (eps0 mu0); "1/(2 mu0) E^2 eps0 mu0" -
+         page ends.
+
+     ★ ONE CORRECTION TO THE MASTER, on the page: the top-surface line
+     dEz/dx = -dBy/dt has the sign +.  The pair carried to the wave is right.
+     COMPLETED, AND SAID SO: the Gauss step on S1 + S2 (I_D = dQ/dt = I) and
+     the energy line (u_B = u_E, u = eps0 E^2), both where his page stops.
+     NOT HIS, MARKED AS SUCH: c from the constants (3.00e8 m/s), the
+     intensity 1/2 c eps0 E0^2 and the sunlight numbers.
+
+     FENCES (2026-12-21, late).  The algebra copy has no Ampere's-law note,
+     so the law is stated here in words, checked on the long wire (B 2 pi r =
+     mu0 I).  The surfaces agree by the parallel-plate field E = Q/(eps0 A),
+     an added route; his Gauss route on S1 + S2 stays.  The integral forms,
+     the equation column of his box, both rectangles, the wave equation, the
+     derivation of B_z and the polarisation-sign correction sit in
+     calculus-course fences.  The rectangle figure is unnumbered, so the
+     algebra copy's figures run 1-3 with no gap; c = 1/sqrt(eps0 mu0), E = cB
+     and the energy are stated for both courses.
+
+     The figures are redrawn as SVG from his sketches.
+  */
+
+
+  :root{
+    --ink:#1d2b23; --paper:#ffffff;
+    --green:#1e6b3c; --green-soft:#eaf3ed; --green-deep:#134a29;
+    --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65; }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 2rem; }
+  .eyebrow{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem; }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:1.9rem; line-height:1.2; margin:1rem 0 .1rem; font-weight:700; }
+  .subtitle{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:1rem; color:var(--muted); margin:0 0 .3rem; }
+  h2{ font-size:1.25rem; margin:1.9rem 0 .7rem; font-weight:700; }
+  h3{ font-size:1.06rem; margin:1.3rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{ background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0; }
+  .synopsis .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem; }
+  .hook{ background:#fff; border:1.5px dashed var(--green); padding:.95rem 1.1rem; margin:1.4rem 0; border-radius:8px; }
+  .hook .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; display:block; margin-bottom:.3rem; }
+  .hook p{ margin:.2rem 0 0; }
+  .video{ border:1.5px dashed var(--rule); border-radius:8px; padding:.9rem 1.1rem; background:#fbfdfc;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; color:var(--muted); margin:1.4rem 0; }
+  .video .label{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; display:block; margin-bottom:.4rem; }
+  .fig{ border:1px solid var(--rule); border-radius:8px; padding:.8rem .9rem .6rem; margin:1.1rem 0; }
+  .fig svg{ display:block; width:100%; height:auto; }
+  .fig-note{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; color:var(--muted); margin-top:.55rem; }
+  ol.items{ padding-left:1.6rem; margin:.4rem 0; } ol.items > li{ margin:.55rem 0; }
+  ul.items{ padding-left:1.3rem; margin:.4rem 0; } ul.items > li{ margin:.4rem 0; }
+  .eq{ margin:.6rem 0 .6rem 1.2rem; line-height:1.85; }
+  .step{ display:block; margin:.35rem 0 .35rem .6rem; }
+  .disp{ display:block; margin:.7rem 0 .9rem; text-align:center; font-size:1.12rem; }
+  .rev{ margin:.5rem 0 1rem; }
+  .rev .rbtn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600;
+    padding:.3rem .8rem; border:1.5px solid var(--green); background:#fff; color:var(--green);
+    border-radius:999px; cursor:pointer; }
+  .rev .rbtn[aria-expanded="true"]{ background:var(--green); color:#fff; }
+  .rev .rbody{ margin-top:.6rem; }
+  .punch{ border:2px solid #b3261e; border-radius:10px; padding:.8rem 1.1rem; margin:1.3rem 0; background:#fffafa; }
+  .punch .label{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#b3261e; font-weight:700; display:block; margin-bottom:.35rem; }
+  .punch .big{ display:block; text-align:center; font-size:1.2rem; margin:.3rem 0 .5rem; }
+  .punch p{ margin:.2rem 0 0; }
+  .ahead{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem; border-top:1px solid var(--rule);
+    padding-top:.9rem; margin-top:1.8rem; color:var(--muted); }
+  .ahead b{ color:var(--green); }
+  table.doc{ border-collapse:collapse; width:100%; margin:.6rem 0 .8rem; font-size:.95rem; }
+  table.doc th, table.doc td{ border:1px solid var(--rule); padding:.32rem .55rem; text-align:left;
+    vertical-align:top; font-weight:400; }
+  table.doc th{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--green-deep); background:var(--green-soft); }
+  .downloads{ display:grid; gap:.8rem; grid-template-columns:1fr; }
+  @media (min-width:600px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{ border:1px solid var(--rule); border-radius:8px; padding:.9rem 1rem; text-decoration:none;
+    color:inherit; display:block; background:#fff; }
+  a.dl-card:hover{ border-color:var(--green); background:var(--green-soft); }
+  .dl-card.static{ color:var(--muted); }
+  .dl-card .kind{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--green); font-weight:600; }
+  .dl-card.static .kind{ color:var(--muted); }
+  .dl-card .name{ font-weight:700; display:block; margin:.2rem 0 .15rem; }
+  .dl-card .hint{ font-size:.88rem; color:var(--muted); }
+  footer{ margin-top:2rem; border-top:1px solid var(--rule); padding-top:.7rem;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted); text-align:right; }
+  .pe{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.6rem 0; }
+  .pe.lp{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.94rem; padding:.8rem 1rem; }
+  .pe.lp .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.45rem; }
+  .pe.lp ol{ margin:.25rem 0 0; padding-left:1.3rem; } .pe.lp li{ margin:.32rem 0; } .pe.lp b{ color:var(--green); }
+  .btn{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; font-weight:600; padding:.38rem .85rem;
+    border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:999px; cursor:pointer;
+    margin:0 .3rem .3rem 0; }
+  .btn.primary{ background:var(--green); color:#fff; }
+  .ticket{ border:1px solid var(--rule); border-radius:10px; padding:.8rem 1.1rem 1rem; margin:1rem 0; }
+  .ticket .qtext{ margin:.8rem 0 .3rem; font-weight:600; }
+  .ticket label{ display:block; margin:.12rem 0 .12rem 1.2rem; }
+  .ticket .qnum input{ font:inherit; width:7rem; padding:.2rem .4rem; border:1px solid var(--rule);
+    border-radius:6px; margin-left:1.2rem; }
+  .ticket .unit{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem; color:var(--muted); margin-left:.35rem; }
+  .ticket .qfb{ font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.86rem; margin:.3rem 0 0 1.2rem; min-height:1.1em; }
+  .ticket .qfb.good{ color:var(--green-deep); } .ticket .qfb.bad{ color:#8a1a1a; }
+  .ticket .score{ margin-top:.7rem; font-weight:700; color:var(--green-deep); }
+  @media print{ .ticket .btn{ display:none; } }
+  .openq{ border-left:4px solid var(--amber); background:#fdf8ef; border-radius:0 6px 6px 0;
+    padding:.8rem 1.05rem; margin:1rem 0; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.92rem; }
+  .openq .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.3rem; }
+  .openq ul{ margin:.4rem 0 0; padding-left:1.2rem; } .openq li{ margin:.45rem 0; list-style:none; }
+  .openq li::before{ content:"\2014\00a0\00a0"; color:var(--muted); }
+
+/* "In this note, we work through" list (2026-12-11) */
+.questions{ margin:.2rem 0 0; padding-left:1.3rem; }
+.questions li{ margin:.45rem 0; }
+ol.questions.itn{ list-style-type:upper-roman; margin-bottom:1.2rem; }
+</style>
+</head>
+<body>
+
+<div class="note-wrap">
+<p class="eyebrow">Module 5 &middot; Note 19</p>
+<h1>Maxwell&rsquo;s Equations and Electromagnetic Waves</h1>
+<p class="subtitle">The missing term, and what it predicts.</p>
+<div class="synopsis"><p>Amp&egrave;re&rsquo;s law, applied to a capacitor being charged, gives two different answers for the same loop. Maxwell&rsquo;s repair adds one term &mdash; a changing electric field makes a magnetic field &mdash; and with it the four laws of electricity and magnetism are complete. Put Faraday&rsquo;s law and the repaired Amp&egrave;re&rsquo;s law together, and they predict a wave of electric and magnetic field that carries itself through empty space at 3.00&times;10<sup>8</sup>&nbsp;m/s.</p></div>
+
+  <!-- ============ IN THIS NOTE, WE WORK THROUGH ============ -->
+  <div class="pe lp"><span class="label">Performance expectations</span><ol><li><b>Explain</b> why Amp&egrave;re&rsquo;s law fails for a charging capacitor, and how the displacement current <i>&#949;</i><sub>0</sub>&nbsp;&#916;&#934;<sub>E</sub>/&#916;<i>t</i> repairs it.</li><li><b>State</b> Maxwell&rsquo;s four equations and the Lorentz force law, and say what each one describes.</li><li><b>Calculate</b> the speed of the wave, <i>c</i> = 1/&radic;(<i>&#949;</i><sub>0</sub><i>&#956;</i><sub>0</sub>), from the constants of electricity and magnetism.</li><li><b>Relate</b> the electric and magnetic fields in the wave, <i>E</i> = <i>cB</i>, and show the energy is shared equally between them.</li></ol></div>
+  <h2>In this note, we work through</h2>
+  <ol class="questions itn">
+  <li>Where does Amp&egrave;re&rsquo;s law break, and how did Maxwell repair it?</li>
+  <li>What are Maxwell&rsquo;s four equations?</li>
+  <li>How do changing fields keep each other going?</li>
+  <li>How fast does the wave travel?</li>
+  <li>How are <i>E</i> and <i>B</i> related in the wave, and where is its energy?</li>
+  </ol>
+
+<h2>A hole in Amp&egrave;re&rsquo;s law</h2>
+<p>A current makes a magnetic field that circles it &mdash; Note&nbsp;9&rsquo;s long wire. <b>Amp&egrave;re&rsquo;s law</b> says how much: go once round a closed loop, adding up the part of <i>B</i> that lies along the loop as you go, and the total is <i>&#956;</i><sub>0</sub> times the current <i>I</i> through the loop. For Note&nbsp;9&rsquo;s wire and a circle of radius <i>r</i> round it, the total is <i>B</i>(2&pi;<i>r</i>) = <i>&#956;</i><sub>0</sub><i>I</i>, which is <i>B</i> = <i>&#956;</i><sub>0</sub><i>I</i>/2&pi;<i>r</i>.</p>
+
+<p>His master adds a line of fine print to it:</p>
+<div class="openq"><span class="label">His fine print</span><p><b><i>I</i> is the total current through <u>any</u> open surface <i>S</i> whose perimeter is the loop.</b></p></div>
+<p>Any surface. A loop is the rim of infinitely many surfaces &mdash; a flat disc, a bowl, a bag &mdash; and the law says they must all give the same current. Now look at a capacitor being charged:</p>
+<div class="fig"><svg viewBox="0 0 680 300" role="img" aria-label="A wire carrying current I into a charging parallel-plate capacitor. A circular loop C surrounds the wire. Surface S1 is the flat disc spanning the loop, which the wire pierces. Surface S2 has the same rim but bulges out between the plates, so no current crosses it; only the electric field between the plates does." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><line x1="30.0" y1="150.0" x2="330.0" y2="150.0" stroke="#1d2b23" stroke-width="3.0"/><line x1="410.0" y1="150.0" x2="650.0" y2="150.0" stroke="#1d2b23" stroke-width="3.0"/><line x1="60.0" y1="136.0" x2="120.0" y2="136.0" stroke="#b3261e" stroke-width="2.2" marker-end="url(#hr)"/><text x="90.0" y="128.0" font-size="16" text-anchor="middle" fill="#b3261e" font-style="normal" font-weight="normal"><tspan font-style="italic">I</tspan></text><rect x="328.0" y="105.0" width="8.0" height="90.0" rx="0.0" fill="#c0392b" stroke="#1d2b23" stroke-width="1.2"/><rect x="402.0" y="105.0" width="8.0" height="90.0" rx="0.0" fill="#1f4e8c" stroke="#1d2b23" stroke-width="1.2"/><line x1="340.0" y1="114.0" x2="398.0" y2="114.0" stroke="#c77b1f" stroke-width="1.6" marker-end="url(#ha)"/><line x1="340.0" y1="132.0" x2="398.0" y2="132.0" stroke="#c77b1f" stroke-width="1.6" marker-end="url(#ha)"/><line x1="340.0" y1="150.0" x2="398.0" y2="150.0" stroke="#c77b1f" stroke-width="1.6" marker-end="url(#ha)"/><line x1="340.0" y1="168.0" x2="398.0" y2="168.0" stroke="#c77b1f" stroke-width="1.6" marker-end="url(#ha)"/><line x1="340.0" y1="186.0" x2="398.0" y2="186.0" stroke="#c77b1f" stroke-width="1.6" marker-end="url(#ha)"/><text x="369.0" y="96.0" font-size="16" text-anchor="middle" fill="#c77b1f" font-style="normal" font-weight="normal"><tspan font-style="italic">E</tspan></text><path d="M 200 92 A 18 58 0 0 1 200 208" fill="none" stroke="#1f4e8c" stroke-width="2.4"/><path d="M 200 208 A 18 58 0 0 1 200 92" fill="none" stroke="#1f4e8c" stroke-width="1.4" stroke-dasharray="4 3"/><text x="186.0" y="84.0" font-size="16" text-anchor="middle" fill="#1f4e8c" font-style="italic" font-weight="normal">C</text><ellipse cx="200" cy="150" rx="18" ry="58" fill="#2a9d8f" fill-opacity="0.18" stroke="none"/><text x="200.0" y="234.0" font-size="15" text-anchor="middle" fill="#2a9d8f" font-style="normal" font-weight="bold">S&#8321;</text><path d="M 200 92 C 290 72 372 70 372 150 C 372 230 290 228 200 208" fill="#8e44ad" fill-opacity="0.08" stroke="#8e44ad" stroke-width="2.0" stroke-dasharray="6 4"/><text x="300.0" y="234.0" font-size="15" text-anchor="middle" fill="#8e44ad" font-style="normal" font-weight="bold">S&#8322;</text><text x="200.0" y="28.0" font-size="13" text-anchor="middle" fill="#2a9d8f" font-style="normal" font-weight="normal">the wire pierces S&#8321;</text><text x="440.0" y="28.0" font-size="13" text-anchor="middle" fill="#8e44ad" font-style="normal" font-weight="normal">no current crosses S&#8322; &mdash; only E does</text></svg></div>
+<div class="fig-note"><b>Figure 1.</b> His capacitor. The loop <i>C</i> round the wire is the rim of two surfaces: the flat disc S<sub>1</sub> and the bag S<sub>2</sub> that bulges between the plates.</div>
+<p>Apply the law to the loop <i>C</i> twice, once with each surface. Decide what each one gives.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r1" data-label="Show the two answers">Show the two answers</button><div class="rbody" id="r1" hidden><p class="disp">total of <i>B</i> round <i>C</i> = <i>&#956;</i><sub>0</sub><i>I</i> &nbsp; if S<sub>1</sub> is used; &nbsp;&nbsp; = 0 &nbsp; if S<sub>2</sub> is used</p><p>The wire pierces S<sub>1</sub>: the current passes through. No wire crosses S<sub>2</sub>: the current stops at the plate. Same loop, same field, two different answers. His verdict, in one word, underlined: <b>&ldquo;Problem!!&rdquo;</b></p></div></div>
+<p>Something does cross S<sub>2</sub>, though. He draws it in orange between the plates: <b>&ldquo;<i>E</i> only through S<sub>2</sub>.&rdquo;</b> And while the capacitor charges, that electric field is growing.</p>
+<h2>Maxwell&rsquo;s repair</h2>
+<p>His heading is &ldquo;Maxwell&rsquo;s suggestion&rdquo;: <b>add an extra term</b> to the current, the <b>displacement current</b>, made of the changing <b>electric flux</b> &mdash; defined just as magnetic flux was in Note&nbsp;13, <i>&#934;</i><sub>E</sub> = <i>EA</i> cos <i>&#952;</i>:</p>
+<p class="disp"><b><i>I</i><sub>D</sub> = <i>&#949;</i><sub>0</sub> &#916;<i>&#934;</i><sub>E</sub>/&#916;<i>t</i></b></p>
+<p>The field round the loop is now set by <i>&#956;</i><sub>0</sub>(<i>I</i> + <i>I</i><sub>D</sub>) instead of <i>&#956;</i><sub>0</sub><i>I</i>. Amp&egrave;re&rsquo;s law with the new term is the <b>Amp&egrave;re&ndash;Maxwell law</b>.</p>
+
+<p>His claim under it: <b>this is now independent of the surface used</b> &mdash; on S<sub>2</sub> it gives a magnetic field &ldquo;even when no actual current flows.&rdquo; Check the claim: show that the new term on S<sub>2</sub> is exactly the <i>&#956;</i><sub>0</sub><i>I</i> that S<sub>1</sub> gives.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r2" data-label="Show that the two surfaces now agree">Show that the two surfaces now agree</button><div class="rbody" id="r2" hidden><p>The electric field is all between the plates, so all of its flux goes through S<sub>2</sub> and none through S<sub>1</sub>, out by the wire. Between parallel plates the field is <i>E</i> = <i>Q</i>/<i>&#949;</i><sub>0</sub><i>A</i>, so the flux through S<sub>2</sub> is</p><p class="disp"><i>&#934;</i><sub>E</sub> = <i>EA</i> = <i>Q</i>/<i>&#949;</i><sub>0</sub></p><p>As the capacitor charges, <i>Q</i> grows by &#916;<i>Q</i> in a time &#916;<i>t</i>, and</p><p class="disp"><i>I</i><sub>D</sub> = <i>&#949;</i><sub>0</sub>&nbsp;&#916;(<i>Q</i>/<i>&#949;</i><sub>0</sub>)/&#916;<i>t</i> = &#916;<i>Q</i>/&#916;<i>t</i> = <b><i>I</i></b></p><p>The displacement current through S<sub>2</sub> is exactly the real current through S<sub>1</sub>. The law gives <i>&#956;</i><sub>0</sub><i>I</i> on both surfaces, and the problem is gone.</p></div></div>
+<p>Nothing moves between the plates; &ldquo;displacement current&rdquo; is a historical name. What the new term says is physical, and it is the mirror image of Note&nbsp;13: <b>a changing electric field makes a magnetic field</b>, just as a changing magnetic field makes an electric one.</p>
+<h2>Maxwell&rsquo;s equations</h2>
+<p>His master boxes the whole of electricity and magnetism in four lines:</p>
+<table class="doc"><tr><th>his name for it</th><th>what it says</th></tr><tr><td>Gauss&rsquo;s law</td><td>charges are the sources of electric field (Module&nbsp;3)</td></tr><tr><td>Gauss&rsquo;s law for magnetism</td><td>there are no magnetic charges; field lines close (Note&nbsp;1)</td></tr><tr><td>Faraday&rsquo;s law</td><td>a changing magnetic field makes an electric field (Note&nbsp;13)</td></tr><tr><td>Amp&egrave;re&ndash;Maxwell law</td><td>currents, and changing electric fields, make magnetic fields</td></tr></table>
+<p>And one more line to finish the story, in his words: <b>once the fields have been calculated using these four equations, the Lorentz force equation</b></p>
+<p class="disp"><b><span style="text-decoration:overline"><i>F</i></span> = <i>q</i><span style="text-decoration:overline"><i>E</i></span> + <i>q</i><span style="text-decoration:overline"><i>v</i></span> &times; <span style="text-decoration:overline"><i>B</i></span></b></p>
+<p><b>gives the force the fields exert on a particle of charge <i>q</i> moving with velocity <span style="text-decoration:overline"><i>v</i></span>.</b> Fields from charges and currents; forces on charges from fields. That is all of it.</p>
+<h2>Fields that keep each other going</h2>
+<p>Put the last two laws side by side and something new becomes possible. His sketch: an alternating current changes a magnetic field <i>B</i><sub>0</sub>; the changing <i>B</i><sub>0</sub> makes a changing electric field <i>E</i><sub>0</sub> around it; that makes <i>B</i><sub>1</sub>, which makes <i>E</i><sub>1</sub>, then <i>B</i><sub>2</sub>&hellip;</p>
+<div class="fig"><svg viewBox="0 0 680 230" role="img" aria-label="A chain of interlocking loops: a changing magnetic field loop B0 induces an electric field loop E0 around it, which induces a magnetic field loop B1, then E1, then B2, moving outward." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><ellipse cx="110" cy="120" rx="62" ry="24" fill="none" stroke="#1f4e8c" stroke-width="2.4"/><text x="110.0" y="168.0" font-size="16" text-anchor="middle" fill="#1f4e8c" font-style="italic" font-weight="normal">B&#8320;</text><ellipse cx="210" cy="120" rx="24" ry="62" fill="none" stroke="#b3261e" stroke-width="2.4"/><text x="210.0" y="40.0" font-size="16" text-anchor="middle" fill="#b3261e" font-style="italic" font-weight="normal">E&#8320;</text><ellipse cx="310" cy="120" rx="62" ry="24" fill="none" stroke="#1f4e8c" stroke-width="2.4"/><text x="310.0" y="168.0" font-size="16" text-anchor="middle" fill="#1f4e8c" font-style="italic" font-weight="normal">B&#8321;</text><ellipse cx="410" cy="120" rx="24" ry="62" fill="none" stroke="#b3261e" stroke-width="2.4"/><text x="410.0" y="40.0" font-size="16" text-anchor="middle" fill="#b3261e" font-style="italic" font-weight="normal">E&#8321;</text><ellipse cx="510" cy="120" rx="62" ry="24" fill="none" stroke="#1f4e8c" stroke-width="2.4"/><text x="510.0" y="168.0" font-size="16" text-anchor="middle" fill="#1f4e8c" font-style="italic" font-weight="normal">B&#8322;</text><ellipse cx="610" cy="120" rx="24" ry="62" fill="none" stroke="#b3261e" stroke-width="2.4"/><text x="610.0" y="40.0" font-size="16" text-anchor="middle" fill="#b3261e" font-style="italic" font-weight="normal">E&#8322;</text><line x1="40.0" y1="210.0" x2="640.0" y2="210.0" stroke="#5c6b62" stroke-width="1.4" marker-end="url(#hm)"/><text x="340.0" y="202.0" font-size="12" text-anchor="middle" fill="#5c6b62" font-style="italic" font-weight="normal">each changing field makes the next</text></svg></div>
+<div class="fig-note"><b>Figure 2.</b> His chain: each changing field induces the next, and the disturbance moves outward without any wire to carry it.</div>
+<p>Once started, the pair needs no charge and no current. It carries itself through empty space.</p>
+
+<p>Its speed is set by the two constants of electricity and magnetism alone:</p>
+<p class="disp"><b><i>c</i> = 1/&radic;(<i>&#949;</i><sub>0</sub><i>&#956;</i><sub>0</sub>)</b></p>
+<p>Both constants were measured in Modules&nbsp;3 and 5 with charges and currents on a bench: <i>&#949;</i><sub>0</sub> = 8.85&times;10<sup>&minus;12</sup>&nbsp;C<sup>2</sup>/N&middot;m<sup>2</sup> and <i>&#956;</i><sub>0</sub> = 4&pi;&times;10<sup>&minus;7</sup>&nbsp;T&middot;m/A. Put them in.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r6" data-label="Show the speed">Show the speed</button><div class="rbody" id="r6" hidden><p class="disp"><i>c</i> = 1/&radic;[(8.85&times;10<sup>&minus;12</sup>)(4&pi;&times;10<sup>&minus;7</sup>)] = <b>3.00&times;10<sup>8</sup>&nbsp;m/s</b></p><p>The speed of light. Maxwell did this calculation in 1862, saw the number, and concluded that light <b>is</b> an electromagnetic wave. Nothing about light went into it &mdash; only a capacitor and a coil.</p></div></div>
+<h2>The fields in the wave</h2>
+<p>His choice of wave: <i>E</i><sub><i>y</i></sub>(<i>x</i>, <i>t</i>) = <i>E</i><sub>0</sub> cos(<i>kx</i> &minus; <i>&#969;t</i>).</p>
+<p>The magnetic field that travels with it is <b>in phase</b> with <i>E</i>, at right angles to it and to the direction of travel, and the two sizes are locked together:</p>
+<p class="disp"><b><i>E</i><sub>0</sub>/<i>B</i><sub>0</sub> = <i>c</i>, &nbsp;&nbsp; <i>B</i> = <i>E</i>/<i>c</i></b></p>
+<div class="fig"><svg viewBox="0 0 680 300" role="img" aria-label="A snapshot of a plane electromagnetic wave travelling along x: the electric field oscillates along y in the vertical plane and the magnetic field along z in the horizontal plane, in phase, perpendicular to each other and to the direction of travel." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b3261e"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4e8c"/></marker><marker id="hk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d2b23"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e6b3c"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b62"/></marker><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c77b1f"/></marker></defs><line x1="60.0" y1="150.0" x2="650.0" y2="150.0" stroke="#1d2b23" stroke-width="1.5" marker-end="url(#hk)"/><text x="660.0" y="155.0" font-size="15" text-anchor="start" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">x</tspan></text><line x1="60.0" y1="150.0" x2="60.0" y2="30.0" stroke="#1d2b23" stroke-width="1.2" marker-end="url(#hk)"/><text x="60.0" y="22.0" font-size="15" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">y</tspan></text><line x1="60.0" y1="150.0" x2="10.5" y2="190.3" stroke="#1d2b23" stroke-width="1.2" marker-end="url(#hk)"/><text x="2.5" y="204.3" font-size="15" text-anchor="middle" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">z</tspan></text><line x1="60.0" y1="150.0" x2="60.0" y2="55.0" stroke="#b3261e" stroke-width="1.0"/><line x1="60.0" y1="150.0" x2="7.7" y2="192.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="78.7" y1="150.0" x2="78.7" y2="63.2" stroke="#b3261e" stroke-width="1.0"/><line x1="78.7" y1="150.0" x2="30.9" y2="188.9" stroke="#1f4e8c" stroke-width="1.0"/><line x1="97.3" y1="150.0" x2="97.3" y2="86.4" stroke="#b3261e" stroke-width="1.0"/><line x1="97.3" y1="150.0" x2="62.4" y2="178.5" stroke="#1f4e8c" stroke-width="1.0"/><line x1="116.0" y1="150.0" x2="116.0" y2="120.6" stroke="#b3261e" stroke-width="1.0"/><line x1="116.0" y1="150.0" x2="99.9" y2="163.2" stroke="#1f4e8c" stroke-width="1.0"/><line x1="134.7" y1="150.0" x2="134.7" y2="159.9" stroke="#b3261e" stroke-width="1.0"/><line x1="134.7" y1="150.0" x2="140.1" y2="145.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="153.3" y1="150.0" x2="153.3" y2="197.5" stroke="#b3261e" stroke-width="1.0"/><line x1="153.3" y1="150.0" x2="179.5" y2="128.7" stroke="#1f4e8c" stroke-width="1.0"/><line x1="172.0" y1="150.0" x2="172.0" y2="226.9" stroke="#b3261e" stroke-width="1.0"/><line x1="172.0" y1="150.0" x2="214.3" y2="115.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="190.7" y1="150.0" x2="190.7" y2="242.9" stroke="#b3261e" stroke-width="1.0"/><line x1="190.7" y1="150.0" x2="241.8" y2="108.4" stroke="#1f4e8c" stroke-width="1.0"/><line x1="209.3" y1="150.0" x2="209.3" y2="242.9" stroke="#b3261e" stroke-width="1.0"/><line x1="209.3" y1="150.0" x2="260.4" y2="108.4" stroke="#1f4e8c" stroke-width="1.0"/><line x1="228.0" y1="150.0" x2="228.0" y2="226.9" stroke="#b3261e" stroke-width="1.0"/><line x1="228.0" y1="150.0" x2="270.3" y2="115.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="246.7" y1="150.0" x2="246.7" y2="197.5" stroke="#b3261e" stroke-width="1.0"/><line x1="246.7" y1="150.0" x2="272.8" y2="128.7" stroke="#1f4e8c" stroke-width="1.0"/><line x1="265.3" y1="150.0" x2="265.3" y2="159.9" stroke="#b3261e" stroke-width="1.0"/><line x1="265.3" y1="150.0" x2="270.8" y2="145.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="284.0" y1="150.0" x2="284.0" y2="120.6" stroke="#b3261e" stroke-width="1.0"/><line x1="284.0" y1="150.0" x2="267.9" y2="163.2" stroke="#1f4e8c" stroke-width="1.0"/><line x1="302.7" y1="150.0" x2="302.7" y2="86.4" stroke="#b3261e" stroke-width="1.0"/><line x1="302.7" y1="150.0" x2="267.7" y2="178.5" stroke="#1f4e8c" stroke-width="1.0"/><line x1="321.3" y1="150.0" x2="321.3" y2="63.2" stroke="#b3261e" stroke-width="1.0"/><line x1="321.3" y1="150.0" x2="273.6" y2="188.9" stroke="#1f4e8c" stroke-width="1.0"/><line x1="340.0" y1="150.0" x2="340.0" y2="55.0" stroke="#b3261e" stroke-width="1.0"/><line x1="340.0" y1="150.0" x2="287.8" y2="192.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="358.7" y1="150.0" x2="358.7" y2="63.2" stroke="#b3261e" stroke-width="1.0"/><line x1="358.7" y1="150.0" x2="310.9" y2="188.9" stroke="#1f4e8c" stroke-width="1.0"/><line x1="377.3" y1="150.0" x2="377.3" y2="86.4" stroke="#b3261e" stroke-width="1.0"/><line x1="377.3" y1="150.0" x2="342.4" y2="178.5" stroke="#1f4e8c" stroke-width="1.0"/><line x1="396.0" y1="150.0" x2="396.0" y2="120.6" stroke="#b3261e" stroke-width="1.0"/><line x1="396.0" y1="150.0" x2="379.9" y2="163.2" stroke="#1f4e8c" stroke-width="1.0"/><line x1="414.7" y1="150.0" x2="414.7" y2="159.9" stroke="#b3261e" stroke-width="1.0"/><line x1="414.7" y1="150.0" x2="420.1" y2="145.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="433.3" y1="150.0" x2="433.3" y2="197.5" stroke="#b3261e" stroke-width="1.0"/><line x1="433.3" y1="150.0" x2="459.5" y2="128.7" stroke="#1f4e8c" stroke-width="1.0"/><line x1="452.0" y1="150.0" x2="452.0" y2="226.9" stroke="#b3261e" stroke-width="1.0"/><line x1="452.0" y1="150.0" x2="494.3" y2="115.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="470.7" y1="150.0" x2="470.7" y2="242.9" stroke="#b3261e" stroke-width="1.0"/><line x1="470.7" y1="150.0" x2="521.8" y2="108.4" stroke="#1f4e8c" stroke-width="1.0"/><line x1="489.3" y1="150.0" x2="489.3" y2="242.9" stroke="#b3261e" stroke-width="1.0"/><line x1="489.3" y1="150.0" x2="540.4" y2="108.4" stroke="#1f4e8c" stroke-width="1.0"/><line x1="508.0" y1="150.0" x2="508.0" y2="226.9" stroke="#b3261e" stroke-width="1.0"/><line x1="508.0" y1="150.0" x2="550.3" y2="115.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="526.7" y1="150.0" x2="526.7" y2="197.5" stroke="#b3261e" stroke-width="1.0"/><line x1="526.7" y1="150.0" x2="552.8" y2="128.7" stroke="#1f4e8c" stroke-width="1.0"/><line x1="545.3" y1="150.0" x2="545.3" y2="159.9" stroke="#b3261e" stroke-width="1.0"/><line x1="545.3" y1="150.0" x2="550.8" y2="145.6" stroke="#1f4e8c" stroke-width="1.0"/><line x1="564.0" y1="150.0" x2="564.0" y2="120.6" stroke="#b3261e" stroke-width="1.0"/><line x1="564.0" y1="150.0" x2="547.9" y2="163.2" stroke="#1f4e8c" stroke-width="1.0"/><line x1="582.7" y1="150.0" x2="582.7" y2="86.4" stroke="#b3261e" stroke-width="1.0"/><line x1="582.7" y1="150.0" x2="547.7" y2="178.5" stroke="#1f4e8c" stroke-width="1.0"/><line x1="601.3" y1="150.0" x2="601.3" y2="63.2" stroke="#b3261e" stroke-width="1.0"/><line x1="601.3" y1="150.0" x2="553.6" y2="188.9" stroke="#1f4e8c" stroke-width="1.0"/><line x1="620.0" y1="150.0" x2="620.0" y2="55.0" stroke="#b3261e" stroke-width="1.0"/><line x1="620.0" y1="150.0" x2="567.8" y2="192.6" stroke="#1f4e8c" stroke-width="1.0"/><path d="M 60.0 55.0 L 61.9 55.1 L 63.7 55.3 L 65.6 55.7 L 67.5 56.3 L 69.3 57.1 L 71.2 58.0 L 73.1 59.1 L 74.9 60.3 L 76.8 61.7 L 78.7 63.2 L 80.5 64.9 L 82.4 66.8 L 84.3 68.7 L 86.1 70.9 L 88.0 73.1 L 89.9 75.5 L 91.7 78.1 L 93.6 80.7 L 95.5 83.5 L 97.3 86.4 L 99.2 89.4 L 101.1 92.6 L 102.9 95.8 L 104.8 99.1 L 106.7 102.5 L 108.5 106.0 L 110.4 109.6 L 112.3 113.2 L 114.1 116.9 L 116.0 120.6 L 117.9 124.5 L 119.7 128.3 L 121.6 132.2 L 123.5 136.1 L 125.3 140.1 L 127.2 144.0 L 129.1 148.0 L 130.9 152.0 L 132.8 156.0 L 134.7 159.9 L 136.5 163.9 L 138.4 167.8 L 140.3 171.7 L 142.1 175.5 L 144.0 179.4 L 145.9 183.1 L 147.7 186.8 L 149.6 190.4 L 151.5 194.0 L 153.3 197.5 L 155.2 200.9 L 157.1 204.2 L 158.9 207.4 L 160.8 210.6 L 162.7 213.6 L 164.5 216.5 L 166.4 219.3 L 168.3 221.9 L 170.1 224.5 L 172.0 226.9 L 173.9 229.1 L 175.7 231.3 L 177.6 233.2 L 179.5 235.1 L 181.3 236.8 L 183.2 238.3 L 185.1 239.7 L 186.9 240.9 L 188.8 242.0 L 190.7 242.9 L 192.5 243.7 L 194.4 244.3 L 196.3 244.7 L 198.1 244.9 L 200.0 245.0 L 201.9 244.9 L 203.7 244.7 L 205.6 244.3 L 207.5 243.7 L 209.3 242.9 L 211.2 242.0 L 213.1 240.9 L 214.9 239.7 L 216.8 238.3 L 218.7 236.8 L 220.5 235.1 L 222.4 233.2 L 224.3 231.3 L 226.1 229.1 L 228.0 226.9 L 229.9 224.5 L 231.7 221.9 L 233.6 219.3 L 235.5 216.5 L 237.3 213.6 L 239.2 210.6 L 241.1 207.4 L 242.9 204.2 L 244.8 200.9 L 246.7 197.5 L 248.5 194.0 L 250.4 190.4 L 252.3 186.8 L 254.1 183.1 L 256.0 179.4 L 257.9 175.5 L 259.7 171.7 L 261.6 167.8 L 263.5 163.9 L 265.3 159.9 L 267.2 156.0 L 269.1 152.0 L 270.9 148.0 L 272.8 144.0 L 274.7 140.1 L 276.5 136.1 L 278.4 132.2 L 280.3 128.3 L 282.1 124.5 L 284.0 120.6 L 285.9 116.9 L 287.7 113.2 L 289.6 109.6 L 291.5 106.0 L 293.3 102.5 L 295.2 99.1 L 297.1 95.8 L 298.9 92.6 L 300.8 89.4 L 302.7 86.4 L 304.5 83.5 L 306.4 80.7 L 308.3 78.1 L 310.1 75.5 L 312.0 73.1 L 313.9 70.9 L 315.7 68.7 L 317.6 66.8 L 319.5 64.9 L 321.3 63.2 L 323.2 61.7 L 325.1 60.3 L 326.9 59.1 L 328.8 58.0 L 330.7 57.1 L 332.5 56.3 L 334.4 55.7 L 336.3 55.3 L 338.1 55.1 L 340.0 55.0 L 341.9 55.1 L 343.7 55.3 L 345.6 55.7 L 347.5 56.3 L 349.3 57.1 L 351.2 58.0 L 353.1 59.1 L 354.9 60.3 L 356.8 61.7 L 358.7 63.2 L 360.5 64.9 L 362.4 66.8 L 364.3 68.7 L 366.1 70.9 L 368.0 73.1 L 369.9 75.5 L 371.7 78.1 L 373.6 80.7 L 375.5 83.5 L 377.3 86.4 L 379.2 89.4 L 381.1 92.6 L 382.9 95.8 L 384.8 99.1 L 386.7 102.5 L 388.5 106.0 L 390.4 109.6 L 392.3 113.2 L 394.1 116.9 L 396.0 120.6 L 397.9 124.5 L 399.7 128.3 L 401.6 132.2 L 403.5 136.1 L 405.3 140.1 L 407.2 144.0 L 409.1 148.0 L 410.9 152.0 L 412.8 156.0 L 414.7 159.9 L 416.5 163.9 L 418.4 167.8 L 420.3 171.7 L 422.1 175.5 L 424.0 179.4 L 425.9 183.1 L 427.7 186.8 L 429.6 190.4 L 431.5 194.0 L 433.3 197.5 L 435.2 200.9 L 437.1 204.2 L 438.9 207.4 L 440.8 210.6 L 442.7 213.6 L 444.5 216.5 L 446.4 219.3 L 448.3 221.9 L 450.1 224.5 L 452.0 226.9 L 453.9 229.1 L 455.7 231.3 L 457.6 233.2 L 459.5 235.1 L 461.3 236.8 L 463.2 238.3 L 465.1 239.7 L 466.9 240.9 L 468.8 242.0 L 470.7 242.9 L 472.5 243.7 L 474.4 244.3 L 476.3 244.7 L 478.1 244.9 L 480.0 245.0 L 481.9 244.9 L 483.7 244.7 L 485.6 244.3 L 487.5 243.7 L 489.3 242.9 L 491.2 242.0 L 493.1 240.9 L 494.9 239.7 L 496.8 238.3 L 498.7 236.8 L 500.5 235.1 L 502.4 233.2 L 504.3 231.3 L 506.1 229.1 L 508.0 226.9 L 509.9 224.5 L 511.7 221.9 L 513.6 219.3 L 515.5 216.5 L 517.3 213.6 L 519.2 210.6 L 521.1 207.4 L 522.9 204.2 L 524.8 200.9 L 526.7 197.5 L 528.5 194.0 L 530.4 190.4 L 532.3 186.8 L 534.1 183.1 L 536.0 179.4 L 537.9 175.5 L 539.7 171.7 L 541.6 167.8 L 543.5 163.9 L 545.3 159.9 L 547.2 156.0 L 549.1 152.0 L 550.9 148.0 L 552.8 144.0 L 554.7 140.1 L 556.5 136.1 L 558.4 132.2 L 560.3 128.3 L 562.1 124.5 L 564.0 120.6 L 565.9 116.9 L 567.7 113.2 L 569.6 109.6 L 571.5 106.0 L 573.3 102.5 L 575.2 99.1 L 577.1 95.8 L 578.9 92.6 L 580.8 89.4 L 582.7 86.4 L 584.5 83.5 L 586.4 80.7 L 588.3 78.1 L 590.1 75.5 L 592.0 73.1 L 593.9 70.9 L 595.7 68.7 L 597.6 66.8 L 599.5 64.9 L 601.3 63.2 L 603.2 61.7 L 605.1 60.3 L 606.9 59.1 L 608.8 58.0 L 610.7 57.1 L 612.5 56.3 L 614.4 55.7 L 616.3 55.3 L 618.1 55.1 L 620.0 55.0" fill="none" stroke="#b3261e" stroke-width="2.4"/><path d="M 7.7 192.6 L 9.7 192.5 L 11.7 192.4 L 13.8 192.2 L 15.9 192.0 L 18.2 191.6 L 20.6 191.2 L 23.0 190.7 L 25.6 190.2 L 28.2 189.6 L 30.9 188.9 L 33.7 188.1 L 36.6 187.3 L 39.6 186.4 L 42.6 185.4 L 45.7 184.4 L 48.9 183.4 L 52.2 182.2 L 55.5 181.0 L 58.9 179.8 L 62.4 178.5 L 65.9 177.1 L 69.5 175.7 L 73.1 174.3 L 76.8 172.8 L 80.5 171.3 L 84.3 169.7 L 88.2 168.1 L 92.0 166.5 L 95.9 164.8 L 99.9 163.2 L 103.8 161.4 L 107.8 159.7 L 111.8 158.0 L 115.8 156.2 L 119.9 154.4 L 123.9 152.7 L 128.0 150.9 L 132.0 149.1 L 136.1 147.3 L 140.1 145.6 L 144.2 143.8 L 148.2 142.0 L 152.2 140.3 L 156.2 138.6 L 160.1 136.8 L 164.1 135.2 L 168.0 133.5 L 171.8 131.9 L 175.7 130.3 L 179.5 128.7 L 183.2 127.2 L 186.9 125.7 L 190.5 124.3 L 194.1 122.9 L 197.6 121.5 L 201.1 120.2 L 204.5 119.0 L 207.8 117.8 L 211.1 116.6 L 214.3 115.6 L 217.4 114.6 L 220.4 113.6 L 223.4 112.7 L 226.3 111.9 L 229.1 111.1 L 231.8 110.4 L 234.4 109.8 L 237.0 109.3 L 239.4 108.8 L 241.8 108.4 L 244.1 108.0 L 246.2 107.8 L 248.3 107.6 L 250.3 107.5 L 252.2 107.4 L 254.1 107.5 L 255.8 107.6 L 257.4 107.8 L 259.0 108.0 L 260.4 108.4 L 261.8 108.8 L 263.1 109.3 L 264.3 109.8 L 265.4 110.4 L 266.4 111.1 L 267.3 111.9 L 268.2 112.7 L 269.0 113.6 L 269.7 114.6 L 270.3 115.6 L 270.8 116.6 L 271.3 117.8 L 271.7 119.0 L 272.0 120.2 L 272.3 121.5 L 272.5 122.9 L 272.7 124.3 L 272.8 125.7 L 272.8 127.2 L 272.8 128.7 L 272.7 130.3 L 272.6 131.9 L 272.5 133.5 L 272.3 135.2 L 272.1 136.8 L 271.9 138.6 L 271.7 140.3 L 271.4 142.0 L 271.1 143.8 L 270.8 145.6 L 270.5 147.3 L 270.2 149.1 L 269.8 150.9 L 269.5 152.7 L 269.2 154.4 L 268.9 156.2 L 268.6 158.0 L 268.3 159.7 L 268.1 161.4 L 267.9 163.2 L 267.7 164.8 L 267.5 166.5 L 267.4 168.1 L 267.3 169.7 L 267.2 171.3 L 267.2 172.8 L 267.2 174.3 L 267.3 175.7 L 267.5 177.1 L 267.7 178.5 L 268.0 179.8 L 268.3 181.0 L 268.7 182.2 L 269.2 183.4 L 269.7 184.4 L 270.3 185.4 L 271.0 186.4 L 271.8 187.3 L 272.7 188.1 L 273.6 188.9 L 274.6 189.6 L 275.7 190.2 L 276.9 190.7 L 278.2 191.2 L 279.6 191.6 L 281.0 192.0 L 282.6 192.2 L 284.2 192.4 L 285.9 192.5 L 287.8 192.6 L 289.7 192.5 L 291.7 192.4 L 293.8 192.2 L 295.9 192.0 L 298.2 191.6 L 300.6 191.2 L 303.0 190.7 L 305.6 190.2 L 308.2 189.6 L 310.9 188.9 L 313.7 188.1 L 316.6 187.3 L 319.6 186.4 L 322.6 185.4 L 325.7 184.4 L 328.9 183.4 L 332.2 182.2 L 335.5 181.0 L 338.9 179.8 L 342.4 178.5 L 345.9 177.1 L 349.5 175.7 L 353.1 174.3 L 356.8 172.8 L 360.5 171.3 L 364.3 169.7 L 368.2 168.1 L 372.0 166.5 L 375.9 164.8 L 379.9 163.2 L 383.8 161.4 L 387.8 159.7 L 391.8 158.0 L 395.8 156.2 L 399.9 154.4 L 403.9 152.7 L 408.0 150.9 L 412.0 149.1 L 416.1 147.3 L 420.1 145.6 L 424.2 143.8 L 428.2 142.0 L 432.2 140.3 L 436.2 138.6 L 440.1 136.8 L 444.1 135.2 L 448.0 133.5 L 451.8 131.9 L 455.7 130.3 L 459.5 128.7 L 463.2 127.2 L 466.9 125.7 L 470.5 124.3 L 474.1 122.9 L 477.6 121.5 L 481.1 120.2 L 484.5 119.0 L 487.8 117.8 L 491.1 116.6 L 494.3 115.6 L 497.4 114.6 L 500.4 113.6 L 503.4 112.7 L 506.3 111.9 L 509.1 111.1 L 511.8 110.4 L 514.4 109.8 L 517.0 109.3 L 519.4 108.8 L 521.8 108.4 L 524.1 108.0 L 526.2 107.8 L 528.3 107.6 L 530.3 107.5 L 532.2 107.4 L 534.1 107.5 L 535.8 107.6 L 537.4 107.8 L 539.0 108.0 L 540.4 108.4 L 541.8 108.8 L 543.1 109.3 L 544.3 109.8 L 545.4 110.4 L 546.4 111.1 L 547.3 111.9 L 548.2 112.7 L 549.0 113.6 L 549.7 114.6 L 550.3 115.6 L 550.8 116.6 L 551.3 117.8 L 551.7 119.0 L 552.0 120.2 L 552.3 121.5 L 552.5 122.9 L 552.7 124.3 L 552.8 125.7 L 552.8 127.2 L 552.8 128.7 L 552.7 130.3 L 552.6 131.9 L 552.5 133.5 L 552.3 135.2 L 552.1 136.8 L 551.9 138.6 L 551.7 140.3 L 551.4 142.0 L 551.1 143.8 L 550.8 145.6 L 550.5 147.3 L 550.2 149.1 L 549.8 150.9 L 549.5 152.7 L 549.2 154.4 L 548.9 156.2 L 548.6 158.0 L 548.3 159.7 L 548.1 161.4 L 547.9 163.2 L 547.7 164.8 L 547.5 166.5 L 547.4 168.1 L 547.3 169.7 L 547.2 171.3 L 547.2 172.8 L 547.2 174.3 L 547.3 175.7 L 547.5 177.1 L 547.7 178.5 L 548.0 179.8 L 548.3 181.0 L 548.7 182.2 L 549.2 183.4 L 549.7 184.4 L 550.3 185.4 L 551.0 186.4 L 551.8 187.3 L 552.7 188.1 L 553.6 188.9 L 554.6 189.6 L 555.7 190.2 L 556.9 190.7 L 558.2 191.2 L 559.6 191.6 L 561.0 192.0 L 562.6 192.2 L 564.2 192.4 L 565.9 192.5 L 567.8 192.6" fill="none" stroke="#1f4e8c" stroke-width="2.4"/><text x="130.0" y="40.0" font-size="14" text-anchor="start" fill="#b3261e" font-style="normal" font-weight="normal"><tspan font-style="italic">E</tspan>, along y</text><text x="130.0" y="290.0" font-size="14" text-anchor="start" fill="#1f4e8c" font-style="normal" font-weight="normal"><tspan font-style="italic">B</tspan>, along z</text><line x1="560.0" y1="40.0" x2="630.0" y2="40.0" stroke="#1d2b23" stroke-width="2.2" marker-end="url(#hk)"/><text x="550.0" y="45.0" font-size="16" text-anchor="end" fill="#1d2b23" font-style="normal" font-weight="normal"><tspan font-style="italic">c</tspan></text></svg></div>
+<div class="fig-note"><b>Figure 3.</b> A snapshot of the wave: <i>E</i> along <i>y</i>, <i>B</i> along <i>z</i>, in step, both perpendicular to the direction of travel. Drawn with the same height for clarity; in SI units <i>B</i> is smaller by a factor of <i>c</i>.</div>
+<p>Last, his heading &ldquo;Energy in a field&rdquo;. The energy density is the electric part from Module&nbsp;4 plus the magnetic part from Note&nbsp;16:</p>
+<p class="disp"><i>u</i> = <i>u</i><sub>E</sub> + <i>u</i><sub>B</sub> = &frac12;<i>&#949;</i><sub>0</sub><i>E</i><sup>2</sup> + <i>B</i><sup>2</sup>/2<i>&#956;</i><sub>0</sub></p>
+<p>He starts substituting <i>B</i> = <i>E</i>/<i>c</i> and <i>c</i><sup>2</sup> = 1/<i>&#949;</i><sub>0</sub><i>&#956;</i><sub>0</sub>, and the page ends mid-line. Finish it.</p>
+<div class="rev"><button class="rbtn" type="button" aria-expanded="false" aria-controls="r8" data-label="Show it">Show it</button><div class="rbody" id="r8" hidden><p class="disp"><i>B</i><sup>2</sup> = <i>E</i><sup>2</sup>/<i>c</i><sup>2</sup> = <i>E</i><sup>2</sup><i>&#949;</i><sub>0</sub><i>&#956;</i><sub>0</sub> &nbsp;&rArr;&nbsp; <i>B</i><sup>2</sup>/2<i>&#956;</i><sub>0</sub> = &frac12;<i>&#949;</i><sub>0</sub><i>E</i><sup>2</sup></p><p>The magnetic energy density equals the electric one, exactly, at every point of the wave. The wave carries its energy half in each field:</p><p class="disp"><b><i>u</i> = <i>&#949;</i><sub>0</sub><i>E</i><sup>2</sup></b></p><p>That energy moves at <i>c</i>, so the power per square metre it delivers, averaged over a cycle, is the intensity <i>I</i> = &frac12;<i>c&#949;</i><sub>0</sub><i>E</i><sub>0</sub><sup>2</sup>. Sunlight at the ground is about 1000&nbsp;W/m<sup>2</sup>, which means <i>E</i><sub>0</sub> &asymp; 870&nbsp;V/m and <i>B</i><sub>0</sub> = <i>E</i><sub>0</sub>/<i>c</i> &asymp; 2.9&nbsp;&#956;T. (The intensity line and the sunlight numbers are not on his page.)</p></div></div>
+<div class="video"><span class="label">Watch &middot; the note worked through</span>
+  Recording to come.&nbsp; Print the guided notes (link just below) and do both surfaces of the capacitor before the answers go up.
+</div>
+<h2>Looking ahead</h2>
+<p>That closes Module&nbsp;5, and with it the whole of classical electricity and magnetism: four equations and a force law. Module&nbsp;6 leaves fields for heat &mdash; temperature, energy and the laws of thermodynamics.</p>
+<h2>Your notes</h2>
+<div class="downloads">
+  <a class="dl-card" href="https://byungmooncho.github.io/PHY119/handouts/M5_N19_Maxwells_Equations_And_Electromagnetic_Waves_Handout.pdf" target="_blank" rel="noopener"><span class="kind">Before class</span><span class="name">Guided notes &mdash; blank (PDF)</span><span class="hint">print it; the capacitor and the wave are yours to work on.</span></a>
+  <div class="dl-card static"><span class="kind">After the module</span><span class="name">Completed notes (PDF)</span><span class="hint">released when the module closes.</span></div>
+</div>
+</div>
+
+
+<script>
+/* Plain show/hide reveals, each independent of the others. */
+(function(){
+  [].slice.call(document.querySelectorAll('.rev .rbtn')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var d=document.getElementById(b.getAttribute('aria-controls'));
+      var open=d.hidden; d.hidden=!open;
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? 'Hide' : b.getAttribute('data-label'); }); });
+})();
+</script>
+
+<script>
+/* Reports this page's height to its Brightspace wrapper so the iframe auto-fits (V4 reporter). */
+function flccContentHeight(){
+  var el = document.querySelector('.note-wrap') || document.body;
+  var cs = getComputedStyle(document.body);
+  return Math.ceil(el.getBoundingClientRect().height
+    + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+    + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+}
+function reportHeight(){ parent.postMessage({ flccNoteHeight: flccContentHeight() }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+
+<script>
+/* flccSettleV6 (2026-10-06) - re-measures while layout settles (first-paint width race in D2L). */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){ var el = document.querySelector('.note-wrap') || document.body; var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(post); ro.observe(document.documentElement); var w = document.querySelector('.note-wrap'); if (w) ro.observe(w); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+
+
+<!-- ==========================================================================
+     FOUNDATION LIST  -  for the quiz project (Lesson Package rung 2 / 3).
+     Module 5 Note 19, "Maxwell's Equations and Electromagnetic Waves"
+
+     F1. Ampere's law: I is the current through ANY surface bounded by the
+         loop.  For a charging capacitor, the flat surface gives mu0 I and the
+         bag between the plates gives 0: a contradiction.
+     F2. Ampere's law in words: the field added up round a loop is mu0 times the
+         current through it.  Maxwell's displacement current I_D =
+         eps0 DeltaPhi_E/Delta t, with Phi_E = E A cos(theta); the field round the
+         loop is set by mu0 (I + I_D) - the Ampere-Maxwell law.
+     F3. Through the bag, Phi_E = E A = Q/eps0 between parallel plates, so
+         I_D = DeltaQ/Delta t = I and both surfaces agree.
+     F4. A changing electric field makes a magnetic field - the mirror of
+         Faraday's law.
+     F5. Maxwell's four equations: Gauss (E), Gauss for magnetism (no magnetic
+         charge), Faraday, Ampere-Maxwell; plus the Lorentz force
+         F = qE + q v x B.
+     F6. Changing E and changing B regenerate each other and travel without
+         charges or currents.
+     F7. The wave travels at c = 1/sqrt(eps0 mu0) = 3.00e8 m/s - the speed of
+         light, from two constants measured with charges and currents.
+     F8. E and B are in phase, perpendicular to each other and to the travel,
+         with E0 / B0 = c.
+     F9. u = (1/2) eps0 E^2 + B^2 / (2 mu0); in the wave the two halves are equal,
+         u = eps0 E^2.
+     ========================================================================== -->
+
+
+</body>
+</html>
