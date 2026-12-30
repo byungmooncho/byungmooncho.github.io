@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHY 105 Lab 01 &mdash; The Oscillator: Frequency and Amplitude</title>
+<style>
+  /* ==================================================================
+     FLCC Physics — PHY 105 Module 2, Lab 3.
+     Design system, tokens, type scale and print rules copied unchanged
+     from PHY105_LB02_Interference.html and from the M2 N1 handout
+     (2026-10-20). No new colours, no new components.
+
+     SOURCE: rebuilt from "LB-Standing Waves-Harmonics", © 2017 Trevor
+     Johnson-Steigelman (2024FA PHY105 Module 4; reprinted 25FA Module 2).
+     Inherited material. Changes made deliberately, all flagged in the
+     instructor notes at the foot of this file:
+       - video-lab language removed throughout; this is an in-person lab
+       - Trevor's stated goal "investigate the effect of tension on the
+         speed of a wave" appears in his procedure only as a discussion
+         question. Part 4 carries it out. NEW — Cho has not approved it.
+       - Questions for Discussion are now "choose three, answer fully",
+         per the standing rule.
+       - reference-format block dropped; it duplicates the Writing Lab
+         Reports module.
+     ================================================================== */
+:root{
+    --ink:#1d2b23; --paper:#ffffff; --green:#1e6b3c; --green-soft:#eaf3ed;
+    --green-deep:#134a29; --amber:#c77b1f; --rule:#d7e2da; --muted:#5c6b62;
+    --line:#b7c6bc;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:1.06rem; line-height:1.65;
+  }
+  .note-wrap{ max-width:760px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .eyebrow{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; flex-wrap:wrap; gap:.4em 1.2em;
+    border-bottom:2px solid var(--green); padding-bottom:.6rem;
+  }
+  .eyebrow strong{ color:var(--green); font-weight:600; }
+  h1{ font-size:2rem; line-height:1.2; margin:1rem 0 .25rem; font-weight:700; }
+  h2{
+    font-size:1.35rem; margin:2.2rem 0 .8rem; font-weight:700;
+    border-bottom:1px solid var(--rule); padding-bottom:.3rem;
+  }
+  h3{ font-size:1.08rem; margin:1.5rem 0 .5rem; font-weight:700; color:var(--green-deep); }
+  .synopsis{
+    background:var(--green-soft); border-left:4px solid var(--green);
+    padding:.9rem 1.1rem; margin:1.4rem 0; border-radius:0 6px 6px 0;
+  }
+  .synopsis .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--green);
+    font-weight:600; display:block; margin-bottom:.25rem;
+  }
+  .figure{
+    border:1px solid var(--rule); border-radius:10px; padding:1rem;
+    margin:1.4rem 0; text-align:center;
+  }
+  .figure img, .figure svg{ max-width:100%; height:auto; display:block; margin:0 auto; }
+  .figure figcaption{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.85rem;
+    color:var(--muted); margin-top:.5rem; text-align:left;
+  }
+  .figure figcaption b{ color:var(--green-deep); }
+  ol.steps{ counter-reset:step; list-style:none; margin:1rem 0; padding:0; }
+  ol.steps > li{
+    counter-increment:step; position:relative; padding:0 0 1.1rem 2.6rem;
+    border-left:2px solid var(--rule); margin-left:.9rem;
+  }
+  ol.steps > li:last-child{ border-left-color:transparent; }
+  ol.steps > li::before{
+    content:counter(step); position:absolute; left:-0.95rem; top:-0.1rem;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--green); color:#fff; display:flex; align-items:center;
+    justify-content:center; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.85rem; font-weight:600;
+  }
+  ol.steps.questions > li{ padding-bottom:1.4rem; }
+  .fillin{
+    display:inline-block; min-width:9rem; border-bottom:1px solid var(--line);
+    margin:0 .25rem;
+  }
+  .slot{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.95rem;
+    color:var(--green-deep); margin:.45rem 0 0; font-weight:600;
+  }
+  .slot .unit{ font-weight:400; color:var(--muted); }
+  .tip{
+    background:#fdf6ec; border-left:4px solid var(--amber);
+    padding:.7rem 1rem; margin:.9rem 0; border-radius:0 6px 6px 0; font-size:.98rem;
+  }
+  .tip .label{
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.72rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; display:block; margin-bottom:.15rem;
+  }
+  .eqn{
+    background:var(--green-soft); border:1px solid var(--rule); border-radius:8px;
+    padding:.85rem 1rem; margin:1.1rem 0; text-align:center;
+  }
+  .eqn .math{
+    font-size:1.25rem; font-weight:700; color:var(--green-deep);
+    font-family:Calibri, Carlito, Segoe UI, Arial, sans-serif; display:block;
+  }
+  .eqn .domain{
+    display:block; margin-top:.45rem;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem;
+    letter-spacing:.02em; color:var(--muted);
+  }
+  .eqn .domain b{ color:var(--amber); }
+  table.spec{
+    width:100%; border-collapse:collapse; margin:1.1rem 0; font-size:.95rem;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  }
+  table.spec th, table.spec td{
+    border:1px solid var(--rule); padding:.5rem .6rem; text-align:left;
+  }
+  table.spec th{ background:var(--green-soft); color:var(--green-deep); font-weight:600; }
+  table.spec td.blank{ height:2.1rem; }
+  .drawbox{
+    border:1px solid var(--line); border-radius:8px; height:9rem; margin:.5rem 0 .3rem;
+    background:
+      repeating-linear-gradient(0deg,#f4f8f5 0 1px,transparent 1px 22px),
+      repeating-linear-gradient(90deg,#f4f8f5 0 1px,transparent 1px 22px);
+    position:relative; break-inside:avoid; page-break-inside:avoid;
+  }
+  .drawbox .cue{
+    position:absolute; top:.4rem; left:.6rem;
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.74rem;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700;
+  }
+  .write{ margin:.35rem 0 .2rem; break-inside:avoid; page-break-inside:avoid; }
+  .write span{ display:block; border-bottom:1px solid #c9d6ce; height:1.5rem; }
+  .downloads{ display:grid; gap:.8rem; margin:1.2rem 0; }
+  @media (min-width:560px){ .downloads{ grid-template-columns:1fr 1fr; } }
+  .dl-card{
+    display:block; border:1px solid var(--rule); border-radius:10px;
+    padding:.8rem .95rem; text-decoration:none; color:var(--ink);
+    background:#fff; transition:border-color .15s, box-shadow .15s;
+  }
+  .dl-card.static{ cursor:default; }
+  .dl-card:hover{ border-color:var(--green); box-shadow:0 2px 8px rgba(30,107,60,.12); }
+  .dl-card .kind{
+    display:block; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.72rem; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--green); font-weight:700;
+  }
+  .dl-card .name{ display:block; font-weight:700; margin:.15rem 0; }
+  .dl-card .hint{
+    display:block; font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size:.83rem; color:var(--muted);
+  }
+  footer{
+    margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule);
+    font-family:Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size:.8rem; color:var(--muted);
+  }
+@media print{
+  @page{ size: Letter; margin: .5in .5in .45in; }
+  body{ font-size:10.6pt; line-height:1.5; }
+  .note-wrap{ max-width:none; padding:0; }
+  h1{ font-size:1.6rem; margin:.5rem 0 .2rem; }
+  h2{ font-size:1.12rem; margin:1rem 0 .45rem; }
+  h3{ font-size:1rem; margin:.8rem 0 .35rem; }
+  p{ margin:.42rem 0; }
+  .synopsis{ margin:.7rem 0; padding:.6rem .85rem; }
+  .figure{ padding:.55rem .6rem; margin:.6rem 0; }
+  .figure figcaption{ font-size:.82rem; margin-top:.35rem; }
+  ol.steps > li{ padding-bottom:.6rem; }
+  ol.steps.questions > li{ padding-bottom:.55rem; }
+  .synopsis, .tip, .figure, .eqn, ol.steps > li, table.spec{
+    break-inside:avoid; page-break-inside:avoid;
+  }
+  h1, h2, h3{ break-after:avoid; page-break-after:avoid; }
+  .downloads, h2.filesheading{ display:none; }
+  footer{ margin-top:.9rem; padding-top:.5rem; font-size:.72rem; }
+}
+
+  /* 2026-12-27: the Name line belongs to the printed handout, not to the web page */
+  .eyebrow .printonly{ display:none; }
+  @media print{ .eyebrow .printonly{ display:inline; } }
+
+  /* Lab 1 additions */
+  .setup{ display:flex; gap:1.3rem; align-items:flex-start; margin:.6rem 0 1rem; break-inside:avoid; page-break-inside:avoid; }
+  .setup > p{ margin-top:0; flex:1 1 auto; }
+  .figure.side{ flex:0 0 230px; width:230px; margin:0; padding:.7rem; box-sizing:border-box; }
+  .figure.side img{ width:100%; }
+  table.spec td.c, table.spec th.c{ text-align:center; }
+  .eqn svg{ max-width:100%; height:auto; }
+  .sim{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:1.1rem 0; }
+  .sim iframe{ display:block; width:100%; height:660px; border:0; }
+  @media (max-width:560px){ .setup{ display:block; } .figure.side{ width:auto; margin:1rem 0; } }
+  @media print{
+    .sim{ display:none; }
+    .figure.side{ flex-basis:1.9in; width:1.9in; }
+    table.spec td.blank{ height:1.7rem; }
+    table.spec{ margin:.6rem 0; }
+    ol.steps > li{ padding-bottom:.42rem; }
+    ol.steps > li::before{ top:.03rem; }
+    .tip{ margin:.6rem 0; }
+  }
+</style>
+</head>
+<body>
+<div class="note-wrap">
+
+  <div class="eyebrow">
+    <span><strong>FLCC Physics</strong></span>
+    <span>PHY 105 &middot; Module 1</span>
+    <span>Lab 01</span>
+    <span class="printonly">Name: ______________________</span>
+  </div>
+
+  <h1>Lab 1 &mdash; The Oscillator: Frequency and Amplitude</h1>
+
+  <div class="synopsis">
+    <span class="label">Synopsis</span>
+    In Module&nbsp;0, Note&nbsp;1 you learned that sound is a wave: a repeating disturbance that travels through the
+    air from a source to your ear. Every wave in this course obeys one equation, and we state it now
+    because everything we do this semester connects back to it:
+    <div class="eqn" style="background:#fff"><span class="math">speed = wavelength &times; frequency</span></div>
+    Speed (v) is how fast the pattern travels. Wavelength (&lambda;) is the distance between repeats in space.
+    Frequency (f) is the number of repeats per second in time. Before we can study a wave that travels, we
+    need to understand the thing that makes a wave: an <b>oscillation</b>. In this lab, a mass hanging on a spring
+    bobs up and down at one fixed spot on the table. It travels nowhere, so its speed is zero &mdash; and with
+    zero speed the pattern never spreads out into space, so there is no distance between repeats to measure.
+    Wavelength isn&rsquo;t small here; it simply isn&rsquo;t there yet. Be careful not to conclude that this oscillator is
+    &ldquo;not a wave.&rdquo; It is the ingredient of a wave &mdash; the repetition in time. A wave is what happens when a
+    medium carries this oscillation from place to place. Today we study the ingredient in isolation and
+    measure the two properties every oscillation has: <b>frequency</b> and <b>amplitude</b>.
+  </div>
+
+  <p><b>Performance Expectations:</b> Define one complete cycle of an oscillation and count cycles without
+  losing track. Measure frequency by timing many cycles, and compute the period from it. Measure
+  amplitude with a ruler as the distance from rest to the turning point. Show by repeat measurement
+  that your numbers are trustworthy, confirm your counting method against a calibrated simulation, and
+  predict the frequency from the spring constant and mass, comparing prediction against measurement.</p>
+
+  <p><b>Materials:</b> Spring; mass hanger and slotted masses; support stand; ruler; stopwatch (your phone
+  works); a computer or phone with the <i>Oscillator as a Wave Source</i> simulation (in Part&nbsp;2 of this page,
+  and linked under Files for this lab).</p>
+
+  <h2>Part 1 &mdash; The Real Oscillator</h2>
+
+  <div class="setup">
+  <p><b>Setup.</b> Hang the spring from the support stand and attach the hanger with one mass. Let everything
+  hang still. Mark where the bottom of the mass sits against the ruler &mdash; this is the <b>rest position</b>. Every
+  measurement in this lab is made relative to this mark. Before you start, record two numbers in Table&nbsp;0:
+  the total hanging mass m (hanger plus slotted masses, in grams &mdash; the values are stamped on them), and the
+  <b>spring constant</b> k of your spring &mdash; ask your instructor for it. The spring constant measures the stiffness
+  of the spring; you will use both numbers at the end of Part&nbsp;1 to predict the frequency you are about to
+  measure.</p>
+  <figure class="figure side">
+    <img alt="A spring hanging from a support stand with a mass hanger and slotted masses below it, and a ruler clamped alongside." src="data:image/jpeg;base64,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">
+    <figcaption><b>Fig. 1.</b> The setup: spring on a support stand, hanger and slotted masses below,
+    ruler alongside for the rest mark and the amplitude. (Photo: T. Johnson-Steigelman.)</figcaption>
+  </figure>
+  </div>
+
+
+  <table class="spec">
+    <caption style="text-align:left;font-weight:700;padding-bottom:.3rem">Table 0 &mdash; The oscillator itself</caption>
+    <tr><th class="c">Total hanging mass m (g)</th><th class="c">m in kilograms (&divide; 1000)</th><th class="c">Spring constant k (N/m)</th></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+  </table>
+
+  <div class="tip">
+    <span class="label">What is one cycle?</span>
+    Pull the mass down a few centimeters, release it, and just watch. The mass falls into a rhythm: down, up,
+    down, up. <b>One cycle is one complete round trip</b> &mdash; from the bottom, up to the top, and back to the
+    bottom. Not half of that. Not two of those. This matters more than it sounds: the single most common
+    counting mistake is counting every pass through the middle, which doubles your count and doubles your
+    frequency. Agree with your partner, out loud, on what you will call &ldquo;one&rdquo; before you count anything.
+  </div>
+
+  <h3>A. Frequency</h3>
+  <ol class="steps">
+    <li><p>Pull the mass down about 5&nbsp;cm and release. Let it settle into a steady bob for a few cycles.</p></li>
+    <li><p>One partner counts, the other times. The counter says &ldquo;go&rdquo; at a bottom turning point and starts
+    from zero &mdash; the count reaches &ldquo;one&rdquo; when the mass next returns to the bottom. Count <b>20 cycles</b>;
+    the timer stops on &ldquo;twenty.&rdquo;</p></li>
+    <li><p>Record the total time in Table&nbsp;1. Compute the frequency, f = 20 &divide; (total time), in hertz (Hz &mdash;
+    cycles per second), and the period, T = (total time) &divide; 20, in seconds.</p></li>
+    <li><p>Repeat for a total of three trials. Swap counter and timer roles at least once.</p></li>
+    <li><p>Compute the average f across your three trials.</p></li>
+  </ol>
+
+  <table class="spec">
+    <caption style="text-align:left;font-weight:700;padding-bottom:.3rem">Table 1 &mdash; Frequency of the real oscillator</caption>
+    <tr><th class="c">Trial</th><th class="c">Cycles counted</th><th class="c">Total time (s)</th><th class="c">f = cycles &divide; time (Hz)</th><th class="c">T = time &divide; cycles (s)</th></tr>
+    <tr><td class="c blank">1</td><td class="c">20</td><td></td><td></td><td></td></tr>
+    <tr><td class="c blank">2</td><td class="c">20</td><td></td><td></td><td></td></tr>
+    <tr><td class="c blank">3</td><td class="c">20</td><td></td><td></td><td></td></tr>
+    <tr><td class="blank" colspan="3" style="text-align:right"><b>Average:</b></td><td></td><td></td></tr>
+  </table>
+
+  <h3>B. Amplitude</h3>
+  <ol class="steps" style="counter-reset:step 5">
+    <li><p>The <b>amplitude</b> is the distance from the rest position to the turning point &mdash; how far the mass
+    swings from rest, measured with the ruler. It is not the full top-to-bottom distance (that is twice
+    the amplitude).</p></li>
+    <li><p>Pull the mass down exactly 3&nbsp;cm and release. Using the ruler and your rest mark, record in Table&nbsp;2
+    how far below rest the mass reaches on its first few swings. Then repeat, pulling down 6&nbsp;cm.</p></li>
+    <li><p>For each release, watch about ten cycles. Does the amplitude hold steady, or slowly shrink? Note
+    what you see in the last column.</p></li>
+  </ol>
+
+  <table class="spec">
+    <caption style="text-align:left;font-weight:700;padding-bottom:.3rem">Table 2 &mdash; Amplitude of the real oscillator</caption>
+    <tr><th class="c">Release</th><th class="c">Pull-down distance (cm)</th><th class="c">Amplitude observed (cm)</th><th class="c">Steady or shrinking?</th></tr>
+    <tr><td class="c blank">1</td><td class="c">3</td><td></td><td></td></tr>
+    <tr><td class="c blank">2</td><td class="c">6</td><td></td><td></td></tr>
+  </table>
+
+  <h3>C. One more thing before you leave the spring</h3>
+  <ol class="steps" style="counter-reset:step 8">
+    <li><p>Using your 6-cm release, time 20 cycles once more and compute f. Compare with your Table&nbsp;1
+    average: did doubling the amplitude change the frequency?</p></li>
+  </ol>
+
+  <h3>D. Predict the frequency &mdash; then face your data</h3>
+  <p>A mass on a spring is such a clean oscillator that physics can tell you its frequency before you ever
+  count a cycle. The prediction is:</p>
+
+  <div class="eqn">
+    <svg viewBox="0 0 620 84" width="620" height="84" role="img" aria-label="f equals one over two pi, times the square root of k over m; and therefore T equals one over f, which equals two pi times the square root of m over k." xmlns="http://www.w3.org/2000/svg">
+      <style>.m{font:italic 400 25px Calibri, Carlito, "Segoe UI", Arial, sans-serif;fill:#134a29}.r{font:400 25px Calibri, Carlito, "Segoe UI", Arial, sans-serif;fill:#134a29}.t{font:400 16px Calibri, Carlito, "Segoe UI", Arial, sans-serif;fill:#5c6b62}</style>
+      <g stroke="#134a29" stroke-width="1.6" fill="none">
+        <line x1="62" y1="42" x2="98" y2="42"/>
+        <path d="M106 46 l6 -3 l9 24 l11 -58 h34"/>
+        <line x1="136" y1="42" x2="162" y2="42"/>
+        <line x1="426" y1="42" x2="446" y2="42"/>
+        <path d="M518 46 l6 -3 l9 24 l11 -58 h34"/>
+        <line x1="548" y1="42" x2="574" y2="42"/>
+      </g>
+      <text class="m" x="14" y="50">f</text><text class="r" x="34" y="50">=</text>
+      <text class="r" x="80" y="33" text-anchor="middle">1</text><text class="r" x="80" y="67" text-anchor="middle">2&#960;</text>
+      <text class="m" x="149" y="34" text-anchor="middle">k</text><text class="m" x="149" y="67" text-anchor="middle">m</text>
+      <text class="t" x="262" y="48" text-anchor="middle">and therefore</text>
+      <text class="m" x="378" y="50">T</text><text class="r" x="400" y="50">=</text>
+      <text class="r" x="436" y="33" text-anchor="middle">1</text><text class="m" x="436" y="67" text-anchor="middle">f</text>
+      <text class="r" x="456" y="50">=</text><text class="r" x="480" y="50">2&#960;</text>
+      <text class="m" x="561" y="34" text-anchor="middle">m</text><text class="m" x="561" y="67" text-anchor="middle">k</text>
+    </svg>
+  </div>
+
+  <p>where k is the spring constant in N/m and m is the hanging mass <b>in kilograms</b> (grams &divide; 1000 &mdash; this
+  is the step everyone misses; check Table&nbsp;0). Where this equation comes from is a story for later in the
+  course; today it is a prediction machine.</p>
+
+  <ol class="steps" style="counter-reset:step 9">
+    <li><p>Compute the predicted f and T from your Table&nbsp;0 values. Show the calculation in your report.</p></li>
+    <li><p>Compare with your measured average from Table&nbsp;1. Record both, side by side, in Table&nbsp;4.</p></li>
+  </ol>
+
+  <table class="spec">
+    <caption style="text-align:left;font-weight:700;padding-bottom:.3rem">Table 4 &mdash; Prediction vs. measurement</caption>
+    <tr><th></th><th class="c">Predicted (from k and m)</th><th class="c">Measured (Table 1 average)</th></tr>
+    <tr><td class="c blank"><b>f (Hz)</b></td><td></td><td></td></tr>
+    <tr><td class="c blank"><b>T (s)</b></td><td></td><td></td></tr>
+  </table>
+
+  <div class="tip">
+    <span class="label">Read the equation before moving on</span>
+    It says two things worth noticing. A stiffer spring (bigger k) means a
+    higher frequency. A heavier mass (bigger m) means a lower frequency. The frequency is built into the oscillator
+    itself &mdash; into what it is made of &mdash; not into how hard you pull it. And notice what is absent from the equation:
+    the amplitude appears nowhere. That is Part&nbsp;1.C, now in writing.
+  </div>
+
+  <h2>Part 2 &mdash; Confirming Your Numbers with the Simulation</h2>
+
+  <p>The simulation shows the same physics: a mass on a spring, grabbable with your mouse
+  or finger, with one difference &mdash; its frequency is <i>dialed in exactly</i> on a slider. That makes it a <b>calibrated
+  oscillator</b>: you know the true answer before you measure. If your counting method returns the dialed
+  number, your method works &mdash; and that means your Table&nbsp;1 numbers for the real spring deserve your
+  trust too.</p>
+
+  <div class="sim">
+    <iframe src="https://byungmooncho.github.io/PHY105/Module_01/PHY105_L1_Oscillator_Wave_Animation.html"
+            title="PHY 105 - The Oscillator as a Wave Source (simulation)" loading="lazy" allowfullscreen></iframe>
+  </div>
+
+  <ol class="steps">
+    <li><p>Open the simulation. Set the frequency slider to your Table&nbsp;1 average (or the nearest value the
+    slider allows). Record the dialed value in Table&nbsp;3.</p></li>
+    <li><p>Grab the mass, pull it down, and release. Now measure the frequency exactly the way you did in Part&nbsp;1:
+    count 20 cycles against your stopwatch, three trials, same definition of a cycle.</p></li>
+    <li><p>Compute f for each trial and the average. Compare with the dialed value: how close did your
+    counting method get?</p></li>
+    <li><p>Now the amplitude: release the simulated mass from a small pull and again from a large pull,
+    watching the amplitude readout. Two things to check against Part&nbsp;1 &mdash; does the frequency
+    readout care how far you pulled? And does the simulated amplitude shrink over time the way the
+    real one did? (If they disagree, which one is telling the truth about real springs, and what is the
+    simulation leaving out?)</p></li>
+  </ol>
+
+  <table class="spec">
+    <caption style="text-align:left;font-weight:700;padding-bottom:.3rem">Table 3 &mdash; Frequency check against the calibrated oscillator</caption>
+    <tr><th class="c">Dialed f (Hz)</th><th class="c">Trial 1 f (Hz)</th><th class="c">Trial 2 f (Hz)</th><th class="c">Trial 3 f (Hz)</th><th class="c">Average f (Hz)</th></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Questions</h2>
+
+  <ol class="steps questions">
+    <li><p>In your own words: what is one cycle? Describe the counting mistake that would double your
+    measured frequency, and how your team avoided it.</p></li>
+    <li><p>Why count 20 cycles instead of timing just one? (Think about where the timing error lives and what
+    dividing by 20 does to it.)</p></li>
+    <li><p>What is the difference between frequency and period? If one goes up, what does the other do?</p></li>
+    <li><p>What is the difference between frequency and amplitude? Which one did you control by hand in
+    Part&nbsp;1, and which one refused to change?</p></li>
+    <li><p>Your Part&nbsp;2 average landed close to (or off from) the dialed value. What does that tell you about
+    your Table&nbsp;1 numbers for the real spring?</p></li>
+    <li><p>The real amplitude slowly shrinks; the simulated one holds steady. What is the real world doing to
+    the oscillation that the simulation ignores? What do you hear a plucked guitar string do over a
+    few seconds that matches this?</p></li>
+    <li><p>Your predicted f came from k and m alone; your measured f came from a stopwatch. How close are
+    they (as a percentage)? What are the most likely reasons they differ?</p></li>
+    <li><p>Look at the equation for f. If your instructor swapped in a stiffer spring, what happens to the
+    frequency? If you doubled the hanging mass? Where &mdash; if anywhere &mdash; does the amplitude
+    appear?</p></li>
+    <li><p>The wave equation says v = &lambda; &times; f. For this oscillator, v = 0. Explain in one or two sentences why
+    that means there is no wavelength to measure &mdash; and why &ldquo;zero wavelength&rdquo; does not mean &ldquo;very
+    short wavelength.&rdquo;</p></li>
+    <li><p>Is the bobbing mass a wave? Defend your answer using the words &ldquo;repeat,&rdquo; &ldquo;time,&rdquo; and &ldquo;travel.&rdquo;</p></li>
+  </ol>
+
+  <div class="tip">
+    <span class="label">Lab report</span>
+    Follow the standard format in the Writing Lab Reports module &mdash; abstract, data tables,
+    and all required sections. This handout will not remind you of every part.
+  </div>
+
+  <h2 class="filesheading">Files for this lab</h2>
+  <div class="downloads">
+    <a class="dl-card" target="_blank" rel="noopener" href="https://byungmooncho.github.io/PHY105/Module_01/PHY105_L1_Oscillator_Wave_Animation.html">
+      <span class="kind">Run</span>
+      <span class="name">The Oscillator as a Wave Source</span>
+      <span class="hint">The simulation for Part 2, in its own tab.</span>
+    </a>
+    <a class="dl-card" target="_blank" rel="noopener" href="https://byungmooncho.github.io/PHY105/handouts/PHY105_LB01_The_Oscillator.pdf">
+      <span class="kind">Print</span>
+      <span class="name">Lab handout (PDF)</span>
+      <span class="hint">Print this and bring it to lab &mdash; the tables are on it.</span>
+    </a>
+    <a class="dl-card" target="_blank" rel="noopener" href="https://byungmooncho.github.io/PHY105/handouts/PHY105_LB01_Report_Template.docx">
+      <span class="kind">Template</span>
+      <span class="name">Lab 1 report template</span>
+      <span class="hint">Write your report on it. Read its first page before you type.</span>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       INSTRUCTOR NOTES - PHY105 Lab 1 (not shown to students)
+       Built 2026-12-27 from the handout PHY105_Lab1_Oscillator_Handout.pdf (2026-09-07), text unchanged
+       except: "In Note 1" -> "In Module 0, Note 1"; the header's "Module 0: Icebreaker" and "Fall 2026"
+       are gone (the lab is LB1-M1); "simulation (link on Brightspace)" and "The simulation on Brightspace"
+       now point at this page, where the simulation is framed in Part 2 and linked under Files.
+       The two equation pictures are redrawn as SVG. Table numbering is the handout's (0, 1, 2, 4, 3).
+       Design system: the style block of PHY105_LB03_Standing_Waves_On_A_String.html, unchanged, plus the
+       Name-line rule and the "Lab 1 additions" at its end.
+       ===================================================================== -->
+
+  <footer>Copyright &copy; 2026 by Dr. Byungmoon Cho &middot; FLCC Physics &middot; PHY 105</footer>
+</div>
+
+<script>
+function reportHeight(){ parent.postMessage({ flccNoteHeight: document.documentElement.scrollHeight }, "*"); }
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+new ResizeObserver(reportHeight).observe(document.body);
+</script>
+<script>
+/* flccSettleV6 (2026-10-06) - fixes the first-paint WIDTH race.
+
+   The V4 reporter above fires on load, on window resize, and from a
+   ResizeObserver on document.body. Measured 2026-10-06: none of those fire when
+   only the frame's WIDTH changes. Inside Brightspace the frame is briefly
+   collapsed at first paint, so a page reported its ~60px-wide height (11358px
+   for a page that is really 1967px) and the V5 wrapper kept that number forever.
+   Seen live on the M3 and M4 reference indexes; it is a race, so a reload can
+   hide it.
+
+   This re-measures a few times while layout settles, and posts only when the
+   number actually changes. It does NOT change any page's height, so every
+   declared wrapper baseline stays valid. Remove it only together with a reporter
+   that re-fires on a width-only change. */
+(function(){
+  if (window.__flccSettleV6) return; window.__flccSettleV6 = 1;
+  var last = -1;
+  function h(){
+    var el = document.querySelector('.note-wrap') || document.body;
+    var cs = getComputedStyle(document.body);
+    return Math.ceil(el.getBoundingClientRect().height
+      + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+      + parseFloat(cs.marginTop)  + parseFloat(cs.marginBottom));
+  }
+  function post(){ var v = h(); if (v === last) return; last = v; parent.postMessage({ flccNoteHeight: v }, "*"); }
+  function settle(){ post(); requestAnimationFrame(post); [60,150,400,900,1800,3500].forEach(function(ms){ setTimeout(post, ms); }); }
+  if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  document.addEventListener("DOMContentLoaded", settle);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(post);
+    ro.observe(document.documentElement);
+    var w = document.querySelector('.note-wrap'); if (w) ro.observe(w);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
+})();
+</script>
+</body>
+</html>
