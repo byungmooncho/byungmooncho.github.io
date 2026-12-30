@@ -515,5 +515,25 @@ new ResizeObserver(reportHeight).observe(document.body);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(post);
 })();
 </script>
+<script>
+/* 2026-12-30: the simulation frame in Part 2 takes the height of the simulation page (same site),
+   so nothing scrolls inside it. The page's own reporter then posts the new page height. */
+(function(){
+  var f = document.querySelector(".sim iframe"); if (!f) return;
+  function fit(){
+    try{
+      var d = f.contentDocument; if (!d || !d.body) return;
+      var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+      if (h > 200 && Math.abs(h - f.clientHeight) > 2) f.style.height = h + "px";
+    }catch(e){}
+  }
+  f.addEventListener("load", function(){
+    fit(); setTimeout(fit, 400); setTimeout(fit, 1500);
+    try{ new ResizeObserver(fit).observe(f.contentDocument.body); }catch(e){}
+  });
+  window.addEventListener("resize", fit);
+  fit();
+})();
+</script>
 </body>
 </html>
